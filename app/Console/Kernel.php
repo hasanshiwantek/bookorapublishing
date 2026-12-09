@@ -16,6 +16,9 @@ class Kernel extends ConsoleKernel
     protected function schedule(Schedule $schedule)
     {
         // $schedule->command('inspire')->hourly();
+
+        // Refresh the free DB-IP geolocation database (new release each month).
+        $schedule->command('geoip:update')->monthlyOn(5, '03:00');
     }
 
     /**

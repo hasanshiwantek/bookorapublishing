@@ -1,185 +1,176 @@
+@php
+    // Lead notification email. This template is also rendered as the PDF attachment (dompdf),
+    // so it uses table layout and inline CSS only. All values are escaped on output.
+    $na = 'Not Available';
+    $val = function ($value) use ($na) {
+        $value = is_scalar($value) ? trim((string) $value) : '';
+        return $value !== '' ? $value : $na;
+    };
+
+    // Contact information (same source as before: the submitted form fields).
+    $leadName    = $val($_REQUEST['firstName'] ?? null);
+    $leadEmail   = $val($_REQUEST['emailAddress'] ?? null);
+    $leadPhone   = $val($_REQUEST['mobileNumber'] ?? null);
+    $leadMessage = $val($_REQUEST['description'] ?? null);
+
+    // Visitor & submission information (passed in $data by LeadController).
+    $ip      = $val($visitor_ip ?? null);
+    $city    = $val($visitor_city ?? null);
+    $region  = $val($visitor_region ?? null);
+    $country = $val($visitor_country ?? null);
+    $pageUrl = $val($visitor_page_url ?? null);
+    $domain  = $val($visitor_domain ?? null);
+    $sentAt  = $val($submitted_at ?? null);
+
+    $emailIsLink = filter_var($leadEmail, FILTER_VALIDATE_EMAIL) !== false;
+    $urlIsLink   = filter_var($pageUrl, FILTER_VALIDATE_URL) !== false && preg_match('#^https?://#i', $pageUrl);
+
+    // Shared inline styles.
+    $font      = "font-family: Arial, Helvetica, sans-serif;";
+    $labelCell = $font . " width: 34%; padding: 12px 16px; font-size: 14px; font-weight: bold; color: #282863; border-bottom: 1px solid #e3e5ee; border-right: 1px solid #e3e5ee; vertical-align: top; text-align: left;";
+    $valueCell = $font . " padding: 12px 16px; font-size: 14px; line-height: 20px; color: #333333; border-bottom: 1px solid #e3e5ee; vertical-align: top; text-align: left; word-wrap: break-word; overflow-wrap: break-word; word-break: break-word;";
+    $section   = $font . " padding: 11px 16px; font-size: 12px; font-weight: bold; letter-spacing: 1px; color: #ffffff; background-color: #3b3b8f; text-align: left;";
+    $link      = "color: #2b5fd9; text-decoration: underline;";
+    $rowBg     = ['#ffffff', '#f5f6fa'];
+@endphp
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-    <link href="{{ URL::asset('css/bootstrap.min.css'); }}" rel="stylesheet">
-    <title>PDF</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>New Lead Received</title>
     <style>
-        section.Form-Fields {
-            padding: 50px 0 100px 0;
-        }
+        /* PDF attachment only (email clients ignore @page). */
+        @page { margin: 24px 28px; }
+        @media print { .email-pad { padding: 0 !important; } }
 
-        section.Form-Fields h1.text-center {
-            font-size: 44px;
-        }
-
-        section.Form-Fields form {
-            padding: 35px 50px;
-        }
-
-        section.Form-Fields form .fields label {
-            display: block;
-            margin-bottom: 0.5rem;
-            font-weight: bold;
-        }
-
-        section.Form-Fields form .fields label.mb-0 {
-            display: inline;
-        }
-
-        section.Form-Fields form .fields input {
-            font-size: 16px;
-            height: 50px;
-            padding: 0 31px;
-            color: rgb(0 0 0 / 70%);
-            font-weight: 500;
-            font-size: 16px;
-            box-shadow: none !important;
-            border: none;
-            outline: none;
-            background: #e9e9e9;
-            margin-bottom: 35px;
-            border-radius: 0;
-            display: block;
-            width: 100%;
-        }
-
-        section.Form-Fields form .fields {
-            /* padding: 12px 0; */
-        }
-
-        section.Form-Fields form .logobrief h3 {
-            color: #282863;
-            font-size: x-large;
-            font-weight: 600;
-            padding: 0 0 30px 0;
-        }
-
-        section.Form-Fields h2.text-center {
-            font-size: 20px;
-            padding: 20px;
-        }
-
-        section.Form-Fields form .fields input[type="checkbox"] {
-            height: auto;
-            width: auto;
-            margin-bottom: 0;
-            display: inline;
-            position: relative;
-            top: -2px;
-        }
-
-        section.Form-Fields form .fields img {
-            max-width: 70%;
-            margin: 15px 0;
-        }
-
-        section.Form-Fields form .fields input[type="submit"] {
-            background: #282863;
-            border: 2px solid transparent;
-            transition: 0.3s;
-            color: #fff;
-        }
-
-        section.Form-Fields form .fields input[type="submit"]:hover {
-            background: transparent;
-            color: #282863;
-            border: 2px solid #282863;
-        }
-
-        section.submission-section {
-            padding: 150px 0 100px 0;
-        }
-
-        section.Form-Fields form .fields input[type="file"] {
-            padding: 13px 31px;
-        }
-
-        section.Form-Fields.brief form .fields label {
-            font-size: 20px;
-        }
-
-        section.Form-Fields.brief form .fields label.data {
-            background: #e2e2e2;
-            height: auto;
-            padding: 15px 10px;
-            font-size: 17px;
-            color: #000;
-            /* overflow-x: scroll; */
+        /* Optional enhancement for clients that support <style>; layout works without it. */
+        @media only screen and (max-width: 620px) {
+            .email-container { width: 100% !important; }
+            .email-pad { padding: 20px 12px !important; }
+            .label-cell { width: 38% !important; padding: 10px !important; }
+            .value-cell { padding: 10px !important; }
         }
     </style>
 </head>
 
-<body>
+<body style="margin: 0; padding: 0; background-color: #ffffff;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width: 100%; background-color: #ffffff;">
+        <tr>
+            <td class="email-pad" align="center" style="padding: 30px 15px;">
+                <!--[if mso]><table role="presentation" width="640" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
+                <table role="presentation" class="email-container" width="640" cellpadding="0" cellspacing="0" border="0" style="width: 100%; max-width: 640px; border: 1px solid #e3e5ee; background-color: #ffffff;">
 
+                    <!-- Header -->
+                    <tr>
+                        <td align="center" style="{{ $font }} background-color: #282863; padding: 28px 24px;">
+                            <div style="{{ $font }} font-size: 12px; letter-spacing: 2px; color: #c9cbe8; text-transform: uppercase;">Bookora Publishing</div>
+                            <h1 style="{{ $font }} margin: 8px 0 0 0; font-size: 24px; line-height: 30px; font-weight: bold; color: #ffffff;">New Lead Received</h1>
+                        </td>
+                    </tr>
 
-    <!-- ===========Form============== -->
-    <section id="website-brief-form" class="Form-Fields brief">
-        <div class="container">
-            <!-- <div class="logoimg text-center p-4 d-flex justify-content-center">
-      <img src="assets/img/main-logo.png" />
-    </div> -->
-            <h1 class="text-center">Lead Details</h1>
-            <p class="text-center text-black">
-                (Thank you for choosing Bookora Publishing. Kindly Fill in the form and
-                submit it in order to begin your Project).
-            </p>
+                    <!-- Intro -->
+                    <tr>
+                        <td style="{{ $font }} padding: 22px 24px 10px 24px; font-size: 14px; line-height: 21px; color: #555555;">
+                            A new enquiry was submitted through the website. Details are below.
+                        </td>
+                    </tr>
 
-            <form action="" method="POST" enctype="multipart/form-data">
-                <!-- Panel 1 -->
+                    <!-- Lead details: one unified table -->
+                    <tr>
+                        <td style="padding: 10px 24px 24px 24px;">
+                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width: 100%; border: 1px solid #e3e5ee; border-collapse: collapse; table-layout: fixed;">
+                                <tr>
+                                    <th class="label-cell" style="{{ $font }} width: 34%; padding: 11px 16px; font-size: 13px; font-weight: bold; color: #282863; background-color: #e9eaf4; border-bottom: 1px solid #d6d8e8; border-right: 1px solid #d6d8e8; text-align: left;">Field</th>
+                                    <th class="value-cell" style="{{ $font }} padding: 11px 16px; font-size: 13px; font-weight: bold; color: #282863; background-color: #e9eaf4; border-bottom: 1px solid #d6d8e8; text-align: left;">Details</th>
+                                </tr>
 
-                <div class="form_panel">
-                    <div class="row mx-auto">
+                                <tr>
+                                    <td colspan="2" style="{{ $section }}">CONTACT INFORMATION</td>
+                                </tr>
+                                <tr style="background-color: {{ $rowBg[0] }};">
+                                    <td class="label-cell" style="{{ $labelCell }}">Name</td>
+                                    <td class="value-cell" style="{{ $valueCell }}">{{ $leadName }}</td>
+                                </tr>
+                                <tr style="background-color: {{ $rowBg[1] }};">
+                                    <td class="label-cell" style="{{ $labelCell }}">Email Address</td>
+                                    <td class="value-cell" style="{{ $valueCell }}">
+                                        @if ($emailIsLink)
+                                            <a href="mailto:{{ $leadEmail }}" style="{{ $link }}">{{ $leadEmail }}</a>
+                                        @else
+                                            {{ $leadEmail }}
+                                        @endif
+                                    </td>
+                                </tr>
+                                <tr style="background-color: {{ $rowBg[0] }};">
+                                    <td class="label-cell" style="{{ $labelCell }}">Contact Number</td>
+                                    <td class="value-cell" style="{{ $valueCell }}">{{ $leadPhone }}</td>
+                                </tr>
+                                <tr style="background-color: {{ $rowBg[1] }};">
+                                    <td class="label-cell" style="{{ $labelCell }}">Message</td>
+                                    <td class="value-cell" style="{{ $valueCell }}">{!! nl2br(e($leadMessage)) !!}</td>
+                                </tr>
 
-                        <div class="col-md-12">
-                            <h1>Contact</h1>
-                            <div class="fields">
-                                <label for="YourName">1) Name : </label>
-                                <label class="data">@if($_REQUEST['firstName'] != null){{$_REQUEST['firstName']}}@endif</label>
+                                <tr>
+                                    <td colspan="2" style="{{ $section }}">VISITOR &amp; SUBMISSION DETAILS</td>
+                                </tr>
+                                <tr style="background-color: {{ $rowBg[0] }};">
+                                    <td class="label-cell" style="{{ $labelCell }}">IP Address</td>
+                                    <td class="value-cell" style="{{ $valueCell }}">{{ $ip }}</td>
+                                </tr>
+                                <tr style="background-color: {{ $rowBg[1] }};">
+                                    <td class="label-cell" style="{{ $labelCell }}">City</td>
+                                    <td class="value-cell" style="{{ $valueCell }}">{{ $city }}</td>
+                                </tr>
+                                <tr style="background-color: {{ $rowBg[0] }};">
+                                    <td class="label-cell" style="{{ $labelCell }}">State/Region</td>
+                                    <td class="value-cell" style="{{ $valueCell }}">{{ $region }}</td>
+                                </tr>
+                                <tr style="background-color: {{ $rowBg[1] }};">
+                                    <td class="label-cell" style="{{ $labelCell }}">Country</td>
+                                    <td class="value-cell" style="{{ $valueCell }}">{{ $country }}</td>
+                                </tr>
+                                <tr style="background-color: {{ $rowBg[0] }};">
+                                    <td class="label-cell" style="{{ $labelCell }}">Page URL</td>
+                                    <td class="value-cell" style="{{ $valueCell }} word-break: break-all;">
+                                        @if ($urlIsLink)
+                                            <a href="{{ $pageUrl }}" style="{{ $link }}">{{ $pageUrl }}</a>
+                                        @else
+                                            {{ $pageUrl }}
+                                        @endif
+                                    </td>
+                                </tr>
+                                <tr style="background-color: {{ $rowBg[1] }};">
+                                    <td class="label-cell" style="{{ $labelCell }}">Domain</td>
+                                    <td class="value-cell" style="{{ $valueCell }}">{{ $domain }}</td>
+                                </tr>
+                                <tr style="background-color: {{ $rowBg[0] }};">
+                                    <td class="label-cell" style="{{ $labelCell }} border-bottom: 0;">Submitted At</td>
+                                    <td class="value-cell" style="{{ $valueCell }} border-bottom: 0;">{{ $sentAt }}</td>
+                                </tr>
+                            </table>
 
-                            </div>
-                            <div class="fields">
-                                <label for="YourCtc">2) Email Address : </label>
-                                <label class="data">@if($_REQUEST['emailAddress'] != null){{$_REQUEST['emailAddress']}}@endif</label>
+                            <p style="{{ $font }} margin: 12px 0 0 0; font-size: 11px; line-height: 16px; color: #888888;">
+                                Location is approximate. <a href="https://db-ip.com" style="color: #888888; text-decoration: underline;">IP Geolocation by DB-IP</a>
+                            </p>
+                        </td>
+                    </tr>
 
-                            </div>
+                    <!-- Footer -->
+                    <tr>
+                        <td align="center" style="{{ $font }} background-color: #f5f6fa; border-top: 1px solid #e3e5ee; padding: 20px 24px; font-size: 12px; line-height: 18px; color: #777777;">
+                            <strong style="color: #282863; font-size: 14px;">Bookora Publishing</strong><br>
+                            This is an automated notification from the Bookora Publishing website.
+                        </td>
+                    </tr>
 
-                        </div>
-
-                    </div>
-                    <div class="row mx-auto">
-                        <div class="col-md-12">
-
-                            <div class="fields">
-                                <label for="Address">3) Contact # : </label>
-                                <label class="data">@if($_REQUEST['mobileNumber'] != null){{$_REQUEST['mobileNumber']}}@endif</label>
-
-                            </div>
-
-                        </div>
-
-                        <div class="col-md-12">
-
-                            <div class="fields">
-                                <label for="Email">4) Message : </label>
-                                <label class="data">@if($_REQUEST['description'] != null){{$_REQUEST['description']}}@endif</label>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                  
-                </div>
-
-                <!-- Panel 2 -->
-
-                <!-- =====Submit Button===== -->
-            </form>
-        </div>
-    </section>
-
+                </table>
+                <!--[if mso]></td></tr></table><![endif]-->
+            </td>
+        </tr>
+    </table>
 </body>
 
 </html>

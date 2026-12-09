@@ -37,4 +37,16 @@ return [
         'webhook_secret' => env('STRIPE_WEBHOOK_SECRET'),
     ],
 
+    // Free local IP geolocation (DB-IP "IP to City Lite", CC BY 4.0). No API key.
+    // Download/refresh the file with: php artisan geoip:update
+    'geoip' => [
+        'database' => env('GEOIP_DATABASE_PATH', storage_path('app/geoip/dbip-city-lite.mmdb')),
+    ],
+
+    // Hosts that lead forms may be submitted from, used to validate the page URL.
+    // The APP_URL host and its subdomains are always allowed; add more, comma-separated.
+    'lead_tracking' => [
+        'allowed_domains' => array_filter(array_map('trim', explode(',', (string) env('LEAD_ALLOWED_DOMAINS', '')))),
+    ],
+
 ];
