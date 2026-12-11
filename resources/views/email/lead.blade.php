@@ -11,7 +11,7 @@
     $leadName    = $val($_REQUEST['firstName'] ?? null);
     $leadEmail   = $val($_REQUEST['emailAddress'] ?? null);
     $leadPhone   = $val($_REQUEST['mobileNumber'] ?? null);
-    $leadMessage = $val($_REQUEST['description'] ?? null);
+    $leadMessage = $val($lead_message ?? $_REQUEST['description'] ?? null);
 
     // Visitor & submission information (passed in $data by LeadController).
     $ip      = $val($visitor_ip ?? null);

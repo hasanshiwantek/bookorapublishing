@@ -1,11 +1,15 @@
+@props([
+    'heading' => 'What our clients say about us',
+    'intro' => 'The invaluable feedback from our clients fuels us with the passion to outperform and fulfill our vision to reach perfection.',
+])
 <!-- Testimonial Start -->
 <section class="testimonial-bg">
 	<div class="container">
 		<div class="row">
 			<div class="testimonial-header col-md-9 mx-auto text-center">
-				<h2 data-aos="zoom-in-up" data-aos-duration="1000">What our clients say about us</h2>
+				<h2 data-aos="zoom-in-up" data-aos-duration="1000">{{ $heading }}</h2>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-				<p>The invaluable feedback from our clients fuels us with the passion to outperform and fulfill our vision to reach perfection.</p>
+				<p>{{ $intro }}</p>
 			</div>
 			<div class="">
 				<div class="owl-carousel owl-testimonial owl-theme">

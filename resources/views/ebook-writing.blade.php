@@ -1,12 +1,45 @@
 @extends('components.layout')
 
-@section('title') {{'Ebook Writing | Professional Writing Ebook | Bookora Publishing'}} @endsection
+@section('title') {{'Best Ebook Writing Services by Bookora Publishing'}} @endsection
+@section('description'){{'Finding the best ebook writing services is now easy. Bookora Publishing can write, edit, format, design, and publish your ebook, from draft to release.'}}@endsection
 
 @section('canonical')
 <link rel="canonical" href="https://bookorapublishing.com/ebook-writing" />
-<meta name="title" content="Ebook Writing | Professional Writing Ebook | Bookora Publishing">
-<meta name="description" content="Bookora Publishing delivers professional Ebook Writing services. Turn your ideas into engaging digital books with polished content tailored to your readers.">
+<meta name="title" content="Best Ebook Writing Services by Bookora Publishing">
 <meta name="keywords" content="Ebook Writing, writing ebooks,">
+<style>
+    /* eBook Writing page: layout support for the longer content */
+    .exceptional-content h2 {
+        font-size: 40px;
+        font-weight: 700;
+        color: #17154c;
+        text-transform: uppercase;
+        line-height: 50px;
+    }
+    a.inline-link { color: #f89838; text-decoration: underline; }
+    a.inline-link:hover { color: #17154c; }
+    .processwe-bg .row > .col-md-4 { display: flex; }
+    .processwe-bg .process-cart { height: auto !important; width: 100%; }
+    .howdoes-disc p { height: auto !important; overflow: visible !important; }
+    /* CTA banner: keep text in the clear middle of the background, between the book images */
+    .cta-bg .cta-text h2,
+    .cta-bg .cta-text p {
+        max-width: 44vw;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    @media (max-width: 991.98px) {
+        .exceptional-content h2 { font-size: 28px; line-height: 36px; }
+        .cta-bg .cta-text h2,
+        .cta-bg .cta-text p { max-width: 52vw; }
+    }
+    @media (max-width: 576px) {
+        .exceptional-content h2 { font-size: 22px; line-height: 30px; }
+        /* the theme removes the book background on phones, so use the full width */
+        .cta-bg .cta-text h2,
+        .cta-bg .cta-text p { max-width: none; }
+    }
+</style>
 
 @endsection
 
@@ -21,12 +54,13 @@
                 <div class="banner-content">
                     <h5 data-aos="fade-right" data-aos-duration="2000"> <img src="/assets/images/line-2.svg"
                             class="img-fluid px-2" alt="Bookora Publishing">E-book Writing </h5>
-                    <h1> Professional E-book Ghostwriting Services </h1>
+                    <h1>Professional eBook Writing Services</h1>
                     <img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-                    <p>In today’s world, having a simple blog to educate clients or customers is not sufficient. Many
-                        businesses have started to market e-books to tell their stories. Bookora Publishing excels
-                        in helping businesses create an e-book to achieve enhanced credibility, higher sales, and
-                        unparalleled success.</p>
+                    <p>A blog won't set you apart anymore. People want proof that you know your subject properly,
+                        and a well-written ebook gives them that. Bookora Publishing offers the best ebook writing
+                        services for building credibility. They also capture leads and drive sales. Our writers take
+                        you from the first outline to a finished manuscript, and it sounds like you throughout. You
+                        keep running your business.</p>
 
                     <div class="main-banner-btn ">
                         <div class="service-btn">
@@ -143,10 +177,15 @@ event.charCode < 91) || (event.charCode > 96 && event.charCode < 123)" required>
     <div class="container">
         <div class="row">
             <div class="main-heading col-md-12 text-center">
-                <h2 data-aos="zoom-in-up" data-aos-duration="1000">E-books that unlock pathways to success</h2>
+                <h2 data-aos="zoom-in-up" data-aos-duration="1000">eBooks That Build Authority, Leads and Sales</h2>
                 <br>
-                <p>Whether you are a blogger, a businessperson, or a life coach, our ghost-writers can transpire your
-                    messages to the whole <br> world with eloquence and ingenuity.</p>
+                <p>Blog posts get skimmed, then forgotten. An ebook is different. People save it to finish later or
+                    pass on. If you’re a blogger, business owner, coach, or consultant, those extra pages give
+                    readers room to see how you work through a subject. New leads come in. Your sales
+                    conversations have something solid to point to. And you become the expert people call first.
+                    Hire ebook writers through us and you bring the expertise while we handle the writing. Every
+                    ebook we build has one goal behind it: more trust from the readers who matter most to your
+                    business.</p>
                 <img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
             </div>
             <div class="col-md-6  ultimate-main-img my-auto">
@@ -157,14 +196,29 @@ event.charCode < 91) || (event.charCode > 96 && event.charCode < 123)" required>
                     <h5 data-aos="fade-right" data-aos-duration="2000"> <img src="/assets/images/line-2.svg"
                             class="img-fluid px-2" alt="Bookora Publishing">An Effective Marketing Tool For Your
                         Brand</h5>
-                    <h3>Expert Technical Writers for Your Business E-book</h3>
+                    <h2>Hire eBook Writers Who Know Your Industry and Audience</h2>
                     <img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-                    <p>Bookora Publishing is the home of experienced and knowledgeable technical ghost-writers who
-                        help hundreds of businesses consolidate their brand with the text that resonates with your
-                        brand’s identity. <br><br> They perform extensive research on the subject matter, and
-                        comprehensively study the target demographic to develop a firm outline. <br><br> We offer
-                        customized business e-book solutions that include quality content, captivating covers, and
-                        effective marketing, all within your budget.</p>
+                    <p>An ebook about your industry should sound like it came from inside it. So we don't hand
+                        projects to whoever happens to be free. We match you with a ghostwriter who has worked in
+                        your field, whether it’s finance, health, marketing, education, or technology. Through our
+                        <a href="/ghostwriting-services" class="inline-link">ghostwriting services</a>, we’ve worked with business
+                        owners, people writing their first book, and established experts. Your writer learns your
+                        terminology and your goals, and how you talk to customers. A generalist would learn your
+                        market on your time, and you won't pay for that here. Expect a draft that sounds right from
+                        page one, and fewer questions along the way. <br><br> Research comes before writing. Always.
+                        Your ghostwriter looks at your topic and the angles, then at the people you want to reach:
+                        what they know, where they get stuck, what they'll want next. From that we put together a
+                        detailed chapter outline and send it to you. You approve it before anything else happens.
+                        You get the whole structure at once. Spot a chapter that doesn't belong, or something
+                        missing? Say so. You also get a say in the angle, the examples and the tone. Doing this
+                        groundwork first keeps the draft focused and means fewer revisions later. After you sign
+                        off, the writing starts. <br><br> Goals and budgets differ from business to business, so our
+                        packages do too. Maybe all you need is the manuscript. Fine by us. Maybe you want a designed
+                        cover and a launch plan on top of it, and we can include those. Our professional ebook
+                        writing services run from short lead magnets up to full-length books, and you can start
+                        small and add more as your plans grow. If you're after an ebook writer for hire who respects
+                        your budget, start by telling us your plans. We'll put a package together around them. What
+                        it includes gets spelled out before you commit.</p>
                 </div>
                 <div class="exceptional-icon-inner">
                     <div class="exceptional-icon row">
@@ -182,7 +236,7 @@ event.charCode < 91) || (event.charCode > 96 && event.charCode < 123)" required>
                         </div>
                         <div class="col-md-7 py-2">
                             <h2 id="count2">700 +</h2>
-                            <h5>Our Books Written</h5>
+                            <h5>Books Written</h5>
                         </div>
                     </div>
                     <div class="exceptional-icon row">
@@ -231,9 +285,10 @@ event.charCode < 91) || (event.charCode > 96 && event.charCode < 123)" required>
     <div class="container">
         <div class="row">
             <div class="cta-text text-center">
-                <h2>Have a Story That’s Worth Telling?</h2>
+                <h2>Ready to Turn Your Idea Into an eBook?</h2>
                 <img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-                <p>We write your story in a way that renders the readers utterly spellbound.</p>
+                <p>Got something to say? Tell us. Our experts know very well how to express themselves through
+                    words. Here you can find a writer who can let your book shine.</p>
                 <div class=" cta-btn pt-3">
                     <div class="contact-btn">
                         <a href="javascript:;" class="top-btn-1" title="Live Chat" target="_self"
@@ -257,10 +312,11 @@ event.charCode < 91) || (event.charCode > 96 && event.charCode < 123)" required>
     <div class="container">
         <div class="row">
             <div class="main-heading col-md-12 text-center py-3 col-md-9 mx-auto">
-                <h2 data-aos="zoom-in-up" data-aos-duration="1000">WHAT YOU GET WITH OUR WRITING SERVICE</h2>
+                <h2 data-aos="zoom-in-up" data-aos-duration="1000">Professional eBook Writing Services That Put You First</h2>
                 <img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-                <p>Bookora Publishing is the unparalleled leader in writing services because we prioritize the
-                    quality of work and client satisfaction.</p>
+                <p>At Bookora Publishing, quality and client satisfaction come first. Here is what sets us apart if
+                    you want the best eBook writing services. We stay with the project the whole way, up to the
+                    finished file.</p>
             </div>
             <div class="col-md-4">
                 <div class="process-cart">
@@ -269,18 +325,17 @@ event.charCode < 91) || (event.charCode > 96 && event.charCode < 123)" required>
                     <h4>Experience</h4>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp"
                         alt="Bookora Publishing">
-                    <p>Our ghostwriters hold immense experience in working with esteemed authors and aspiring writers
-                        alike.</p>
+                    <p>Our ghostwriters have written for business leaders, coaches and first-time authors, across plenty of industries. Not much surprises them anymore. You'll field fewer questions, things move faster, and the manuscript reads like a seasoned author's. That's 700+ books so far, over more than ten years.</p>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>02</h2>
-                    <h4>Availability</h4>
+                    <h4>Ready to Help</h4>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp"
                         alt="Bookora Publishing">
-                    <p>We are always just a phone call away from you. Have any queries? Contact Now.</p>
+                    <p>Wondering where your project stands is no fun, so don't worry. We stay available to let you know how things are going. Whether you’re going to contact us via call, chat or email, our team will respond to share progress. Looking for an answer to any query or wanting to make any change? Go on. A real person is ready to help.</p>
                 </div>
             </div>
             <div class="col-md-4">
@@ -290,7 +345,7 @@ event.charCode < 91) || (event.charCode > 96 && event.charCode < 123)" required>
                     <h4>Unlimited Revisions</h4>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp"
                         alt="Bookora Publishing">
-                    <p>You can ask us for revisions until you are completely satisfied. No questions asked.</p>
+                    <p>The ebook isn't done until you love it. Want the tone changed? The structure? The content? Don’t hesitate! Just ask as many times as you want. We don't refuse any revision until you're completely satisfied.</p>
                 </div>
             </div>
 
@@ -301,7 +356,7 @@ event.charCode < 91) || (event.charCode > 96 && event.charCode < 123)" required>
                     <h4>Research</h4>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp"
                         alt="Bookora Publishing">
-                    <p>We do not begin working on your project without undergoing thorough research.</p>
+                    <p>Want to produce good content? Solid facts add more to the credibility. Before drafting, our writers dig into your subject first, then your audience and market. Afterward they check the claims that make it into the book. The chapters come out accurate and relevant. They reflect your expertise, and they speak to what your readers care about.</p>
                 </div>
             </div>
             <div class="col-md-4">
@@ -311,7 +366,7 @@ event.charCode < 91) || (event.charCode > 96 && event.charCode < 123)" required>
                     <h4>Ownership</h4>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp"
                         alt="Bookora Publishing">
-                    <p>You always remain the rightful owner of the book and can use your own byline.</p>
+                    <p>We write it. You own it. Full rights stay with you, and the ebook goes out under your own name. We never claim credit. Where and how it's released is your decision.</p>
                 </div>
             </div>
             <div class="col-md-4">
@@ -321,8 +376,7 @@ event.charCode < 91) || (event.charCode > 96 && event.charCode < 123)" required>
                     <h4>Trust</h4>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp"
                         alt="Bookora Publishing">
-                    <p>You can trust us with sensitive information as we are bound by a strict non-disclosure policy.
-                    </p>
+                    <p>Whatever you tell us stays private. Our non-disclosure policy is strict. Your concept, your notes and the manuscript are confidential from the first conversation to the final file. Your project stays between you and our team.</p>
                 </div>
             </div>
         </div>
@@ -335,18 +389,31 @@ event.charCode < 91) || (event.charCode > 96 && event.charCode < 123)" required>
             <div class="col-md-6 my-auto">
                 <div class="ultimate-content">
                     <!-- <h5><img src="/assets/images/line-2.svg" class="img-fluid px-2" alt="Bookora Publishing">Our troupe of diversified songwriters encompasses virtually every genre of music. </h5> -->
-                    <h2>Fiction Ghost-Writers That Perform Wizardry with Words</h2>
+                    <h2>An eBook Writer for Hire Across Fiction and Nonfiction</h2>
                     <img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-                    <p>E-books dominate the literary universe. It is the preferred choice of esteemed authors and
-                        amateur writers alike. It enables less-accomplished writers to self-publish and find
-                        unprecedented success. <br><br>E-books also include an immense catalog of fiction titles, from
-                        historical to fantasy, fairy tales to adult, and medieval to sci-fi. Our fiction ghost-writers
-                        include writers that excel in the mentioned genres and beyond.
-                        <br><br>With heightened competition in this space, writing quality has become a crucial factor.
-                        Bookora Publishing has published hundreds of fiction titles for our clients, which have
-                        rapidly acquired a consolidated fanbase. Our writers bring invaluable experience, unmatched
-                        skills, and heavenly creativity into your next work of fiction. Let us start the first chapter
-                        of your next bestseller by contacting now.
+                    <p>An ebook puts you in front of readers directly. Nothing to print, no bookstore shelf to wait for.
+                        People download it and pass it on, so it's a good way to build an audience. Our
+                        <a href="/non-fiction-writing" class="inline-link">nonfiction writing</a> team can turn your expertise into a
+                        practical guide, a lead magnet, a how-to book, or a business ebook. We put the material in an
+                        order readers can follow and edit each chapter so it teaches what they came to learn. Where
+                        your offer fits, the book can give them a reason to take the next step. Maybe the aim is a
+                        bigger email list. Maybe it's a course launch, or getting a lifetime of experience down on
+                        paper. Whichever it is, we start with a single reader and a single outcome.
+                        <br><br>Fiction deserves the same care. We have a creative team of ghostwriters with expertise
+                        in writing ebooks from versatile genre including fantasy, sci-fi, historical fiction, fairy
+                        tales and romance. Worlds, characters, pacing: they handle all of it, so readers keep turning
+                        pages. The <a href="/fiction-writing" class="inline-link">fiction ghostwriting</a> team can work from a full
+                        outline, a few rough scenes or one spark of an idea. When you’re choosing an ebook writer,
+                        look for someone who can carry a story from its opening through to the ending. Share the plot
+                        and who you’re writing for. We’ll match you with a writer whose style fits the genre. The tone
+                        might be playful. It can be dark.
+                        <br><br>There are hundreds of titles we've worked on. Many are from fiction and the rest from
+                        nonfiction. Clients say the process feels clear and organized. Every project moves forward in
+                        a disciplined way, with a team that gives honest feedback. Most importantly, a project manager
+                        follows it from initial drafts to the last proof. By the end, you have a manuscript you're
+                        glad to publish. Authors and brands already trust us with their ideas. If you're launching
+                        your first ebook, or adding another title to a catalog you already have, we're ready. Reach
+                        out for the best ebook writing services and a free consultation.
                     </p>
                     <div class="main-banner-btn col-md-11">
                         <div class="service-btn">
@@ -367,17 +434,20 @@ event.charCode < 91) || (event.charCode > 96 && event.charCode < 123)" required>
 </section>
 <!-- Ultimate End -->
 <!-- Testimonial Start -->
-<x-testimonials></x-testimonials><!-- Testimonial End -->
+<x-testimonials
+    heading="Hear From the Authors and Brands We Work With"
+    :intro="new \Illuminate\Support\HtmlString('Clients describe working with our writers, editors and project managers in these <a href=\'/testimonials\' class=\'inline-link\'>testimonials</a>.')"></x-testimonials><!-- Testimonial End -->
 <!-- How Does It Work Start -->
 <section class="howdoes-bg">
     <div class="container">
         <div class="row">
             <div class="col-md-8 mx-auto howdoes-header text-center">
-                <h2 data-aos="zoom-in-up" data-aos-duration="1000">We Make Writing Simpler </h2>
+                <h2 data-aos="zoom-in-up" data-aos-duration="1000">Best eBook Writing Services: From First Brief to Final Book</h2>
                 <img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-                <p>Bookora Publishing offers writing services that accompany you at every stage of your journey,
-                    from ghostwriting, formatting, and cover designs, to marketing and publishing. Give us a call now to
-                    embark on your journey towards success.</p>
+                <p>Bookora Publishing takes care of the ebook from the first conversation through launch. The people
+                    who write, edit, design, and market it work together, so you have one team to deal with. You see
+                    what’s been done at each stage and approve it before the team starts the next one. Here’s what
+                    you’ll review along the way.</p>
             </div>
             <div class="col-md-6 pt-5">
                 <div class="howdoes-disc row">
@@ -385,8 +455,7 @@ event.charCode < 91) || (event.charCode > 96 && event.charCode < 123)" required>
                     </div>
                     <div class="col howdoes-disc-content">
                         <h3 data-aos="fade-right">Briefing</h3>
-                        <p>Fill in a few important details about your book and let our project manager guide you from
-                            that moment forward.</p>
+                        <p>What should the ebook help readers do, and how do you want it to sound? Send us your topic, intended audience, and goals. Your project manager will read the brief, follow up on anything that needs clarification, and explain the next step before writing starts. You can take questions to that same person throughout the project.</p>
                     </div>
                 </div>
                 <div class="howdoes-disc row">
@@ -394,8 +463,7 @@ event.charCode < 91) || (event.charCode > 96 && event.charCode < 123)" required>
                     </div>
                     <div class="col howdoes-disc-content">
                         <h3>Selection and Research</h3>
-                        <p>Our strategists select the perfect ghost-writer for your project. The selected writer then
-                            delves into extensive research and crafts an outline for your work.</p>
+                        <p>We use your brief and preferences to choose a writer with relevant experience. The writer spends time on the subject and works out what the intended reader already knows and what they need explained. We then provide a detailed chapter outline for your approval. We begin drafting after you approve the outline.</p>
                     </div>
                 </div>
                 <div class="howdoes-disc row">
@@ -403,8 +471,7 @@ event.charCode < 91) || (event.charCode > 96 && event.charCode < 123)" required>
                     </div>
                     <div class="col howdoes-disc-content">
                         <h3>First Chapter Approval</h3>
-                        <p>The writer pens down the first chapter with the hope of captivating the readers to yearn for
-                            more. </p>
+                        <p>You’ll see the first chapter early enough to judge the voice and style, and to tell us if the subject needs more or less detail. Something off? Say so and we adjust straight away. Once you approve it, we write the rest of the book in that voice.</p>
                     </div>
                 </div>
                 <div class="howdoes-disc row">
@@ -412,8 +479,7 @@ event.charCode < 91) || (event.charCode > 96 && event.charCode < 123)" required>
                     </div>
                     <div class="col howdoes-disc-content">
                         <h3>Editing and Proofreading</h3>
-                        <p>As the writer is crafting your masterpiece, our editors are invested in scrutinizing your
-                            book for a critical review.</p>
+                        <p>As writers are done with their work, then comes editing. Our <a href="/book-editing" class="inline-link">book editing</a> team reads the whole manuscript, looking at the order of the chapters and how one section leads into the next. They also correct grammar and smooth out sentences that interrupt the flow. You can ask for further revisions until you’re satisfied with each page.</p>
                     </div>
                 </div>
                 <div class="howdoes-disc row">
@@ -421,9 +487,7 @@ event.charCode < 91) || (event.charCode > 96 && event.charCode < 123)" required>
                     </div>
                     <div class="col howdoes-disc-content">
                         <h3>Formatting</h3>
-                        <p>Once the manuscript is completed and approved by you, it is formatted to publishing
-                            standards. The book also gets a distinct look with an artistic cover, elegant font
-                            selection, and miscellaneous fine touches.</p>
+                        <p>If you find the manuscript well, we move forward with formatting. We ensure it meets all publishing standards for readers and online stores. We create a custom <a href="/book-cover-design" class="inline-link">cover design</a> that suits the genre and reflects your brand. We choose the type and set the layout so the finished ebook looks professional.</p>
                     </div>
                 </div>
                 <div class="howdoes-disc row">
@@ -431,16 +495,16 @@ event.charCode < 91) || (event.charCode > 96 && event.charCode < 123)" required>
                     </div>
                     <div class="col howdoes-disc-content">
                         <h3>Publishing and Marketing</h3>
-                        <p>After a few finishing touches, your book becomes ready to be published. A customized
-                            marketing plan is also developed.</p>
+                        <p>Once you’ve given final approval, we help you release the ebook on your chosen platforms. A marketing plan built around your goals comes with it. Then the book can find the readers, subscribers and customers you're after.</p>
                     </div>
                 </div>
             </div>
             <div class="col-md-6 my-auto">
                 <div class="howdoes-contact text-center">
                     <div class="col-md-9 mx-auto py-3">
-                        <h3>CONTACT US</h3>
-                        <p>We are an internationally recognized ghostwriting, editing, and publishing agency.</p>
+                        <h3>Start Your eBook With a Free Conversation</h3>
+                        <p>Bookora Publishing is an internationally recognized ghostwriting, editing and publishing
+                            agency. Contact us for the best ebook writing services and a free consultation.</p>
                     </div>
                     <form action='/submitform' id="faram" method='POST'
                         onSubmit='javascript:document.charset="UTF-8"; return checkMandatory51982510000004090015()'

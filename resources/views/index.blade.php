@@ -1,10 +1,10 @@
 @extends('components.layout')
 
-@section('title') {{'Book Writing Services | Self Publishing Services | Bookora Publishing'}} @endsection
+@section('title') {{'Professional Book Writing Services | Bookora Publishing'}} @endsection
+@section('description'){{'Writing, editing, eBook formatting, publishing and marketing for authors. Bookora Publishing helps turn a book idea into a finished book.'}}@endsection
 @section('canonical')
 <link rel="canonical" href="https://bookorapublishing.com/" />
-<meta name="title" content="Book Writing Services | Self Publishing Services | Bookora Publishing">
-<meta name="description" content="Need help writing or publishing a book? Bookora Publishing offers book writing, ghostwriting, editing and self publishing services. Get started today!">
+<meta name="title" content="Professional Book Writing Services | Bookora Publishing">
 <meta name="keywords" content="book writing services, Self Publishing Services, ghost writing book, children's writing books,">
 
 <style>
@@ -321,6 +321,77 @@
       .testimonial-title { font-size: 21px; }
       .testimonial-copy { font-size: 12px; }
     }
+
+    /* Homepage content: headings now use h2 where the theme styled h3 */
+    .exceptional-content h2 {
+      font-size: 40px;
+      font-weight: 700;
+      color: #17154c;
+      text-transform: uppercase;
+      line-height: 50px;
+    }
+    .howdoes-contact h2 {
+      font-size: 35px;
+      font-weight: 700;
+      color: #17154c;
+      padding: 0 0 10px;
+    }
+
+    /* Hero buttons: longer labels, keep each button on one line */
+    .banner-content .main-banner-btn {
+      padding: 0 !important;
+      justify-content: flex-start;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .banner-content .main-banner-btn a {
+      display: inline-block;
+      white-space: nowrap;
+      margin: 0;
+    }
+
+    /* Why Choose cards: room for the longer copy */
+    .leader-card .flip-box-front,
+    .leader-card .flip-box-back { min-height: 370px; }
+
+    /* Services: intro + explore links */
+    .services-header p { max-width: 820px; margin: 15px auto 0; font-size: 17px; }
+    .our-service-card p { font-size: 16px; }
+    .our-service-card .service-explore {
+      display: inline-block;
+      margin: 5px 0 10px;
+      color: #f89838;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .our-service-card .service-explore:hover { color: #17154c; }
+
+    /* Portfolio intro */
+    .portfolio-header p { color: #fff; max-width: 820px; margin: 0 auto; }
+
+    /* Story / writer sections: sub-points */
+    .ultimate-ul.story-points li { padding: 0 0 10px; }
+    .ultimate-content h3.writer-point {
+      font-size: 20px;
+      font-weight: 700;
+      color: #17154c;
+      margin: 15px 0 5px;
+    }
+
+    /* Process steps: show the full step text on tablet/mobile */
+    .howdoes-disc p { height: auto !important; overflow: visible !important; }
+
+    @media (max-width: 991.98px) {
+      .exceptional-content h2 { font-size: 28px; line-height: 36px; }
+      .howdoes-contact h2 { font-size: 28px; }
+    }
+    @media (max-width: 767.98px) {
+      .leader-card .flip-box-front,
+      .leader-card .flip-box-back { min-height: 340px; }
+    }
+    @media (max-width: 576px) {
+      .exceptional-content h2 { font-size: 22px; line-height: 30px; }
+    }
   </style>
 
   <script>
@@ -369,21 +440,23 @@
                 <div class="banner-content">
                     <h5 data-aos="fade-right"> <img src="/assets/images/line-2.svg" class="img-fluid px-2"
                             alt="Bookora Publishing">We Simplify Book Writing </h5>
-                    <h1>The Best Ghostwriting, Editing, Publishing and Book Marketing services</h1>
+                    <h1>Professional Book Writing Services for Every Author</h1>
                     <img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-                    <p>We provide specialized ghostwriting, publishing, editing and miscellaneous writing
-                        services to our clients nationwide.</p>
+                    <p>A book starts as an idea. Getting it written and then into readers' hands takes more time
+                        than most people expect. Bookora Publishing works with first-time and established authors.
+                        We write and edit, design and format, then publish and market. If you're ready to get your
+                        book moving, take a look at our book writing services.</p>
                     <div class="main-banner-btn ">
+                        <div class="contact-btn">
+                            <a href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#exampleModal"> DISCUSS
+                                YOUR BOOK IDEA</a>
+                        </div>
+                        <div class="service-btn">
+                            <a href="#services"> EXPLORE OUR SERVICES </a>
+                        </div>
                         <div class="service-btn">
                             <a href="javascript:;" class="top-btn-1" title="Live Chat" target="_self"
                                 onclick="setButtonURL();"> CHAT NOW</a>
-                        </div>
-                        <div class="contact-btn">
-                            <a href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#exampleModal"> GET A
-                                QUOTE</a>
-                        </div>
-                        <div class="service-btn">
-                            <a href="/contact"> CONTACT US </a>
                         </div>
                     </div>
                     <div class="trust-pilots-link">
@@ -496,14 +569,8 @@
                 <div class="exceptional-content">
                     <h5 data-aos="fade-right" data-aos-duration="2000"> <img src="/assets/images/line-2.svg"
                             class="img-fluid px-2" alt="Bookora Publishing">We Simplify Book Writing</h5>
-                    <h3>Tell Your Story Brilliantly With Bookora Publishing</h3>
+                    <h2>Numbers Behind Our Work</h2>
                     <img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-                    <p>Humans are prolific storytellers but do not share the same skill level when it comes to
-                        writing. Bookora Publishing offers ghostwriting to serve those who possess
-                        remarkable stories but lack the time, skill or both to write on their own. <br><br> We
-                        offer a myriad a writing services, from ghostwriting, editing, formatting, and cover
-                        design, to book marketing and publshing. Contact us now and begin your journey as a
-                        writer.</p>
                 </div>
                 <div class="exceptional-icon-inner">
                     <div class="exceptional-icon row">
@@ -521,7 +588,7 @@
                         </div>
                         <div class="col-md-7 py-2">
                             <h2 id="count2">700 +</h2>
-                            <h5>Our Books Written</h5>
+                            <h5>Books Written</h5>
                         </div>
                     </div>
                     <div class="exceptional-icon row">
@@ -571,9 +638,12 @@
     <div class="container">
         <div class="row">
             <div class="leader-text col-md-9 mx-auto">
-                <h2 data-aos="zoom-in-up" data-aos-duration="1000">Why Our Ghostwriters Are Highly Rated</h2>
+                <h2 data-aos="zoom-in-up" data-aos-duration="1000">Support That Goes Beyond the Manuscript</h2>
                 <img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-                <p>Our work gets featured in prominent news sites, magazines, and blogs.</p>
+                <p>Giving a book to another team takes trust, and not just in your ideas. Your time and creative
+                    direction are involved too. Bookora Publishing, a book writing company, answers that with plain
+                    guidance and quick replies. We also keep a close eye on each project so you're never left
+                    guessing where it stands.</p>
             </div>
             <div class="leader-card ">
                 <div class="box-container row ">
@@ -584,11 +654,10 @@
                                 <div class="inner leader-inner-text color-black">
                                     <img class="flip-box-img img-fluid pb-2" src="/assets/images/icon/icon-4.webp"
                                         alt="Bookora Publishing">
-                                    <h3 class="flip-box-header">Experience</h3>
+                                    <h3 class="flip-box-header">Clear Project Guidance</h3>
                                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp"
                                         alt="Bookora Publishing">
-                                    <p>Our ghostwriters hold immense experience in working with esteemed authors
-                                        and aspiring writers alike.</p>
+                                    <p>We start by talking. We want to hear your concept and who you're writing it for. Your goals matter too. Once we know all that, we can say what kind of support the book needs.</p>
                                 </div>
                             </div>
                             <div class="flip-box-back"
@@ -596,11 +665,10 @@
                                 <div class="inner leader-inner-text color-white">
                                     <img class="flip-box-img img-fluid pb-2" src="/assets/images/icon/icon-4.webp"
                                         alt="Bookora Publishing">
-                                    <h3 class="flip-box-header">Experience</h3>
+                                    <h3 class="flip-box-header">Clear Project Guidance</h3>
                                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp"
                                         alt="Bookora Publishing">
-                                    <p>Our ghostwriters hold immense experience in working with esteemed authors
-                                        and aspiring writers alike.</p>
+                                    <p>We start by talking. We want to hear your concept and who you're writing it for. Your goals matter too. Once we know all that, we can say what kind of support the book needs.</p>
                                 </div>
                             </div>
                         </div>
@@ -612,11 +680,10 @@
                                 <div class="inner leader-inner-text color-black">
                                     <img class="flip-box-img img-fluid pb-2" src="/assets/images/icon/icon-5.webp"
                                         alt="Bookora Publishing">
-                                    <h3 class="flip-box-header">Availability</h3>
+                                    <h3 class="flip-box-header">Responsive Communication</h3>
                                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp"
                                         alt="Bookora Publishing">
-                                    <p>We are always just a phone call away from you. Have any queries? Contact
-                                        Now.</p>
+                                    <p>Questions are welcome at any point. The team sends updates as the project moves through its planned stages.</p>
                                 </div>
                             </div>
                             <div class="flip-box-back"
@@ -624,11 +691,10 @@
                                 <div class="inner leader-inner-text color-white">
                                     <img class="flip-box-img img-fluid pb-2" src="/assets/images/icon/icon-5.webp"
                                         alt="Bookora Publishing">
-                                    <h3 class="flip-box-header">Availability</h3>
+                                    <h3 class="flip-box-header">Responsive Communication</h3>
                                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp"
                                         alt="Bookora Publishing">
-                                    <p>We are always just a phone call away from you. Have any queries? Contact
-                                        Now.</p>
+                                    <p>Questions are welcome at any point. The team sends updates as the project moves through its planned stages.</p>
                                 </div>
                             </div>
                         </div>
@@ -640,11 +706,10 @@
                                 <div class="inner leader-inner-text color-black">
                                     <img class="flip-box-img img-fluid pb-2" src="/assets/images/icon/icon-6.webp"
                                         alt="Bookora Publishing">
-                                    <h3 class="flip-box-header">Unlimited Revisions</h3>
+                                    <h3 class="flip-box-header">Revision Support</h3>
                                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp"
                                         alt="Bookora Publishing">
-                                    <p>You can ask us for revisions until you are completely satisfied. No
-                                        questions asked.</p>
+                                    <p>Got feedback on a draft? Send it over and the team will talk through the changes with you, within the revision terms agreed for your project.</p>
                                 </div>
                             </div>
                             <div class="flip-box-back"
@@ -652,11 +717,10 @@
                                 <div class="inner leader-inner-text color-white">
                                     <img class="flip-box-img img-fluid pb-2" src="/assets/images/icon/icon-6.webp"
                                         alt="Bookora Publishing">
-                                    <h3 class="flip-box-header">Unlimited Revisions</h3>
+                                    <h3 class="flip-box-header">Revision Support</h3>
                                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp"
                                         alt="Bookora Publishing">
-                                    <p>You can ask us for revisions until you are completely satisfied. No
-                                        questions asked.</p>
+                                    <p>Got feedback on a draft? Send it over and the team will talk through the changes with you, within the revision terms agreed for your project.</p>
                                 </div>
                             </div>
                         </div>
@@ -668,11 +732,10 @@
                                 <div class="inner leader-inner-text color-black">
                                     <img class="flip-box-img img-fluid pb-2" src="/assets/images/icon/icon-7.webp"
                                         alt="Bookora Publishing">
-                                    <h3 class="flip-box-header">Quality</h3>
+                                    <h3 class="flip-box-header">Careful Review</h3>
                                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp"
                                         alt="Bookora Publishing">
-                                    <p>We prioritize quality above everything else. That’s our secret to
-                                        success.</p>
+                                    <p>Every stage gets a proper look, whether it's the outline, the first draft, the final manuscript or the publishing files.</p>
                                 </div>
                             </div>
                             <div class="flip-box-back"
@@ -680,11 +743,10 @@
                                 <div class="inner leader-inner-text color-white">
                                     <img class="flip-box-img img-fluid pb-2" src="/assets/images/icon/icon-7.webp"
                                         alt="Bookora Publishing">
-                                    <h3 class="flip-box-header">Quality</h3>
+                                    <h3 class="flip-box-header">Careful Review</h3>
                                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp"
                                         alt="Bookora Publishing">
-                                    <p>We prioritize quality above everything else. That’s our secret to
-                                        success.</p>
+                                    <p>Every stage gets a proper look, whether it's the outline, the first draft, the final manuscript or the publishing files.</p>
                                 </div>
                             </div>
                         </div>
@@ -730,26 +792,34 @@
                     <h5 data-aos="fade-right" data-aos-duration="2000"> <img src="/assets/images/line-2.svg"
                             class="img-fluid px-2" alt="Bookora Publishing"> Have a Story That’s Worth
                         Telling?</h5>
-                    <h2>Transform Your Ideas Into A Great Book With Bookora Publishing</h2>
+                    <h2>Start With the Idea You Already Have</h2>
                     <img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-                    <p>We write your story in a way that renders the readers utterly spellbound. Our wordsmiths
-                        employ their invaluable experience and effective storytelling techniques to captivate
-                        the readers until the last page. <br><br> We can transform your life experiences into a
-                        spectacular tale full of joys and sorrows, struggles and achievements, and everything in
-                        between. Contact us now to have your biography written by our expert writers.</p>
-                    <ul class="ultimate-ul mt-2">
-                        <div class="row ">
-                            <div class="col-md-5 ">
-                                <li>Proper planning & guidance</li>
-                                <li>Inclusive research, editing and reviewing </li>
-                                <li>Drafting of a detailed outline</li>
-                            </div>
-                            <div class="col-md-6 ">
-                                <li>In-depth discussions throughout the process</li>
-                                <li>Final product/service refined to perfection </li>
-                            </div>
-                        </div>
+                    <p>Some books come out of a personal experience. A business idea can be the starting point.
+                        Or maybe it's a fictional character that's stayed in your head, or an idea you've meant to
+                        write down for years. You can begin without having every chapter worked out. We have a
+                        team of professional book writers who can efficiently transform your thoughts into quality
+                        words. <br><br> Before writing begins, we need to know who you hope will read the book.
+                        Then there's the question of how you want it to sound. We keep both answers in view
+                        throughout the project, right up to the final manuscript.</p>
+                    <p class="mt-3"><strong>What goes into the work:</strong></p>
+                    <ul class="ultimate-ul story-points mt-2">
+                        <li><strong>Project Planning:</strong> At the start, we settle the purpose, the scope and
+                            the direction of the book.</li>
+                        <li><strong>Research and Development:</strong> We gather the facts and background material
+                            the manuscript needs. Some details call for a closer look.</li>
+                        <li><strong>Book Outlining:</strong> Your ideas become a detailed plan for the chapters,
+                            showing how the book fits together.</li>
+                        <li><strong>Writer Collaboration:</strong> You'll see drafts while the writing is in
+                            progress. Your comments and preferences help us work out what to change.</li>
+                        <li><strong>Final Refinement:</strong> One more careful read, and any last changes, before
+                            the manuscript moves toward publication.</li>
                     </ul>
+                    <div class="main-banner-btn">
+                        <div class="contact-btn">
+                            <a href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#exampleModal">
+                                LET'S DISCUSS YOUR STORY</a>
+                        </div>
+                    </div>
 
                 </div>
             </div>
@@ -760,84 +830,94 @@
     </div>
 </section>
 <!-- Ultimate End -->
-<section class="our-services-bg">
+<section class="our-services-bg" id="services">
     <div class="container">
         <div class="row">
             <div class="services-header text-center">
                 <h4>OUR SERVICE</h4>
-                <h2 data-aos="zoom-in-up" data-aos-duration="1000">CHECK OUT OUR WORK FROM THE VAULT</h2>
+                <h2 data-aos="zoom-in-up" data-aos-duration="1000">Writing and Publishing, All in One Place</h2>
+                <p>Need help with one part of your book? You can choose just that service. Or, if you'd rather
+                    keep the work together, we can help with the stages leading from the manuscript to
+                    publication and promotion.</p>
             </div>
             <div class="col-md-3 our-service-card-border">
                 <div class="our-service-card ">
-                    <img src="/assets/images/book-cover/s-1.webp" class="img-fluid" alt="Bookora Publishing">
+                    <img src="/assets/images/book-cover/s-7.webp" class="img-fluid" alt="Book Writing - Bookora Publishing">
+                    <h4>Book Writing</h4>
+                    <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp"
+                        alt="Bookora Publishing">
+                    <p>Thinking about a book but haven't started drafting? It might be a novel, a memoir, a biography or a nonfiction book. We work from your concept, organizing and writing the material into a complete manuscript that's easy to follow.</p>
+                    <a href="/ebook-writing" class="service-explore">Explore Book Writing &rarr;</a>
+                </div>
+            </div>
+            <div class="col-md-3 our-service-card-border">
+                <div class="our-service-card ">
+                    <img src="/assets/images/book-cover/s-6.webp" class="img-fluid" alt="Ghostwriting - Bookora Publishing">
+                    <h4>Ghostwriting</h4>
+                    <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp"
+                        alt="Bookora Publishing">
+                    <p>Your ideas, experiences or expertise go in. A manuscript comes out, written in a voice that reflects your vision. That's our book ghostwriting services.</p>
+                    <a href="/ghostwriting-services" class="service-explore">Explore Ghostwriting &rarr;</a>
+                </div>
+            </div>
+            <div class="col-md-3 our-service-card-border">
+                <div class="our-service-card ">
+                    <img src="/assets/images/book-cover/s-3.webp" class="img-fluid" alt="Book Editing and Proofreading - Bookora Publishing">
+                    <h4>Book Editing and Proofreading</h4>
+                    <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp"
+                        alt="Bookora Publishing">
+                    <p>Some drafts need a closer look at the chapter order or the way one passage leads to the next. Others need attention to grammar, wording or details that don't agree. We deal with those issues during editing, then proofread for errors still left on the page.</p>
+                    <a href="/book-editing" class="service-explore">Explore Book Editing &rarr;</a>
+                </div>
+            </div>
+            <div class="col-md-3 our-service-card-border">
+                <div class="our-service-card ">
+                    <img src="/assets/images/book-cover/s-5.webp" class="img-fluid" alt="eBook Formatting - Bookora Publishing">
+                    <h4>eBook Formatting</h4>
+                    <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp"
+                        alt="Bookora Publishing">
+                    <p>Layout matters on a screen. Our ebook formatting services give your manuscript a clean, readable look on compatible digital devices and publishing platforms.</p>
+                    <a href="/book-formatting" class="service-explore">Explore eBook Formatting &rarr;</a>
+                </div>
+            </div>
+            <div class="col-md-3 our-service-card-border2">
+                <div class="our-service-card ">
+                    <img src="/assets/images/book-cover/s-2.webp" class="img-fluid" alt="eBook Publishing - Bookora Publishing">
+                    <h4>eBook Publishing</h4>
+                    <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp"
+                        alt="Bookora Publishing">
+                    <p>Preparing a digital book for release comes with its own files and requirements. We guide you through those and through the remaining steps that make the book available to readers.</p>
+                    <a href="/book-publishing" class="service-explore">Explore eBook Publishing services &rarr;</a>
+                </div>
+            </div>
+            <div class="col-md-3 our-service-card-border2">
+                <div class="our-service-card ">
+                    <img src="/assets/images/book-cover/s-4.webp" class="img-fluid" alt="Book Cover Design - Bookora Publishing">
+                    <h4>Book Cover Design</h4>
+                    <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp"
+                        alt="Bookora Publishing">
+                    <p>A cover needs to look professional. It also has to communicate subject, genre, and tone. Our book cover design services aim for exactly that.</p>
+                    <a href="/book-cover-design" class="service-explore">Explore Cover Design &rarr;</a>
+                </div>
+            </div>
+            <div class="col-md-3 our-service-card-border2">
+                <div class="our-service-card ">
+                    <img src="/assets/images/book-cover/s-1.webp" class="img-fluid" alt="Book Marketing - Bookora Publishing">
                     <h4>Book Marketing</h4>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp"
                         alt="Bookora Publishing">
-                    <p>We have mastered the <br> art of connecting your work <br> with readers throughout the
-                        world. </p>
+                    <p>Marketing support is built around your launch goals. Together we plan how to introduce the book to potential readers, using promotional content.</p>
+                    <a href="/book-marketing" class="service-explore">Explore Book Marketing &rarr;</a>
                 </div>
             </div>
-            <div class="col-md-3 our-service-card-border">
+            <div class="col-md-3">
                 <div class="our-service-card ">
-                    <img src="/assets/images/book-cover/s-2.webp" class="img-fluid" alt="Bookora Publishing">
-                    <h4>Amazon Publishing</h4>
+                    <img src="/assets/images/book-cover/s-8.webp" class="img-fluid pt-2" alt="Author Website Design - Bookora Publishing">
+                    <h4>Author Website Design</h4>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp"
                         alt="Bookora Publishing">
-                    <p>Publish your book <br> like a seasoned <br> professional. </p>
-                </div>
-            </div>
-            <div class="col-md-3 our-service-card-border">
-                <div class="our-service-card ">
-                    <img src="/assets/images/book-cover/s-3.webp" class="img-fluid" alt="Bookora Publishing">
-                    <h4>Book Editing</h4>
-                    <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp"
-                        alt="Bookora Publishing">
-                    <p>Get your book <br> edited by experts.!</p>
-                </div>
-            </div>
-            <div class="col-md-3 our-service-card-border">
-                <div class="our-service-card ">
-                    <img src="/assets/images/book-cover/s-4.webp" class="img-fluid" alt="Bookora Publishing">
-                    <h4>Book Cover <br> Design</h4>
-                    <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp"
-                        alt="Bookora Publishing">
-                    <p>Adorn your book with <br> an aesthetic and relevant cover.</p>
-                </div>
-            </div>
-            <div class="col-md-3 our-service-card-border2">
-                <div class="our-service-card ">
-                    <img src="/assets/images/book-cover/s-5.webp" class="img-fluid" alt="Bookora Publishing">
-                    <h4>Fiction <br> Writing</h4>
-                    <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp"
-                        alt="Bookora Publishing">
-                    <p>Transform your imagination <br> into a great read.</p>
-                </div>
-            </div>
-            <div class="col-md-3 our-service-card-border2">
-                <div class="our-service-card ">
-                    <img src="/assets/images/book-cover/s-6.webp" class="img-fluid" alt="Bookora Publishing">
-                    <h4>Biography <br> Writing</h4>
-                    <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp"
-                        alt="Bookora Publishing">
-                    <p>Transform your life stories <br> into a remarkable biography. </p>
-                </div>
-            </div>
-            <div class="col-md-3 our-service-card-border2">
-                <div class="our-service-card ">
-                    <img src="/assets/images/book-cover/s-7.webp" class="img-fluid" alt="Bookora Publishing">
-                    <h4>Author’s <br> Website</h4>
-                    <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp"
-                        alt="Bookora Publishing">
-                    <p>Showcase your work on a <br> beautiful and responsive website.</p>
-                </div>
-            </div>
-            <div class="col-md-3 ">
-                <div class="our-service-card ">
-                    <img src="/assets/images/book-cover/s-8.webp" class="img-fluid pt-2" alt="Bookora Publishing">
-                    <h4>Article <br> Writing</h4>
-                    <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp"
-                        alt="Bookora Publishing">
-                    <p>Publish professionally <br> written articles on your blog.</p>
+                    <p>Your author website is somewhere readers can find your books, get to know your work and contact you.</p>
+                    <a href="/author-website-design" class="service-explore">Explore Author Websites &rarr;</a>
                 </div>
             </div>
         </div>
@@ -851,14 +931,16 @@
         <div class="row">
             <div class="portfolio-header text-center">
                 <h4>BOOK BEST SELLERS</h4>
-                <h2 data-aos="zoom-in-up" data-aos-duration="1000">Our Books Portfolio</h2>
+                <h2 data-aos="zoom-in-up" data-aos-duration="1000">A Look at Books and Projects</h2>
+                <p>Browse titles and projects linked to the book writing company, Bookora Publishing. You'll
+                    see different book categories and the creative work behind each featured title.</p>
             </div>
             <div class="">
                 <ul class="nav nav-pills mb-3 d-flex justify-content-center portfolio-btn" id="pills-tab"
                     role="tablist">
                     <li class="nav-item" role="presentation">
                         <button class="nav-link active" id="pills-1-tab" data-bs-toggle="pill" data-bs-target="#pills-1"
-                            type="button" role="tab" aria-controls="pills-1" aria-selected="true">FICTON</button>
+                            type="button" role="tab" aria-controls="pills-1" aria-selected="true">FICTION</button>
                     </li>
                     <li class="nav-item" role="presentation">
                         <button class="nav-link" id="pills-2-tab" data-bs-toggle="pill" data-bs-target="#pills-2"
@@ -889,62 +971,62 @@
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/1.webp"><img
                                         src="/assets/images/books/1.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Fiction book cover - Bookora Publishing portfolio"></a>
                             </div>
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/2.webp"><img
                                         src="/assets/images/books/2.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Fiction book cover - Bookora Publishing portfolio"></a>
                             </div>
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/3.webp"><img
                                         src="/assets/images/books/3.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Fiction book cover - Bookora Publishing portfolio"></a>
                             </div>
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/4.webp"><img
                                         src="/assets/images/books/4.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Fiction book cover - Bookora Publishing portfolio"></a>
                             </div>
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/5.webp"><img
                                         src="/assets/images/books/5.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Fiction book cover - Bookora Publishing portfolio"></a>
                             </div>
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/6.webp"><img
                                         src="/assets/images/books/6.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Fiction book cover - Bookora Publishing portfolio"></a>
                             </div>
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/7.webp"><img
                                         src="/assets/images/books/7.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Fiction book cover - Bookora Publishing portfolio"></a>
                             </div>
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/8.webp"><img
                                         src="/assets/images/books/8.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Fiction book cover - Bookora Publishing portfolio"></a>
                             </div>
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/9.webp"><img
                                         src="/assets/images/books/9.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Fiction book cover - Bookora Publishing portfolio"></a>
                             </div>
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/10.webp"><img
                                         src="/assets/images/books/10.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Fiction book cover - Bookora Publishing portfolio"></a>
                             </div>
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/11.webp"><img
                                         src="/assets/images/books/11.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Fiction book cover - Bookora Publishing portfolio"></a>
                             </div>
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/12.webp"><img
                                         src="/assets/images/books/12.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Fiction book cover - Bookora Publishing portfolio"></a>
                             </div>
                         </div>
                     </div>
@@ -953,62 +1035,62 @@
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/biography/b-1.webp"><img
                                         src="/assets/images/books/biography/b-1.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Biography book cover - Bookora Publishing portfolio"></a>
                             </div>
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/biography/b-2.webp"><img
                                         src="/assets/images/books/biography/b-2.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Biography book cover - Bookora Publishing portfolio"></a>
                             </div>
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/biography/b-3.webp"><img
                                         src="/assets/images/books/biography/b-3.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Biography book cover - Bookora Publishing portfolio"></a>
                             </div>
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/biography/b-4.webp"><img
                                         src="/assets/images/books/biography/b-4.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Biography book cover - Bookora Publishing portfolio"></a>
                             </div>
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/biography/b-5.webp"><img
                                         src="/assets/images/books/biography/b-5.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Biography book cover - Bookora Publishing portfolio"></a>
                             </div>
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/biography/b-6.webp"><img
                                         src="/assets/images/books/biography/b-6.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Biography book cover - Bookora Publishing portfolio"></a>
                             </div>
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/biography/b-7.webp"><img
                                         src="/assets/images/books/biography/b-7.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Biography book cover - Bookora Publishing portfolio"></a>
                             </div>
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/biography/b-8.webp"><img
                                         src="/assets/images/books/biography/b-8.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Biography book cover - Bookora Publishing portfolio"></a>
                             </div>
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/biography/b-9.webp"><img
                                         src="/assets/images/books/biography/b-9.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Biography book cover - Bookora Publishing portfolio"></a>
                             </div>
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/biography/b-10.webp"><img
                                         src="/assets/images/books/biography/b-10.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Biography book cover - Bookora Publishing portfolio"></a>
                             </div>
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/biography/b-11.webp"><img
                                         src="/assets/images/books/biography/b-11.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Biography book cover - Bookora Publishing portfolio"></a>
                             </div>
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/biography/b-12.webp"><img
                                         src="/assets/images/books/biography/b-12.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Biography book cover - Bookora Publishing portfolio"></a>
                             </div>
                         </div>
                     </div>
@@ -1017,62 +1099,62 @@
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/fiction/f-1.webp"><img
                                         src="/assets/images/books/fiction/f-1.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Non-fiction book cover - Bookora Publishing portfolio"></a>
                             </div>
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/fiction/f-2.webp"><img
                                         src="/assets/images/books/fiction/f-2.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Non-fiction book cover - Bookora Publishing portfolio"></a>
                             </div>
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/fiction/f-3.webp"><img
                                         src="/assets/images/books/fiction/f-3.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Non-fiction book cover - Bookora Publishing portfolio"></a>
                             </div>
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/fiction/f-4.webp"><img
                                         src="/assets/images/books/fiction/f-4.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Non-fiction book cover - Bookora Publishing portfolio"></a>
                             </div>
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/fiction/f-5.webp"><img
                                         src="/assets/images/books/fiction/f-5.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Non-fiction book cover - Bookora Publishing portfolio"></a>
                             </div>
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/fiction/f-6.webp"><img
                                         src="/assets/images/books/fiction/f-6.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Non-fiction book cover - Bookora Publishing portfolio"></a>
                             </div>
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/fiction/f-7.webp"><img
                                         src="/assets/images/books/fiction/f-7.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Non-fiction book cover - Bookora Publishing portfolio"></a>
                             </div>
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/fiction/f-8.webp"><img
                                         src="/assets/images/books/fiction/f-8.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Non-fiction book cover - Bookora Publishing portfolio"></a>
                             </div>
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/fiction/f-9.webp"><img
                                         src="/assets/images/books/fiction/f-9.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Non-fiction book cover - Bookora Publishing portfolio"></a>
                             </div>
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/fiction/f-10.webp"><img
                                         src="/assets/images/books/fiction/f-10.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Non-fiction book cover - Bookora Publishing portfolio"></a>
                             </div>
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/fiction/f-11.webp"><img
                                         src="/assets/images/books/fiction/f-11.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Non-fiction book cover - Bookora Publishing portfolio"></a>
                             </div>
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/fiction/f-12.webp"><img
                                         src="/assets/images/books/fiction/f-12.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Non-fiction book cover - Bookora Publishing portfolio"></a>
                             </div>
                         </div>
                     </div>
@@ -1081,62 +1163,62 @@
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/romance/r-1.webp"><img
                                         src="/assets/images/books/romance/r-1.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Romance book cover - Bookora Publishing portfolio"></a>
                             </div>
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/romance/r-2.webp"><img
                                         src="/assets/images/books/romance/r-2.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Romance book cover - Bookora Publishing portfolio"></a>
                             </div>
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/romance/r-3.webp"><img
                                         src="/assets/images/books/romance/r-3.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Romance book cover - Bookora Publishing portfolio"></a>
                             </div>
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/romance/r-4.webp"><img
                                         src="/assets/images/books/romance/r-4.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Romance book cover - Bookora Publishing portfolio"></a>
                             </div>
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/romance/r-5.webp"><img
                                         src="/assets/images/books/romance/r-5.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Romance book cover - Bookora Publishing portfolio"></a>
                             </div>
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/romance/r-6.webp"><img
                                         src="/assets/images/books/romance/r-6.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Romance book cover - Bookora Publishing portfolio"></a>
                             </div>
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/romance/r-7.webp"><img
                                         src="/assets/images/books/romance/r-7.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Romance book cover - Bookora Publishing portfolio"></a>
                             </div>
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/romance/r-8.webp"><img
                                         src="/assets/images/books/romance/r-8.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Romance book cover - Bookora Publishing portfolio"></a>
                             </div>
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/romance/r-9.webp"><img
                                         src="/assets/images/books/romance/r-9.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Romance book cover - Bookora Publishing portfolio"></a>
                             </div>
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/romance/r-10.webp"><img
                                         src="/assets/images/books/romance/r-10.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Romance book cover - Bookora Publishing portfolio"></a>
                             </div>
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/romance/r-11.webp"><img
                                         src="/assets/images/books/romance/r-11.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Romance book cover - Bookora Publishing portfolio"></a>
                             </div>
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/romance/r-14.webp"><img
                                         src="/assets/images/books/romance/r-14.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Romance book cover - Bookora Publishing portfolio"></a>
                             </div>
                         </div>
                     </div>
@@ -1145,62 +1227,62 @@
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/thriller/t-1.webp"><img
                                         src="/assets/images/books/thriller/t-1.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Thriller book cover - Bookora Publishing portfolio"></a>
                             </div>
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/thriller/t-2.webp"><img
                                         src="/assets/images/books/thriller/t-2.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Thriller book cover - Bookora Publishing portfolio"></a>
                             </div>
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/thriller/t-3.webp"><img
                                         src="/assets/images/books/thriller/t-3.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Thriller book cover - Bookora Publishing portfolio"></a>
                             </div>
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/thriller/t-4.webp"><img
                                         src="/assets/images/books/thriller/t-4.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Thriller book cover - Bookora Publishing portfolio"></a>
                             </div>
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/thriller/t-5.webp"><img
                                         src="/assets/images/books/thriller/t-5.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Thriller book cover - Bookora Publishing portfolio"></a>
                             </div>
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/thriller/t-6.webp"><img
                                         src="/assets/images/books/thriller/t-6.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Thriller book cover - Bookora Publishing portfolio"></a>
                             </div>
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/thriller/t-7.webp"><img
                                         src="/assets/images/books/thriller/t-7.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Thriller book cover - Bookora Publishing portfolio"></a>
                             </div>
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/thriller/t-8.webp"><img
                                         src="/assets/images/books/thriller/t-8.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Thriller book cover - Bookora Publishing portfolio"></a>
                             </div>
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/thriller/t-9.webp"><img
                                         src="/assets/images/books/thriller/t-9.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Thriller book cover - Bookora Publishing portfolio"></a>
                             </div>
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/thriller/t-10.webp"><img
                                         src="/assets/images/books/thriller/t-10.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Thriller book cover - Bookora Publishing portfolio"></a>
                             </div>
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/thriller/t-11.webp"><img
                                         src="/assets/images/books/thriller/t-11.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Thriller book cover - Bookora Publishing portfolio"></a>
                             </div>
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/thriller/t-12.webp"><img
                                         src="/assets/images/books/thriller/t-12.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Thriller book cover - Bookora Publishing portfolio"></a>
                             </div>
                         </div>
                     </div>
@@ -1209,69 +1291,69 @@
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/children/c-1.webp"><img
                                         src="/assets/images/books/children/c-1.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Children's book cover - Bookora Publishing portfolio"></a>
                             </div>
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/children/c-2.webp"><img
                                         src="/assets/images/books/children/c-2.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Children's book cover - Bookora Publishing portfolio"></a>
                             </div>
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/children/c-3.webp"><img
                                         src="/assets/images/books/children/c-3.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Children's book cover - Bookora Publishing portfolio"></a>
                             </div>
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/children/c-4.webp"><img
                                         src="/assets/images/books/children/c-4.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Children's book cover - Bookora Publishing portfolio"></a>
                             </div>
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/children/c-5.webp"><img
                                         src="/assets/images/books/children/c-5.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Children's book cover - Bookora Publishing portfolio"></a>
                             </div>
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/children/c-6.webp"><img
                                         src="/assets/images/books/children/c-6.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Children's book cover - Bookora Publishing portfolio"></a>
                             </div>
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/children/c-7.webp"><img
                                         src="/assets/images/books/children/c-7.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Children's book cover - Bookora Publishing portfolio"></a>
                             </div>
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/children/c-8.webp"><img
                                         src="/assets/images/books/children/c-8.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Children's book cover - Bookora Publishing portfolio"></a>
                             </div>
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/children/c-9.webp"><img
                                         src="/assets/images/books/children/c-9.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Children's book cover - Bookora Publishing portfolio"></a>
                             </div>
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/children/c-10.webp"><img
                                         src="/assets/images/books/children/c-10.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Children's book cover - Bookora Publishing portfolio"></a>
                             </div>
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/children/c-11.webp"><img
                                         src="/assets/images/books/children/c-11.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Children's book cover - Bookora Publishing portfolio"></a>
                             </div>
                             <div class="col-md-2 p-3">
                                 <a data-fancybox="gallery" href="/assets/images/books/children/c-12.webp"><img
                                         src="/assets/images/books/children/c-12.webp" class="img-fluid"
-                                        alt="Bookora Publishing"></a>
+                                        alt="Children's book cover - Bookora Publishing portfolio"></a>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="portfolio-btn-btm d-flex justify-content-center mx-auto py-4">
-                <a href="/#" data-bs-toggle="modal" data-bs-target="#exampleModal"> GET STARTED</a>
+                <a href="/portfolio"> VIEW OUR PORTFOLIO</a>
             </div>
         </div>
     </div>
@@ -1285,17 +1367,26 @@
                 <div class="ultimate-content">
                     <h5 data-aos="fade-right" data-aos-duration="2000"> <img src="/assets/images/line-2.svg"
                             class="img-fluid px-2" alt="Bookora Publishing"> We are your</h5>
-                    <h2>What Makes Our Ghostwriters Different?</h2>
+                    <h2>Writers Who Follow Your Lead</h2>
                     <img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-                    <p>Our expert team of ghostwriters sets itself apart from the endless competition with their
-                        priceless experience, unwavering passion, and continued emphasis on client satisfaction.
-                    </p> <br>
-                    <p>We are a cut above the rest because our ghostwriters hold invaluable experience. They
-                        have written the finest works of esteemed authors because they possess the skills and
-                        expertise required to perform on the biggest stage. Our team has written all subgenres
-                        in fiction, non-fiction and business. Moreover, their works have been featured in
-                        various Newspapers, Magazines and Blogs. All these facts are testament to the level of
-                        experience that makes our ghostwriters different from the rest.</p>
+                    <p>The writers matter as much as the process does. Our professional book writers handle
+                        fiction, nonfiction, biographies and business books, along with other subjects. There's
+                        research to do, a structure to work out and, of course, the actual writing. Your purpose
+                        and the voice you want on the page guide that work.</p> <br>
+                    <p>Some projects need imagination. Others need real events and ideas presented carefully.
+                        That changes how we approach the writing, but not the need to get your meaning across.
+                        You'll have drafts to comment on while the book is taking shape.</p>
+                    <h3 class="writer-point">Genre and Reader Expectations</h3>
+                    <p>Someone reading a business book expects something different from a novel reader. A
+                        biography has its own demands, too. We take those differences into account when deciding
+                        on the tone and approach.</p>
+                    <h3 class="writer-point">Research and Outlining</h3>
+                    <p>A question might come up halfway through a chapter, or an important detail might be
+                        missing. Research helps us deal with that. The outline gives the material a place and
+                        keeps the manuscript focused.</p>
+                    <h3 class="writer-point">Author Collaboration</h3>
+                    <p class="mb-4">Your feedback steers the content, the writing style and how the finished
+                        manuscript develops.</p>
                     <div class="main-banner-btn col-md-9">
                         <div class="service-btn">
                             <a href="/#" data-bs-toggle="modal" data-bs-target="#exampleModal"> GET STARTED</a>
@@ -1321,9 +1412,10 @@
     <div class="container">
         <div class="row">
             <div class="col-md-8 mx-auto howdoes-header text-center">
-                <h2 data-aos="zoom-in-up" data-aos-duration="1000">Book Reviews </h2>
+                <h2 data-aos="zoom-in-up" data-aos-duration="1000">One Author on Working With Us</h2>
                 <img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-                <p>We have been delivering top-notch services to our clients, which has established us as one of the most trusted book writing, publishing and marketing company in the eyes of every author out there!</p>
+                <p>See what one author says about working with Bookora Publishing, including manuscript
+                    development, editorial help and the final publishing stages.</p>
             </div>
             <main class="testimonial-wrapper">
 
@@ -1416,9 +1508,9 @@
                         <div class="content-column">
                         <div class="quote-mark"><img src="/assets/images/commas.png" alt=""></div>
 
-                        <h1 class="testimonial-title">
+                        <h3 class="testimonial-title">
                         How Bookora Publishing Turned My Manuscript Into a Best-Seller
-                        </h1>
+                        </h3>
 
                         <div class="orange-rule"></div>
 
@@ -1508,11 +1600,11 @@
     <div class="container">
         <div class="row">
             <div class="col-md-8 mx-auto howdoes-header text-center">
-                <h2 data-aos="zoom-in-up" data-aos-duration="1000">We Make Writing Simpler </h2>
+                <h2 data-aos="zoom-in-up" data-aos-duration="1000">From Your Brief to the Finished Book</h2>
                 <img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-                <p>Bookora Publishing offers writing services that accompany you at every stage of your
-                    journey, from ghostwriting, formatting, and cover designs, to marketing and publishing. Give
-                    us a call now to embark on your journey towards success.</p>
+                <p>We don't hand every author the same routine. Early on, we'll talk through what your book
+                    needs and when we'd like you to send material. You'll get drafts to review and updates as
+                    the work goes on. If you haven't approved the direction, we don't move ahead.</p>
             </div>
             <div class="col-md-6 pt-5">
                 <div class="howdoes-disc row">
@@ -1520,9 +1612,8 @@
                         <span>1</span>
                     </div>
                     <div class="col howdoes-disc-content">
-                        <h3 data-aos="fade-right">Briefing</h3>
-                        <p>Fill in a few important details about your book and let our project manager guide you
-                            from that moment forward.</p>
+                        <h3 data-aos="fade-right">Project Briefing</h3>
+                        <p>Send us your idea and goals, along with the genre and audience. Any material you already have is welcome too.</p>
                     </div>
                 </div>
                 <div class="howdoes-disc row">
@@ -1530,9 +1621,8 @@
                         <span>2</span>
                     </div>
                     <div class="col howdoes-disc-content">
-                        <h3>Selection and Research</h3>
-                        <p>Our strategists select the perfect ghost-writer for your project. The selected writer
-                            then delves into extensive research and crafts an outline for your work.</p>
+                        <h3>Research and Writer Selection</h3>
+                        <p>We read through the requirements for your book before choosing a writer. Then we prepare an outline to discuss with you.</p>
                     </div>
                 </div>
                 <div class="howdoes-disc row">
@@ -1540,9 +1630,8 @@
                         <span>3</span>
                     </div>
                     <div class="col howdoes-disc-content">
-                        <h3>First Chapter Approval</h3>
-                        <p>The writer pens down the first chapter with the hope of captivating the readers to
-                            yearn for more. </p>
+                        <h3>First Chapter Review</h3>
+                        <p>The opening chapter is your first chance to see the writing on the page. Tell us what you would change. We develop the rest of the manuscript after that feedback.</p>
                     </div>
                 </div>
                 <div class="howdoes-disc row">
@@ -1550,9 +1639,8 @@
                         <span>4</span>
                     </div>
                     <div class="col howdoes-disc-content">
-                        <h3>Editing and Proofreading</h3>
-                        <p>As the writer is crafting your masterpiece, our editors are invested in scrutinizing
-                            your book for a critical review.</p>
+                        <h3>Writing and Editing</h3>
+                        <p>Editorial reviews run while the manuscript takes shape. Editors check whether the ideas are easy to follow, whether one section leads into the next and whether the details remain consistent.</p>
                     </div>
                 </div>
                 <div class="howdoes-disc row">
@@ -1560,10 +1648,8 @@
                         <span>5</span>
                     </div>
                     <div class="col howdoes-disc-content">
-                        <h3>Formatting</h3>
-                        <p>Once the manuscript is completed and approved by you, it is formatted to publishing
-                            standards. The book also gets a distinct look with an artistic cover, elegant font
-                            selection, and miscellaneous fine touches.</p>
+                        <h3>Formatting and Design</h3>
+                        <p>After you approve the manuscript, we prepare its layout and work on a cover that suits the book.</p>
                     </div>
                 </div>
                 <div class="howdoes-disc row">
@@ -1572,44 +1658,50 @@
                     </div>
                     <div class="col howdoes-disc-content">
                         <h3>Publishing and Marketing</h3>
-                        <p>After a few finishing touches, your book becomes ready to be published. A customized
-                            marketing plan is also developed.</p>
+                        <p>Then the publishing steps get completed, and we discuss how promotion can introduce the book to readers.</p>
                     </div>
                 </div>
             </div>
             <div class="col-md-6 my-auto">
                 <div class="howdoes-contact text-center">
-                    <div class="col-md-9 mx-auto py-3">
-                        <h3>CONTACT US</h3>
-                        <p>We are an internationally recognized ghostwriting, editing, and publishing agency.
-                        </p>
+                    <div class="col-md-10 mx-auto py-3">
+                        <h2>Tell Us What You Want to Create</h2>
+                        <p>Idea only? Working outline? Finished manuscript? Get in touch at whichever stage you're
+                            at. A short description of the book will give us somewhere to start.</p>
+                        <p>For authors seeking book writing services in USA, Bookora Publishing provides writing
+                            and publishing support from its California-registered business.</p>
                     </div>
                     <form action='/submitform' id="faram" method='POST' accept-charset='UTF-8'>
                        @csrf
                         <div class="form-floating mb-3">
-                            <input type="text" name="firstName" class="form-control" id="floatingInput"
-                                placeholder="Name" required>
-                            <label for="floatingInput">Name</label>
+                            <input type="text" name="firstName" class="form-control" id="contactFullName"
+                                placeholder="Full Name" required>
+                            <label for="contactFullName">Full Name</label>
                             <input type="hidden" class="form-control" name="Designation" placeholder="Title"
                                 value="Contact Us Form">
                         </div>
                         <div class="form-floating mb-3">
-                            <input type="email" name="emailAddress" class="form-control" ftype='email' id="floatingPassword"
-                                placeholder="email" required>
-                            <label for="floatingPassword">Email</label>
+                            <input type="email" name="emailAddress" class="form-control" ftype='email' id="contactEmail"
+                                placeholder="Email Address" required>
+                            <label for="contactEmail">Email Address</label>
                         </div>
                         <div class="form-floating mb-3">
-                            <input type="number" name="mobileNumber" class="form-control" id="floatingInput"
-                                placeholder="Number" required>
-                            <label for="floatingInput">Number</label>
+                            <input type="number" name="mobileNumber" class="form-control" id="contactPhone"
+                                placeholder="Phone Number" required>
+                            <label for="contactPhone">Phone Number</label>
+                        </div>
+                        <div class="form-floating mb-3">
+                            <input type="text" name="bookType" class="form-control" id="contactBookType"
+                                placeholder="Type of Book" maxlength="155">
+                            <label for="contactBookType">Type of Book</label>
                         </div>
                         <div class="form-floating">
-                            <textarea class="form-control" name="description" placeholder="Leave a comment here"
-                                id="floatingTextarea2" style="height: 100px"></textarea>
-                            <label for="floatingTextarea2">Message </label>
+                            <textarea class="form-control" name="description" placeholder="Project Details"
+                                id="contactProjectDetails" style="height: 100px"></textarea>
+                            <label for="contactProjectDetails">Project Details</label>
                         </div>
                         <div class="howdoes-contact-btn">
-                            <button type="submit">SEND MESSAGE</button>
+                            <button type="submit">SEND YOUR INQUIRY</button>
                         </div>
 
                     </form>
@@ -1939,20 +2031,23 @@
         </div>
     </div>
 </section> -->
-<x-testimonials></x-testimonials>
+<x-testimonials
+    heading="What Our Clients Say"
+    intro="Clients have shared their experiences with Bookora Publishing. Their comments cover the writing collaboration and editorial support. They also comprise communication and publishing assistance."></x-testimonials>
 <!-- Need To Write Start -->
 <section class="need-to-write-bg">
     <div class="container">
         <div class="row">
             <div class="col-md-10 mx-auto text-center">
                 <div class="needto-inner">
-                    <h2>Get In Touch With Us</h2>
+                    <h2>Your Book Starts With an Idea</h2>
                     <img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-                    <p>Our customer representatives are always available, to answer your queries and provide you
-                        with project updates.</p>
+                    <p>Details can wait. Have a rough idea or a manuscript already in progress? Send it to us. We
+                        can talk about what needs doing next. Explore <strong>professional book writing
+                        services</strong> with Bookora Publishing.</p>
                     <div class="portfolio-btn-btm d-flex justify-content-center mx-auto pt-4">
-                        <a href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#exampleModal"> SCHEDULE A
-                            CONSULTATION</a>
+                        <a href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#exampleModal"> START
+                            YOUR BOOK PROJECT</a>
                         <a href="/testimonials" class="mx-3"> TESTIMONIALS</a>
                     </div>
                 </div>

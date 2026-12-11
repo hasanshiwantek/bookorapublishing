@@ -91,7 +91,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                                     <li><a class="dropdown-item button" href="/song-writing">song writing</a></li>
                                     <li><a class="dropdown-item button" href="/memoir-writing">memoir writing</a>
                                     </li>
-                                    <li><a class="dropdown-item button" href="/_rhyme-writing">rhyme writng</a></li>
+                                    <li><a class="dropdown-item button" href="/rhyme-writing">rhyme writing</a></li>
                                     <li><a class="dropdown-item button" href="/ebook-writing"> ebook writing </a>
                                     </li>
                                     <li><a class="dropdown-item button" href="/novel-writing"> novel writing</a>

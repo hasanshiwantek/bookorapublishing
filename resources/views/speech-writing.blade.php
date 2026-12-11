@@ -1,12 +1,55 @@
 @extends('components.layout')
 
 @section('title') {{'Speech Writing Services Online | Bookora Publishing'}} @endsection
+@section('description'){{'Need a speech that sounds like you? Bookora Publishing writes for your voice, audience, and occasion, so your message lands clearly. Request a quote.'}}@endsection
 
 @section('canonical')
 <link rel="canonical" href="https://bookorapublishing.com/speech-writing" />
 <meta name="title" content="Speech Writing Services Online | Bookora Publishing">
-<meta name="description" content="Get professional speech writing services. Bookora Publishing helps you deliver clear, engaging, and memorable speeches for every occasion.">
 <meta name="keywords" content="speech writing, professional speech writing services, speech writing services online">
+<style>
+    /* Speech Writing page: layout support for the longer content */
+    .banner-content .main-banner-btn,
+    .ultimate-content .main-banner-btn {
+        padding: 0 !important;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 14px;
+    }
+    .banner-content .main-banner-btn a,
+    .ultimate-content .main-banner-btn a {
+        display: inline-block;
+        white-space: nowrap;
+        margin: 0;
+    }
+    .exceptional-content h2 {
+        font-size: 40px;
+        font-weight: 700;
+        color: #17154c;
+        text-transform: uppercase;
+        line-height: 50px;
+    }
+    .processwe-bg .row > .col-md-4 { display: flex; }
+    .processwe-bg .process-cart { height: auto !important; width: 100%; }
+    .howdoes-disc p { height: auto !important; overflow: visible !important; }
+    /* CTA banner: keep text in the clear middle of the background, between the book images */
+    .cta-bg .cta-text h2,
+    .cta-bg .cta-text p {
+        max-width: 44vw;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    @media (max-width: 991.98px) {
+        .exceptional-content h2 { font-size: 28px; line-height: 36px; }
+        .cta-bg .cta-text h2,
+        .cta-bg .cta-text p { max-width: 52vw; }
+    }
+    @media (max-width: 576px) {
+        .exceptional-content h2 { font-size: 22px; line-height: 30px; }
+        .cta-bg .cta-text h2,
+        .cta-bg .cta-text p { max-width: none; }
+    }
+</style>
 @endsection
 
 @section('content')
@@ -19,9 +62,9 @@
 			<div class="col-md-6 my-auto">
 				<div class="banner-content">
 					<h5  data-aos="fade-right" data-aos-duration="2000"> <img src="/assets/images/line-2.svg" class="img-fluid px-2" alt="Bookora Publishing">Speech Writing</h5>
-					<h1>Hire the Finest Speech Ghost Writers </h1>
+					<h1>Speech Writing Services That Sound Like You</h1>
 					<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-					<p>Dazzle your audience with immaculately prepared speeches from our writers.</p>
+					<p>You know what you want to say. Knowing what you want to say doesn’t always make it easy to write—or to stand up and say it. Bookora Publishing’s speech writing services help you put those ideas in order and express them clearly. The occasion shapes the writing: speaking to colleagues calls for a different approach from honoring someone you love or addressing your community. We take that into account when choosing the words. Listeners should recognize your personality in what you say, feel that you’ve considered them, and have time to take in the points that matter.</p>
 
 					<div class="main-banner-btn ">
 	<div class="service-btn">
@@ -121,9 +164,9 @@ event.charCode < 91) || (event.charCode > 96 && event.charCode < 123)" required>
 	<div class="container">
 		<div class="row">
            <div class="main-heading col-md-12 text-center">
-                <h2 data-aos="zoom-in-up" data-aos-duration="1000">We Create Awe-inspiring Speech Scripts</h2>
+                <h2 data-aos="zoom-in-up" data-aos-duration="1000">Give Your Message a Clear Voice and Purpose</h2>
                 <br>
-                <p>Our Speech Writers carefully create inspiring speeches according to your preferred tone, audience, and speaking style. <br><br> We have written numerous speeches for a myriad of politicians, sportspeople, businesspeople, and more.</p>
+                <p>What should people leave with when you stop speaking? Perhaps they’ll understand an idea they hadn’t grasped before. Perhaps they’ll recognize something from their own lives in your experience, or reconsider a view they’ve held. Giving them that much takes more than using up the allotted minutes. <br><br> Maybe you’ve filled a few pages with notes but still don’t have a speech. Or you know what you mean and can’t get the opening right. That’s where we can help. Tell us about the people you’ll be speaking to. What do you want them to get from it? You might want to explain something, share a feeling, or ask them to act. We work from there, keeping the occasion and the way you normally speak in mind. You get a speech made to be listened to.</p>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
 			</div>
 			<div class="col-md-6 ultimate-main-img my-auto">
@@ -131,10 +174,10 @@ event.charCode < 91) || (event.charCode > 96 && event.charCode < 123)" required>
 			</div>
 			<div class="col-md-6 my-auto">
 				<div class="exceptional-content">
-					<h5  data-aos="fade-right" data-aos-duration="2000"> <img src="/assets/images/line-2.svg" class="img-fluid px-2" alt="Bookora Publishing">Get a script that suits your style</h5>
-					<h3>Speech Writing that Makes a Difference</h3>
+					<h5  data-aos="fade-right" data-aos-duration="2000"> <img src="/assets/images/line-2.svg" class="img-fluid px-2" alt="Bookora Publishing">Written in Your Voice, for Your Audience and Occasion</h5>
+					<h2>Professional Speech Writing Services With a Personal Approach</h2>
 					<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-					<p>Whether it’s a political address, a press event, a valedictory speech, a motivational talk, or a wedding toast, our writers ensure that your words will create a positive impact on your audience. <br> <br> Our speech writers professionally design and curate your speech with your preferred tone, your target audience, and the nature of your message in mind. <br><br> Contact us now for the perfect speech that is custom-tailored just for you.</p>
+					<p>People bring their own knowledge of a subject to an event, as well as expectations about what they’ll hear and reasons for being interested. Industry leaders want something different from the guests at a wedding, so that’s where we start. Let us know who’s coming and why you’ve been asked to speak. We need to hear what matters to you, too. You can send notes or personal experiences to draw on, describe the tone you have in mind, and tell us which subjects to avoid. With that, we can find a direction that suits this occasion and no other. <br><br> Next comes structure. Your material gets organized around one central message. An example can explain it; a story can give it depth. We choose supporting material for the contribution it makes to that message, without letting it take over. We also work out how to get from the opening to the closing, planning the transitions so listeners can follow the progression. If research is needed, we look for information that backs up your purpose. The personal stories and claims about your experience, though, come from you. That keeps the speech rooted in details you can stand behind. <br><br> A speech gets heard, so our professional speech writing services check how every line sounds out loud. Tell us if the formality is wrong or a passage simply doesn’t sound like you. The script needs to be something you can rehearse confidently, then make your own in the delivery.</p>
 				</div>
 				<div class="exceptional-icon-inner">
 	<div class="exceptional-icon row">
@@ -200,9 +243,9 @@ counter("count1", 0, 10 , 3000);
 	<div class="container">
 		<div class="row">
 			<div class="cta-text text-center">
-				<h2>Have a Story That’s Worth Telling?</h2>
+				<h2>Have Something Important to Say?</h2>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-				<p>We write your story in a way that renders the readers utterly spellbound.</p>
+				<p>Bring us your occasion, key ideas, and speaking time. We’ll talk through the support you need and the next steps. Whether you’re holding a rough outline or a full first draft, it gives us something to build on.</p>
 				<div class=" cta-btn pt-3">
 					<div class="contact-btn">
 						<a href="javascript:;" class="top-btn-1" title="Live Chat" target="_self" onclick="setButtonURL();"> Live Chat</a>
@@ -225,9 +268,9 @@ counter("count1", 0, 10 , 3000);
     <div class="container">
         <div class="row">
             <div class="main-heading col-md-12 text-center py-3 col-md-9 mx-auto">
-                <h2  data-aos="zoom-in-up" data-aos-duration="1000">WHAT YOU GET WITH OUR WRITING SERVICE</h2>
+                <h2  data-aos="zoom-in-up" data-aos-duration="1000">What You Get With Our Speech Writing Services</h2>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-                <p>Bookora Publishing is the unparalleled leader in writing services because we prioritize the quality of work and client satisfaction.</p>
+                <p>You’re trusting another person with words you’ll have to say yourself. We take our direction from what you want the speech to accomplish. You can steer the direction, read the draft, and ask for the changes we’ve agreed on.</p>
 			</div>
             <div class="col-md-4">
                 <div class="process-cart">
@@ -235,7 +278,7 @@ counter("count1", 0, 10 , 3000);
                     <h2>01</h2>
                     <h4>Experience</h4>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>Our ghostwriters hold immense experience in working with esteemed authors and aspiring writers alike.</p>
+                    <p>We look beyond whether a sentence is grammatically correct. Does it belong in this speech? Does the tone fit the occasion, and can a listener follow the move to the next idea? Working through those questions gives the material direction. Your notes become connected parts of a speech, with wording that works aloud.</p>
                 </div>
             </div>
             <div class="col-md-4">
@@ -244,16 +287,16 @@ counter("count1", 0, 10 , 3000);
                     <h2>02</h2>
                     <h4>Availability</h4>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>We are always just a phone call away from you. Have any queries? Contact Now.</p>
+                    <p>Sending the brief doesn’t always settle every question. You might remember some useful context later, or want to check something after reading the draft. Get in touch through the communication channel we’ve agreed to use. When you explain exactly what you mean, it’s easier for us to write what you’re expecting.</p>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>03</h2>
-                    <h4>Unlimited Revisions</h4>
+                    <h4>Revisions</h4>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>You can ask us for revisions until you are completely satisfied. No questions asked.</p>
+                    <p>A draft on the page often shows you what you’d like to stress or say another way. Point out what you’d like changed. We can work on the language, reconsider the arrangement, or adjust how the speech comes across. Your project agreement sets out the revisions included and the way requests are handled.</p>
                 </div>
             </div>
 
@@ -263,7 +306,7 @@ counter("count1", 0, 10 , 3000);
                     <h2>04</h2>
                     <h4>Research</h4>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>We do not begin working on your project without undergoing thorough research.</p>
+                    <p>Facts earn their place by helping you make your point; the right ones give it more weight. We research the subjects included in the agreed brief and review supporting details. Anything personal is yours to confirm: anecdotes, organizational information, and any statement that needs your approval.</p>
                 </div>
             </div>
             <div class="col-md-4">
@@ -272,7 +315,7 @@ counter("count1", 0, 10 , 3000);
                     <h2>05</h2>
                     <h4>Ownership</h4>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>You always remain the rightful owner of the book and can use your own byline.</p>
+                    <p>This speech is written for you to use. It isn’t a template we recycle. Ownership and usage rights are spelled out in the agreement, so read those terms before work begins and you’ll know what you’re getting and how you can use it.</p>
                 </div>
             </div>
             <div class="col-md-4">
@@ -281,7 +324,7 @@ counter("count1", 0, 10 , 3000);
                     <h2>06</h2>
                     <h4>Trust</h4>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>You can trust us with sensitive information as we are bound by a strict non-disclosure policy.</p>
+                    <p>Personal experiences and business information often sit at the heart of a speech. Before you send the relevant information, settle how it will be shared and what confidentiality you expect. Use the channels agreed for the project. A non-disclosure arrangement, if you need one, belongs in the written project agreement before the writing starts.</p>
                 </div>
             </div>
         </div>
@@ -294,9 +337,9 @@ counter("count1", 0, 10 , 3000);
 			<div class="col-md-6 my-auto">
 				<div class="ultimate-content">
 					<!-- <h5><img src="/assets/images/line-2.svg" class="img-fluid px-2" alt="Bookora Publishing">Our troupe of diversified songwriters encompasses virtually every genre of music. </h5> -->
-					<h2>A portmanteau of extra-ordinary oratory and exceptional writing</h2>
+					<h2>A Custom Speech Writing Service for Your Occasion</h2>
 					<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-					<p> Bookora Publishing understands that you want your next speech to be perfect. That is why our writers carefully assess your requirements and ensure that the written speech provides you with unwavering confidence to relay your message with clarity and conviction. <br><br>Our writers delve deep into your particular niche to study the relevant jargon and other intricacies. They also ensure that the pauses, emphases, etc. match with your speaking style, and the tone required for the message to retain its efficacy. <br><br>Have an important public speaking event soon? Leave the speech writing to our experts and focus on the event without any worries. <br><br>Contact us now to have our speech writing experts create a faultless speech, custom-tailored for you. </p>
+					<p>A business audience’s time is limited, and a speech has to respect that. It also needs a clear purpose. An event opening won’t have quite the same purpose as a speech recognizing employees. You may instead be putting forward an idea or explaining a new direction. We decide what information belongs by looking at what listeners need to understand. Technical material needs explaining without letting the detail obscure the point; an example can help give an abstract idea something concrete. How we address the room depends on your role and the setting. The speech may need formality, encouragement, a conversational manner, or a more direct tone. For keynote and motivational speeches, we take a different starting point. There we look for one central idea that leaves the audience with something useful to remember, and we build it from relevant insights and experiences and keep broad claims out. <br><br> An emotional passage needs restraint, so it says something honest without exaggerating it. Graduation and farewell speeches can look back and then turn toward what’s next. The memories and perspective are yours. Our job is to help you express them clearly. <br><br> A press statement may be heard well beyond the people in front of you. Community addresses and campaign messages can also reach audiences with quite different expectations, which makes the choice of words and emphasis particularly important. We write from your approved position and the information you provide to support it. Opinions remain distinct from statements of fact. Where legal, regulatory, or specialist approval is necessary, arrange it before you give the speech. As with any occasion, our custom speech writing service works from your brief rather than a prepared script. Include the event date and audience, the time you have to speak, and what you hope to achieve. We’ll discuss a suitable scope and work out what we need from you before drafting begins.</p>
 					<div class="main-banner-btn col-md-11">
 						<div class="service-btn">
 							<a href="#" data-bs-toggle="modal" data-bs-target="#exampleModal"> GET STARTED</a>
@@ -315,65 +358,67 @@ counter("count1", 0, 10 , 3000);
 </section>
 <!-- Ultimate End -->
 <!-- Testimonial Start -->
-<x-testimonials></x-testimonials><!-- Testimonial End -->
+<x-testimonials
+    heading="What Our Clients Say About Us"
+    intro="Picking a writing partner is personal. Here’s what clients say about working with Bookora Publishing and the support they received."></x-testimonials><!-- Testimonial End -->
 <!-- How Does It Work Start -->
 <section class="howdoes-bg">
 	<div class="container">
 		<div class="row">
 			<div class="col-md-8 mx-auto howdoes-header text-center">
-				<h2 data-aos="zoom-in-up" data-aos-duration="1000">We Make Writing Simpler </h2>
+				<h2 data-aos="zoom-in-up" data-aos-duration="1000">From First Ideas to a Speech You Can Deliver</h2>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-				<p>Bookora Publishing offers writing services that accompany you at every stage of your journey, from ghostwriting, formatting, and cover designs, to marketing and publishing. Give us a call now to embark on your journey towards success.</p>
+				<p>An outline can come later. To get started, send the notes or questions you have, or describe the occasion in your own words. You can do this remotely and review the drafts through our speech writing services online.</p>
 			</div>
 			<div class="col-md-6 pt-5">
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num" data-aos="fade-right"  data-aos-duration="1000"><span>1</span></div>
 					<div class="col howdoes-disc-content">
 						<h3 data-aos="fade-right">Briefing</h3>
-						<p>Fill in a few important details about your book and let our project manager guide you from that moment forward.</p>
+						<p>The most important information that we ask is the event details, including the venue, available time, and target audience. Your intentions and message are our priority. We might polish wordings but try to keep the original idea and core the same as you want. Please tell us what must stay out as well.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num"  data-aos="fade-right"  data-aos-duration="2000"><span>2</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>Selection and Research</h3>
-						<p>Our strategists select the perfect ghost-writer for your project. The selected writer then delves into extensive research and crafts an outline for your work.</p>
+						<h3>Writer Selection and Research</h3>
+						<p>We review your requirements to identify a suitable writing approach. Any necessary research follows the agreed scope. We’ll come back to you about gaps or unclear information, and ask for confirmation where it’s needed. That happens before we use the material in the central message or to support it.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num"  data-aos="fade-right"  data-aos-duration="3000"><span>3</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>First Chapter Approval</h3>
-						<p>The writer pens down the first chapter with the hope of captivating the readers to yearn for more. </p>
+						<h3>Outline and Direction Approval</h3>
+						<p>You review the proposed structure before the full speech takes shape. Look at where the emphasis falls. You can ask us to bring in a story, remove a subject, or give a point more attention. Making those decisions at the outline stage keeps the message on course and saves rewriting once there’s a full draft.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num"  data-aos="fade-right"  data-aos-duration="4000"><span>4</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>Editing and Proofreading</h3>
-						<p>As the writer is crafting your masterpiece, our editors are invested in scrutinizing your book for a critical review.</p>
+						<h3>Speech Drafting</h3>
+						<p>We start the full draft after you approve the direction. That means writing the opening and closing as well as the main points and the passages between them. Your intended delivery and the people listening guide the wording. We connect the ideas in language you can speak naturally, allowing time for the moments that need it instead of packing the script too tightly.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num"  data-aos="fade-right"  data-aos-duration="5000"><span>5</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>Formatting</h3>
-						<p>Once the manuscript is completed and approved by you, it is formatted to publishing standards. The book also gets a distinct look with an artistic cover, elegant font selection, and miscellaneous fine touches.</p>
+						<h3>Rechecking and Revisions</h3>
+						<p>Try saying the draft aloud. Mark the words you stumble over and the passages that don’t get your message across, then tell us what needs attention. Specific comments give us something useful to work with. We handle the revisions your agreement covers, and if a request would change the original scope, we’ll clarify that with you.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num" data-aos="fade-right"  data-aos-duration="6000"><span>6</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>Publishing and Marketing</h3>
-						<p>After a few finishing touches, your book becomes ready to be published. A customized marketing plan is also developed.</p>
+						<h3>Final Review and Delivery</h3>
+						<p>Once the script is ready from our expert writers, it undergoes final checking. It ensure that there’s no error left behind. The revised script is then delivered. Once you have it, rehearse the speech and check how long it takes. Need delivery cues or a particular layout? Raise that when the project scope is being set.</p>
 					</div>
 				</div>
 			</div>
 			<div class="col-md-6 my-auto">
 				<div class="howdoes-contact text-center">
 					<div class="col-md-9 mx-auto py-3">
-						<h3>CONTACT US</h3>
-						<p>We are an internationally recognized ghostwriting, editing, and publishing agency.</p>
+						<h3>Let’s Put Your Message Into Words</h3>
+						<p>So, why wait? Share your event details and deadline with Bookora Publishing. Request a quote and explain your message and speaking style, along with any requirements for the project. That gives us the information to discuss speech writing support suited to you.</p>
 					</div>
 					<form action='/submitform' id="faram" method='POST'
                         onSubmit='javascript:document.charset="UTF-8"; return checkMandatory51982510000004090015()'

@@ -33,14 +33,15 @@ class LeadController extends Controller
             $lead->firstName=$request->firstName;
             $lead->emailAddress=$request->emailAddress;
             $lead->mobileNumber=$request->mobileNumber;
-            $lead->description=$request->description;
+            $lead->description=$this->leadDescription($request);
             $lead->c_pkg=$request->c_pkg;
-    
+
             $lead->save();
-    
+
             $data["email"] = "sales@bookorapublishing.com";
             $data["title"] = "From Bookora Publishing";
             $data["body"] = "This is Demo";
+            $data["lead_message"] = $lead->description;
 
             // Visitor & submission details (email only; not stored in the database).
             $data = array_merge($data, $this->visitorDetails($request));
@@ -55,6 +56,26 @@ class LeadController extends Controller
             return redirect('/thank-you')->withSuccess('Form Submitted Successfully');
     
         
+    }
+
+    /**
+     * The lead's message. Forms that ask for a type of book (homepage contact form)
+     * send it as "bookType"; there is no column for it, so it is put at the top of
+     * the description. Other forms send no bookType and their description is unchanged.
+     */
+    private function leadDescription(Request $request): ?string
+    {
+        $description = $request->description;
+        $bookType = is_scalar($request->bookType) ? trim((string) $request->bookType) : '';
+
+        if ($bookType === '') {
+            return $description;
+        }
+
+        $bookType = mb_substr($bookType, 0, 155);
+        $details = is_scalar($description) ? trim((string) $description) : '';
+
+        return "Type of Book: {$bookType}" . ($details !== '' ? "\n\n{$details}" : '');
     }
 
     /**
