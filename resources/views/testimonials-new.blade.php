@@ -732,10 +732,123 @@
                 </div>
                 </section>
 
+                <section class="testimonial-section second">
+                <div class="container px-2 px-md-3">
+                    <div class="row g-0 testimonial-row">
+
+                    <div class="col-lg-7">
+                        <div class="content-column">
+                        <div class="quote-mark"><img src="/assets/images/commas.png" alt=""></div>
+
+                        <h1 class="testimonial-title">
+                        Cómo Bookora Publishing convirtió mi manuscrito en un éxito de ventas
+                        </h1>
+
+                        <div class="orange-rule"></div>
+
+                        <p class="testimonial-copy">
+                        "Hola, soy Mariluz Orjuela y 
+                        este es nuestro libro Luke the Keeshond On the
+                         Farm. Quiero agradecer a Book Ora y especialmente a Ronnie 
+                         Adams por su apoyo, consejos y paciencia durante todo el proceso.
+                        </p>
+                        </div>
+                    </div>
+                    <div class="col-lg-5 media-column">
+                        <div class="video-wrapper">
+
+                            <video
+                            class="video-bg"
+                            muted
+                            loop
+                            playsinline
+                            poster="/assets/images/thumbnails/testimonial-6.png">
+                            <source src="/assets/testimonials/spanish.mp4" type="video/mp4">
+                            Your browser does not support HTML5 video.
+                            </video>
+
+                            <video
+                            class="testimonial-video"
+                            controls
+                            controlsList="nodownload"
+                            preload="metadata"
+                            poster="/assets/images/thumbnails/testimonial-6.png">
+                            <source src="/assets/testimonials/spanish.mp4" type="video/mp4">
+                            Your browser does not support HTML5 video.
+                            </video>
+
+                        </div>
+                    </div>
+                   
+                </div>
+            </div>
+                </section>
+
+
+                 <section class="testimonial-section first mt-5">
+                <div class="container px-2 px-md-3">
+                    <div class="row g-0 testimonial-row">
+
+                    <div class="col-lg-5 media-column">
+                        <div class="video-wrapper">
+
+                            <video
+                            class="video-bg"
+                            muted
+                            loop
+                            playsinline
+                            poster="/assets/images/thumbnails/testimonial-6-1.png">
+                            <source src="/assets/testimonials/englis.mp4" type="video/mp4">
+                            Your browser does not support HTML5 video.
+                            </video>
+
+                            <video
+                            class="testimonial-video"
+                            controls
+                            controlsList="nodownload"
+                            preload="metadata"
+                            poster="/assets/images/thumbnails/testimonial-6-1.png">
+                            <source src="/assets/testimonials/englis.mp4" type="video/mp4">
+                            Your browser does not support HTML5 video.
+                            </video>
+
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-7">
+                        <div class="content-column">
+                        <div class="quote-mark"><img src="/assets/images/commas.png" alt=""></div>
+
+                        <h1 class="testimonial-title">
+                        I would like to thank bookora publishing
+                        </h1>
+
+                        <div class="orange-rule"></div>
+
+                        <p class="testimonial-copy">
+                        I am Mary Luz Orjuela and this is my new book, Luke the Keeshond On the Farm. 
+                        I want to thank Book Ora and especially Ronnie Adams for all their support, their
+                         guidance and patience during the whole publishing process.
+                        </p>
+                        </div>
+                    </div>
+
+                    </div>
+                </div>
+                </section>
+
             </main>
         </div>
     </div>
 </section>
+
+
+
+            </main>
+        </div>
+    </div>
+</section>
+
 <!-- How Does It Work End -->
 
 <section class="cta1-bg">
