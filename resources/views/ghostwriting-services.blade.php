@@ -1,12 +1,63 @@
 @extends('components.layout')
 
-@section('title') {{'Professional Book Ghostwriting Services | Bookora Publishing'}} @endsection
+@section('title') {{'Ghostwriting Services for Books | Bookora Publishing'}} @endsection
+@section('description'){{'Turn your idea, notes, or draft into a manuscript with Bookora Publishing’s ghostwriting services. Tell us about your book and request a project quote.'}}@endsection
 
 @section('canonical')
 <link rel="canonical" href="https://bookorapublishing.com/ghostwriting-services" />
-<meta name="title" content="Professional Book Ghostwriting Services | Bookora Publishing">
-<meta name="description" content="Bring your book ideas to life with Bookora Publishing's professional ghostwriting services. Get expert support to create engaging, polished, publish-ready books.">
+<meta name="title" content="Ghostwriting Services for Books | Bookora Publishing">
 <meta name="keywords" content="Ghostwriting services, Professional ghostwriters, Book ghostwriting services, Memoir ghostwriting services, Business book ghostwriter">
+<style>
+    /* Ghostwriting Services page: layout support for the longer content */
+    .banner-content .main-banner-btn,
+    .ultimate-content .main-banner-btn {
+        padding: 0 !important;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 14px;
+    }
+    .banner-content .main-banner-btn a,
+    .ultimate-content .main-banner-btn a {
+        display: inline-block;
+        white-space: nowrap;
+        margin: 0;
+    }
+    .ultimate-content h3.sub-heading {
+        font-size: 24px;
+        font-weight: 700;
+        color: #17154c;
+        padding: 20px 0 8px;
+    }
+    .howdoes-contact h2 {
+        font-size: 35px;
+        font-weight: 700;
+        color: #17154c;
+        padding: 0 0 10px;
+    }
+    a.inline-link { color: #f89838; text-decoration: underline; }
+    a.inline-link:hover { color: #17154c; }
+    .processwe-bg .row > .col-md-4 { display: flex; }
+    .processwe-bg .process-cart { height: auto !important; width: 100%; }
+    .howdoes-disc p { height: auto !important; overflow: visible !important; }
+    /* CTA banner: keep text in the clear middle of the background, between the book images */
+    .cta-bg .cta-text h2,
+    .cta-bg .cta-text p {
+        max-width: 44vw;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .process-cart h3 { font-size: 25px; color: #000; font-weight: 700; }
+    @media (max-width: 991.98px) {
+        .ultimate-content h3.sub-heading { font-size: 21px; }
+        .howdoes-contact h2 { font-size: 28px; }
+        .cta-bg .cta-text h2,
+        .cta-bg .cta-text p { max-width: 52vw; }
+    }
+    @media (max-width: 576px) {
+        .cta-bg .cta-text h2,
+        .cta-bg .cta-text p { max-width: none; }
+    }
+</style>
 @endsection
 
 @section('content')
@@ -19,19 +70,16 @@
 			<div class="col-md-6  my-auto">
 				<div class="banner-content">
 					<h5  data-aos="fade-right" data-aos-duration="2000"> <img src="/assets/images/line-2.svg" class="img-fluid px-2" alt="Bookora Publishing">Top-Ranked Ghostwriting Services</h5>
-					<h1>Top Ranked Affordable and Professional Ghostwriting Services. </h1>
+					<h1>Ghostwriting Services</h1>
 					<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-					<p>Bookora Publishing provides exceptional yet affordable ghostwriting services in all genres that transform your raw ideas into remarkable reads. Contact now to become an acclaimed author with the help of our experts.</p>
+					<p>Your book might start with a folder of notes, a story you’ve told for years, or three chapters you want to finish. Bookora Publishing’s ghostwriting services help you work with a writer to turn that material into a manuscript. You bring the story and decide how it should sound. Your writer helps shape the chapters, and you give feedback as the draft takes form. Select Request Quote to tell us about your book.</p>
 
 					<div class="main-banner-btn ">
-	<div class="service-btn">
-	    <a href="javascript:;" class="top-btn-1" title="Live Chat" target="_self" onclick="setButtonURL();"> CHAT NOW</a>
-	</div>
 	<div class="contact-btn">
-		<a href="#" data-bs-toggle="modal" data-bs-target="#exampleModal"> GET A QUOTE</a>
+		<a href="#" data-bs-toggle="modal" data-bs-target="#exampleModal"> REQUEST QUOTE</a>
 	</div>
 	<div class="service-btn">
-		<a href="/contact"> CONTACT US </a>
+	    <a href="javascript:;" class="top-btn-1" title="Live Chat" target="_self" onclick="setButtonURL();"> LIVE CHAT</a>
 	</div>
 </div>							<div class="trust-pilots-link">
 					    <ul>
@@ -121,18 +169,19 @@ event.charCode < 91) || (event.charCode > 96 && event.charCode < 123)" required>
 	<div class="container">
 		<div class="row">
            <div class="main-heading col-md-12 text-center">
-                <h2 data-aos="zoom-in-up" data-aos-duration="1000">Exceptional Ghostwriting Services</h2>
+                <h2 data-aos="zoom-in-up" data-aos-duration="1000">Book Ghostwriting Services From Idea to Manuscript</h2>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
+				<p>Bring whatever you’ve collected so far. A timeline can give a family story its shape. A voice recording can preserve the way you tell an anecdote, including details you might skip in a written summary. If you’ve already drafted part of the book, point out the pages that sound most like you and the places where you’ve stalled.</p>
 			</div>
 			<div class="col-md-6 mx-auto ultimate-main-img my-auto">
 				<img src="/assets/images/story.webp" class="img-fluid" alt="Bookora Publishing">
 			</div>
 			<div class="col-md-6">
 				<div class="exceptional-content">
-					<h5  data-aos="fade-right" data-aos-duration="2000"> <img src="/assets/images/line-2.svg" class="img-fluid px-2" alt="Bookora Publishing">The Undisputed Leaders in Ghost Writing</h5>
-					<h3>A Remarkable Team of Ghostwriters That Covers Every Genre </h3>
-					<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-					<p>Bookora Publishing houses a massively experienced team of ghostwriters in all genres and their countless sub-genres. We offer top-quality writing services that enable you to express yourself like an author with years of training and experience. </p>
+					<p>When you compare ghostwriters for hire, look at how a writer’s experience fits your book and your readers. A writer working on a business guide might ask for case examples that make an idea easier to apply. A novelist might ask what a character wants in the opening scene and how long you want readers to wait for the answer.</p>
+					<p>It helps to talk about voice early. Share a passage of your own writing or describe the tone you’re going for. If you explain big ideas through stories from work, for example, tell us which ones you often use. If certain phrases sound too formal for you, flag them. Those specifics give the writer something to work with when drafting your opening chapter.</p>
+					<p>An outline gives you another chance to shape the book. For a life story, you might decide to open with a turning point and introduce the earlier years where they help readers make sense of it. For a practical book, you might put a short example before a longer explanation. You can review those choices before they affect a full draft. Who you’re writing for also shapes the outline. A chapter for readers who know your field can move quickly through background that a first-time reader would need spelled out.</p>
+					<p>For the first conversation, tell us who you hope will read the book, roughly how long you want it to be, and whether you have a deadline. Let us know if you’d like help with interviews, research, or untangling an existing draft. The length, state of the material, research needed, and revision scope all help determine the quote and schedule.</p>
 				</div>
 					<div class="exceptional-icon-inner">
 	<div class="exceptional-icon row">
@@ -200,9 +249,9 @@ counter("count1", 0, 10 , 3000);
 	<div class="container">
 		<div class="row">
 			<div class="cta-text text-center">
-				<h2>Have a Story That’s Worth Telling?</h2>
+				<h2>Tell Us Where Your Book Stands</h2>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-				<p>We write your story in a way that renders the readers utterly spellbound.</p>
+				<p>If you’re choosing a ghostwriting agency, tell us the genre, what you’ve written so far, the length you have in mind, and when you need it. Use Live Chat, call us, or select Get Started to discuss the project.</p>
 				<div class=" cta-btn pt-3">
 					<div class="contact-btn">
 						<a href="javascript:;" class="top-btn-1" title="Live Chat" target="_self" onclick="setButtonURL();"> Live Chat</a>
@@ -225,35 +274,35 @@ counter("count1", 0, 10 , 3000);
     <div class="container">
         <div class="row">
             <div class="main-heading col-md-12 text-center py-3 col-md-9 mx-auto">
-                <h2  data-aos="zoom-in-up" data-aos-duration="1000">WHAT YOU GET WITH OUR WRITING SERVICE</h2>
+                <h2  data-aos="zoom-in-up" data-aos-duration="1000">What Our Professional Ghostwriting Services Cover</h2>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-                <p>Bookora Publishing is the unparalleled leader in writing services because we prioritize the quality of work and client satisfaction.</p>
+                <p>Before writing starts, we’ll discuss how you’ll share material, review drafts, and receive the finished work. A clear agreement gives you a place to check those details as the book develops.</p>
 			</div>
             <div class="col-md-4">
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>01</h2>
-                    <h4>Experience</h4>
+                    <h3>Experience</h3>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>Our ghostwriters hold immense experience in working with esteemed authors and aspiring writers alike.</p>
+                    <p>Ask a ghostwriting company how it would match a writer to your particular book. We look at your genre and what your material needs. A writer who can organize interviews may be a good fit for a life story with decades of material to sort through.</p>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>02</h2>
-                    <h4>Availability</h4>
+                    <h3>Availability</h3>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>We are always just a phone call away from you. Have any queries? Contact Now.</p>
+                    <p>Tell us how you prefer to share notes and who can answer questions about the draft. If an editor or family member will give feedback, agree on who gathers it. That gives the writer a clear contact when there’s a detail to settle.</p>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>03</h2>
-                    <h4>Unlimited Revisions</h4>
+                    <h3>Writing Revisions</h3>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>You can ask us for revisions until you are completely satisfied. No questions asked.</p>
+                    <p>We’ll discuss the revision rounds included in your project and when to send comments. Mark the passages you want to revisit and explain what feels off. If your plans change midway through the book, we can discuss how that affects the work and schedule.</p>
                 </div>
             </div>
 
@@ -261,27 +310,27 @@ counter("count1", 0, 10 , 3000);
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>04</h2>
-                    <h4>Research</h4>
+                    <h3>Research</h3>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>We do not begin working on your project without undergoing thorough research.</p>
+                    <p>A project might draw on interviews, letters, articles, or notes you’ve saved over time. Tell us which materials are available and where there are gaps. For example, an old letter may help place an event in the right year or clarify who was there.</p>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>05</h2>
-                    <h4>Ownership</h4>
+                    <h3>Ownership and Credit</h3>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>You always remain the rightful owner of the book and can use your own byline.</p>
+                    <p>We’ll go through the agreement with you so you know who holds the manuscript rights and whose name appears on the book. If your publisher has specific credit or delivery requirements, share them early. We can address those details before the writing gets underway.</p>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>06</h2>
-                    <h4>Trust</h4>
+                    <h3>Confidentiality</h3>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>You can trust us with sensitive information as we are bound by a strict non-disclosure policy.</p>
+                    <p>We handle unpublished manuscripts and project materials under our non-disclosure policy. Tell us if some material needs special handling or if you want to limit who sees a draft. We can discuss how to share interviews, notes, and chapters with the people involved.</p>
                 </div>
             </div>
         </div>
@@ -293,10 +342,12 @@ counter("count1", 0, 10 , 3000);
 		<div class="row">
 			<div class="col-md-6">
 				<div class="ultimate-content">
-					<h5  data-aos="fade-right" data-aos-duration="2000"> <img src="/assets/images/line-2.svg" class="img-fluid px-2" alt="Bookora Publishing"> OUR EXCEPTIONAL APPROACH IN GIVING</h5>
-					<h2>Our Skills Can Turn Your Ideas into A Bestseller</h2>
+					<h2>Ghostwriting for Novels, Biographies, and Memoirs</h2>
 					<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-					<p>Our Ghostwriting services empower thousands of people to tell their stories without going through the steep learning curve of the art of book writing. Our masterly team of wordsmiths already possesses the skills required to convert your unrefined thoughts into stunning reads. We are boundless in terms of creativity. Our ghosts have written hundreds of top-rated books in several genres of varying prevalence. We understand that your needs differ from the rest; that is why our ghostwriters are fully equipped to help you write the book of your dreams to perfection. <br><br>Bookora Publishing exists to enable you to tell exceptional stories to guide, educate, inspire, and motivate others, for the sake of a better world. <br><br>Contact now to learn about the art of ghostwriting and discuss your ideas in detail to begin your journey as a successful author. </p>
+					<p>Our fiction ghostwriting services can help you develop a plot, build characters, and choose a point of view. Say you have an opening scene where a character receives a letter. The writer can help you decide what the letter reveals, what the character does with it, and which details the reader learns first. That opening also gives you a way to test whether the dialogue sounds like the people you imagined. If you have a premise or sample scene, share it when you explore our <a href="/fiction-writing" class="inline-link">fiction writing services</a>.</p>
+					<p>With novel ghostwriting services, questions about pacing and continuity become especially important as the draft grows. A promise made in chapter two may need to pay off near the end. A character’s decision has to make sense in light of what they know at that point. An outline and regular chapter reviews can help track those details. The same review can catch a subplot that disappears for several chapters. Our <a href="/novel-writing" class="inline-link">novel writing services</a> can support you as you develop the full story.</p>
+					<p>For biography ghostwriting services, begin with what you know about the subject and the records you have available. Interviews might provide different accounts of the same event. Letters, dated photographs, or other records can help you place those accounts in order. List the events that matter to the book and flag any dates or details that need checking. A chronology can also show where you need another interview. Explore our <a href="/biography-writing" class="inline-link">biography writing services</a> if you’re documenting someone’s life.</p>
+					<p>Our memoir ghostwriting services can help you decide which experiences belong in the story you want to tell. A memoir about returning to a hometown might start on the day you come back and bring in earlier memories as you revisit places. Share scenes you remember clearly, phrases you’d use to tell the story aloud, and any subjects you want to handle with care. Discuss those boundaries before interviews begin. Learn more about our <a href="/memoir-writing" class="inline-link">memoir writing services</a> if you’re ready to shape those experiences into chapters.</p>
                 <!--     <ul class="ultimate-ul">
                         <div class="row ">
                             <div class="col-md-4 ">
@@ -329,65 +380,65 @@ counter("count1", 0, 10 , 3000);
 </section>
 <!-- Ultimate End -->
 <!-- Testimonial Start -->
-<x-testimonials></x-testimonials><!-- Testimonial End -->
+<x-testimonials heading="What Authors Say About Bookora Publishing" :intro="new \Illuminate\Support\HtmlString('Read our <a href=\'/testimonials\' class=\'inline-link\'>client testimonials</a> for authors’ accounts of developing a plot, reviewing drafts, and preparing their books for publication.')"></x-testimonials><!-- Testimonial End -->
 <!-- How Does It Work Start -->
 <section class="howdoes-bg">
 	<div class="container">
 		<div class="row">
 			<div class="col-md-8 mx-auto howdoes-header text-center">
-				<h2 data-aos="zoom-in-up" data-aos-duration="1000">We Make Writing Simpler </h2>
+				<h2 data-aos="zoom-in-up" data-aos-duration="1000">How We Write Your Book With You</h2>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-				<p>Bookora Publishing offers writing services that accompany you at every stage of your journey, from ghostwriting, formatting, and cover designs, to marketing and publishing. Give us a call now to embark on your journey towards success.</p>
+				<p>You’ll have a chance to review the book at several points, from its outline to the completed manuscript. We’ll agree on what you want help with, what material you’ll provide, and when to give feedback. Early feedback can guide the chapters that follow.</p>
 			</div>
 			<div class="col-md-6 pt-5">
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num" data-aos="fade-right"  data-aos-duration="1000"><span>1</span></div>
 					<div class="col howdoes-disc-content">
-						<h3 data-aos="fade-right">Briefing</h3>
-						<p>Fill in a few important details about your book and let our project manager guide you from that moment forward.</p>
+						<h3 data-aos="fade-right">Share Your Book Idea</h3>
+						<p>Tell us what the book is about and who you want to read it. Share any notes, recordings, draft pages, or outline you already have. If you’re aiming for a certain length or need to meet a deadline, bring that to the first discussion.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num"  data-aos="fade-right"  data-aos-duration="2000"><span>2</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>Selection and Research</h3>
-						<p>Our strategists select the perfect ghost-writer for your project. The selected writer then delves into extensive research and crafts an outline for your work.</p>
+						<h3>Match and Outline</h3>
+						<p>We’ll discuss which writer suits your genre and the work involved. Once the direction is clear, the writer can organize your material into an outline. Review the proposed chapters, point out what’s missing, and agree on any interviews or research needed before drafting.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num"  data-aos="fade-right"  data-aos-duration="3000"><span>3</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>First Chapter Approval</h3>
-						<p>The writer pens down the first chapter with the hope of captivating the readers to yearn for more. </p>
+						<h3>Review the First Chapter</h3>
+						<p>Read the opening chapter for voice, pace, and level of detail. An anecdote might need more room, or a line of dialogue might sound unlike you. Tell the writer what you’d change so the next chapters can follow the direction you’ve approved.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num"  data-aos="fade-right"  data-aos-duration="4000"><span>4</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>Editing and Proofreading</h3>
-						<p>As the writer is crafting your masterpiece, our editors are invested in scrutinizing your book for a critical review.</p>
+						<h3>Draft and Revise</h3>
+						<p>The writer drafts the remaining chapters and flags questions as they come up. When you review the work, point to specific passages and explain what you want to change. We’ll handle that feedback within the agreed revision rounds and discuss any changes to scope.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num"  data-aos="fade-right"  data-aos-duration="5000"><span>5</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>Formatting</h3>
-						<p>Once the manuscript is completed and approved by you, it is formatted to publishing standards. The book also gets a distinct look with an artistic cover, elegant font selection, and miscellaneous fine touches.</p>
+						<h3>Edit and Prepare the Files</h3>
+						<p>Once you approve the draft, we’ll confirm the file format and any editing, proofreading, or formatting included in your project. If you want a separate review of the book’s structure or sentences, ask which <a href="/book-editing" class="inline-link">book editing services</a> fit the manuscript at that stage.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num" data-aos="fade-right"  data-aos-duration="6000"><span>6</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>Publishing and Marketing</h3>
-						<p>After a few finishing touches, your book becomes ready to be published. A customized marketing plan is also developed.</p>
+						<h3>Deliver the Manuscript</h3>
+						<p>We’ll send the agreed files and review what you need for your next step. If you plan to hand the book to an editor, designer, or publisher, tell us what they expect to receive. Ask about our <a href="/book-publishing" class="inline-link">book publishing services</a> if you want help preparing for release.</p>
 					</div>
 				</div>
 			</div>
 			<div class="col-md-6 my-auto">
 				<div class="howdoes-contact text-center">
 					<div class="col-md-9 mx-auto py-3">
-						<h3>CONTACT US</h3>
-						<p>We are an internationally recognized ghostwriting, editing, and publishing agency.</p>
+						<h2>Get a Quote for Your Book</h2>
+						<p>Share your genre, draft stage, approximate length, and deadline. Select Send Message for a quote on our ghostwriting services.</p>
 					</div>
 					<form action='/submitform' id="faram" method='POST'
                         onSubmit='javascript:document.charset="UTF-8"; return checkMandatory51982510000004090015()'

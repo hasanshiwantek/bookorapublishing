@@ -1,12 +1,62 @@
 @extends('components.layout')
 
-@section('title') {{'Amazon KDP & eBook Publishing Services | Bookora Publishing'}} @endsection
+@section('title') {{'Book Publishing Services for Authors by Bookora Publishing'}} @endsection
+@section('description'){{'Book publishing services covering editing, design, formatting, and publication support. Talk through your manuscript with Bookora Publishing. Request a quote.'}}@endsection
 
 @section('canonical')
 <link rel="canonical" href="https://bookorapublishing.com/book-publishing" />
-<meta name="title" content="Amazon KDP & eBook Publishing Services | Bookora Publishing">
-<meta name="description" content="Get professional book publishing services from Bookora Publishing, including eBook, Kindle, and Amazon KDP publishing to bring your book to readers.">
+<meta name="title" content="Book Publishing Services for Authors by Bookora Publishing">
 <meta name="keywords" content="Book publishing services, Book publishing company, Book publishers in USA, Book publishing companies in USA, eBook publishing services, Book Publishing, Publish a book, Amazon book publishing, Amazon KDP publishing services, Kindle publishing services, Amazon book marketing">
+<style>
+    /* Book Publishing page: layout support for the longer content */
+    .banner-content .main-banner-btn,
+    .ultimate-content .main-banner-btn {
+        padding: 0 !important;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 14px;
+    }
+    .banner-content .main-banner-btn a,
+    .ultimate-content .main-banner-btn a {
+        display: inline-block;
+        white-space: nowrap;
+        margin: 0;
+    }
+    .ultimate-content h3.sub-heading {
+        font-size: 24px;
+        font-weight: 700;
+        color: #17154c;
+        padding: 20px 0 8px;
+    }
+    .howdoes-contact h2 {
+        font-size: 35px;
+        font-weight: 700;
+        color: #17154c;
+        padding: 0 0 10px;
+    }
+    a.inline-link { color: #f89838; text-decoration: underline; }
+    a.inline-link:hover { color: #17154c; }
+    .processwe-bg .row > .col-md-4 { display: flex; }
+    .processwe-bg .process-cart { height: auto !important; width: 100%; }
+    .howdoes-disc p { height: auto !important; overflow: visible !important; }
+    /* CTA banner: keep text in the clear middle of the background, between the book images */
+    .cta-bg .cta-text h2,
+    .cta-bg .cta-text p {
+        max-width: 44vw;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    @media (max-width: 991.98px) {
+        .ultimate-content h3.sub-heading { font-size: 21px; }
+        .howdoes-contact h2 { font-size: 28px; }
+        .cta-bg .cta-text h2,
+        .cta-bg .cta-text p { max-width: 52vw; }
+    }
+    @media (max-width: 576px) {
+        .cta-bg .cta-text h2,
+        .cta-bg .cta-text p { max-width: none; }
+    }
+</style>
 @endsection
 
 @section('content')
@@ -19,19 +69,17 @@
 			<div class="col-md-6 my-auto">
 				<div class="banner-content">
 					<h5  data-aos="fade-right" data-aos-duration="2000"> <img src="/assets/images/line-2.svg" class="img-fluid px-2" alt="Bookora Publishing">Book Publishing </h5>
-					<h1>Hassle Free Amazon Book Publishing Services </h1>
+					<h1>Book Publishing Services From Your Manuscript to Readers</h1>
 					<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-					<p>Self-Publishing can be tiresome, expensive, and largely ineffective. Hire our experts for seamless publishing that is built for your book’s success.</p>
+					<p>After writing the manuscript, you still have decisions to make before readers can find, buy, and enjoy the book. At Bookora Publishing, our book publishing services help you work out what comes next, using your manuscript, preferred formats, and publication goals to guide the plan.</p>
+					<p>We’ll explain the editorial preparation, cover design, and publication support your book needs and show you where your input is needed. Share your draft with us, discuss the work ahead, and request a quote that explains the scope before you commit to your publishing project.</p>
 
 					<div class="main-banner-btn ">
-	<div class="service-btn">
-	    <a href="javascript:;" class="top-btn-1" title="Live Chat" target="_self" onclick="setButtonURL();"> CHAT NOW</a>
-	</div>
 	<div class="contact-btn">
-		<a href="#" data-bs-toggle="modal" data-bs-target="#exampleModal"> GET A QUOTE</a>
+		<a href="#" data-bs-toggle="modal" data-bs-target="#exampleModal"> REQUEST QUOTE</a>
 	</div>
 	<div class="service-btn">
-		<a href="/contact"> CONTACT US </a>
+	    <a href="javascript:;" class="top-btn-1" title="Live Chat" target="_self" onclick="setButtonURL();"> LIVE CHAT</a>
 	</div>
 </div>							<div class="trust-pilots-link">
 					    <ul>
@@ -121,9 +169,9 @@ event.charCode < 91) || (event.charCode > 96 && event.charCode < 123)" required>
 	<div class="container">
 		<div class="row">
            <div class="main-heading col-md-12 text-center">
-                <h2 data-aos="zoom-in-up" data-aos-duration="1000">Get Featured on The Front Page</h2>
+                <h2 data-aos="zoom-in-up" data-aos-duration="1000">A Book Publishing Company With a Clear Plan for Your Manuscript</h2>
                 <br>
-                <p>Our book publishers have what It takes to get you featured on Amazon Kindle’s front page.</p>
+                <p>Your starting point should shape your publishing plan. As a book publishing company, Bookora works with authors who need help preparing a rough draft and those ready to discuss publication. A novel, memoir, and business guide each place different demands on editing, design, and presentation. We begin by discussing your manuscript, intended readers, and preferred reading formats. That conversation helps identify the work still needed and the material you can already supply. Whether this is your first title or your next release, you should understand the recommended services. Each service should support the book you want to publish.</p>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
 			</div>
 			<div class="col-md-6 ultimate-main-img my-auto">
@@ -131,10 +179,8 @@ event.charCode < 91) || (event.charCode > 96 && event.charCode < 123)" required>
 			</div>
 			<div class="col-md-6 my-auto">
 				<div class="exceptional-content">
-					<h5  data-aos="fade-right" data-aos-duration="2000"> <img src="/assets/images/line-2.svg" class="img-fluid px-2" alt="Bookora Publishing">Launch Your Book Like A Pro</h5>
-					<h3>Amazon Book Publishing with Your Success in Mind</h3>
-					<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-					<p>Publishing seems like a straightforward task though it's anything but that. It is a professional discipline that requires proper teamwork, coordination, and planning. <br><br>Bookora Publishing’s book publishers have years of experience working with esteemed authors to help them publish their book on Amazon KDP, complete with a well-designed book cover, beautifully-written tags, and descriptions,</p>
+					<p>The practical details matter just as much as the plan. Your proposed scope can bring together <a href="/book-editing" class="inline-link">book editing</a>, <a href="/book-cover-design" class="inline-link">book cover design</a>, interior preparation, book descriptions, and publication assistance. We explain which services apply to your manuscript and which would be separate additions. If you need book publishing services in the USA, talk to Bookora about your manuscript and the formats you have in mind. Check what the fee covers before work starts: the deliverables, revision allowance, and files you’ll receive. You should also know what we need from you and when we’ll ask for your approval.</p>
+					<p>Compare book publishing companies by the work included in their packages. Ask each company what happens if you change the manuscript or want a design revised. Find out who manages the publishing account and which files you’ll receive. Then check whether its quote covers your book’s needs. We base our discussion of the work and its estimated timeline on length, illustrations, editing, format choices, and revision allowances, since each can affect cost and scheduling. If you have a preferred release date, tell us early so we can consider it alongside preparation and review stages. Bring your questions to the conversation and make your decision with the details in front of you.</p>
 				</div>
 				<div class="exceptional-icon-inner">
 	<div class="exceptional-icon row">
@@ -200,9 +246,9 @@ counter("count1", 0, 10 , 3000);
 	<div class="container">
 		<div class="row">
 			<div class="cta-text text-center">
-				<h2>Have a Story That’s Worth Telling?</h2>
+				<h2>Discuss What Your Book Needs Before Publication</h2>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-				<p>We write your story in a way that renders the readers utterly spellbound.</p>
+				<p>Tell us about your manuscript’s progress, your preferred format, and publication goal. We will help you identify the next steps and discuss the support your project needs. Start a conversation with Bookora and ask for a quote built around your book’s requirements.</p>
 				<div class=" cta-btn pt-3">
 					<div class="contact-btn">
 						<a href="javascript:;" class="top-btn-1" title="Live Chat" target="_self" onclick="setButtonURL();"> Live Chat</a>
@@ -225,35 +271,35 @@ counter("count1", 0, 10 , 3000);
     <div class="container">
         <div class="row">
             <div class="main-heading col-md-12 text-center py-3 col-md-9 mx-auto">
-                <h2  data-aos="zoom-in-up" data-aos-duration="1000">WHAT YOU GET WITH OUR WRITING SERVICE</h2>
+                <h2  data-aos="zoom-in-up" data-aos-duration="1000">What Our Professional Book Publishing Services Cover</h2>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-                <p>Bookora Publishing is the unparalleled leader in writing services because we prioritize the quality of work and client satisfaction.</p>
+                <p>A publishing plan should explain the work behind each deliverable. These six areas help you understand what to discuss, what to review, and how the agreed support fits your manuscript.</p>
 			</div>
             <div class="col-md-4">
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>01</h2>
-                    <h4>Experience</h4>
+                    <h4>Manuscript Readiness</h4>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>Our ghostwriters hold immense experience in working with esteemed authors and aspiring writers alike.</p>
+                    <p>Find out what needs attention before design begins. We discuss your draft’s condition and the editorial work appropriate to its stage. Your scope identifies the agreed level of preparation, so you can decide how to address remaining issues while preserving the voice of your book.</p>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>02</h2>
-                    <h4>Availability</h4>
+                    <h4>Cover and Interior Design</h4>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>We are always just a phone call away from you. Have any queries? Contact Now.</p>
+                    <p>Give readers a clear sense of your book before they read the first chapter. Cover concepts and interior samples let you review the visual direction. Discuss typography, layout, selected formats, and included files so the finished presentation reflects your genre and the reading experience you want.</p>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>03</h2>
-                    <h4>Unlimited Revisions</h4>
+                    <h4>Publication File Checks</h4>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>You can ask us for revisions until you are completely satisfied. No questions asked.</p>
+                    <p>Small file problems can interrupt an otherwise careful publication plan. Formatting and preview checks can reveal spacing problems, awkward page breaks, misplaced images, or navigation issues. Look through the files for your selected formats, then confirm the agreed corrections before submission to your chosen platform.</p>
                 </div>
             </div>
 
@@ -261,27 +307,27 @@ counter("count1", 0, 10 , 3000);
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>04</h2>
-                    <h4>Research</h4>
+                    <h4>Book Details and Metadata</h4>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>We do not begin working on your project without undergoing thorough research.</p>
+                    <p>A clear description and consistent publication details help readers understand your book. We’ll discuss the title, author information, and other listing material, including who supplies it. Where category or keyword research is included, review that work before the listing is prepared.</p>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>05</h2>
-                    <h4>Ownership</h4>
+                    <h4>Author Rights and Approvals</h4>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>You always remain the rightful owner of the book and can use your own byline.</p>
+                    <p>Before work begins, read the terms on copyright and royalties, including how publishing accounts and file access will be handled. The agreement should also explain who gives final approval. If anything is unclear, ask. What’s written should match the arrangements you expect for your book and its publication.</p>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>06</h2>
-                    <h4>Trust</h4>
+                    <h4>Coordinated Project Support</h4>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>You can trust us with sensitive information as we are bound by a strict non-disclosure policy.</p>
+                    <p>Your project plan shows the milestones, communication arrangements, and points for your review. Check how many revision rounds are included, what happens at handover, and when support ends. Knowing how later changes are handled also helps you plan for the period after publication.</p>
                 </div>
             </div>
         </div>
@@ -294,9 +340,12 @@ counter("count1", 0, 10 , 3000);
 			<div class="col-md-6 my-auto">
 				<div class="ultimate-content">
 					<!-- <h5><img src="/assets/images/line-2.svg" class="img-fluid px-2" alt="Bookora Publishing">Our troupe of diversified songwriters encompasses virtually every genre of music. </h5> -->
-					<h2>Amazon Publishing Services for Aspiring Writers</h2>
+					<h2>Self Publishing Services Built Around Your Publication Goals</h2>
 					<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-					<p>Amazon has undoubtedly made it easier for aspiring authors to quickly make a mark. However, it has also significantly heightened the competition. There are millions of aspiring authors who upload their books on the biggest literary platform on earth. In this sea of books, how can an author ensure that their work receives the prominence that it truly deserves? That is precisely the reason why you need expert publishers from Bookora Publishing. We can help you gain a clear competitive advantage through careful planning and remarkable execution. <br><br>Our publishing services encompass everything from alluring book cover designs, well-written tags and descriptions, thought-provoking titles, and more. Contact us now to get your book published by the best in the business.</p>
+					<p>Publishing independently involves decisions about both the book and the work needed to release it. Our self publishing services help you discuss those decisions with a team that can coordinate the agreed preparation and publication tasks. When choosing a self publishing company, ask how its fees relate to its deliverables and where your responsibilities begin. With Bookora, use the proposal to establish the services you are commissioning, the material you will supply, and the approvals needed along the way. That gives your project a practical starting point.</p>
+					<p>Choose formats with your readers in mind. A text-led manuscript may need a different layout approach from a book with illustrations, tables, or detailed page designs. How your readers will use the book helps us discuss its preparation for ebook or print. Our <a href="/book-formatting" class="inline-link">book formatting</a> service can be considered as part of that work. Let us know how you expect the book to be read. That helps us explain the formats your project covers, their layout requirements, and the files included. Check which other formats are available before adding them to your publication plan.</p>
+					<p>Planning an Amazon KDP release? Bookora can help prepare your cover presentation and book description for publication. Ask about upload assistance and who handles each task. Before submission, settle the details of account access, author information, and pricing, including responsibility for any ISBN or imprint information. The agreed workflow should show where you review the listing material and authorize submission. If you want availability beyond your selected platform, ask about the specific distribution options and any separate work or fees involved.</p>
+					<p>A published listing gives readers a place to discover your book; reaching those readers also takes planning. Publication support, distribution arrangements, and <a href="/book-marketing" class="inline-link">book marketing</a> serve different purposes, so discuss each against your goals. Preparation, your feedback, and the platform’s review can all affect your release date. For us, book publishing for authors begins with the manuscript and the work it needs. Tell us what you want to publish, where you hope to reach readers, and where you need help. We’ll discuss the options with you and prepare a tailored quote.</p>
 					
 					<div class="main-banner-btn col-md-11">
 						<div class="service-btn">
@@ -316,66 +365,66 @@ counter("count1", 0, 10 , 3000);
 </section>
 <!-- Ultimate End -->
 <!-- Testimonial Start -->
-<x-testimonials></x-testimonials>
+<x-testimonials heading="How Authors Describe Their Publishing Experience" :intro="new \Illuminate\Support\HtmlString('Read our <a href=\'/testimonials\' class=\'inline-link\'>author testimonials</a> for perspectives on working with Bookora. Explore feedback about communication, manuscript preparation, and publishing support as you consider the team and services that suit your own project.')"></x-testimonials>
 <!-- Testimonial End -->
 <!-- How Does It Work Start -->
 <section class="howdoes-bg">
 	<div class="container">
 		<div class="row">
 			<div class="col-md-8 mx-auto howdoes-header text-center">
-				<h2 data-aos="zoom-in-up" data-aos-duration="1000">We Make Writing Simpler </h2>
+				<h2 data-aos="zoom-in-up" data-aos-duration="1000">Your Publishing Process With Clear Approval Points</h2>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-				<p>Bookora Publishing offers writing services that accompany you at every stage of your journey, from ghostwriting, formatting, and cover designs, to marketing and publishing. Give us a call now to embark on your journey towards success.</p>
+				<p>Our book publication services follow the work your manuscript needs. The agreed work determines the stages involved. Review points let you see the progress, understand what happens next, and make the decisions required.</p>
 			</div>
 			<div class="col-md-6 pt-5">
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num" data-aos="fade-right"  data-aos-duration="1000"><span>1</span></div>
 					<div class="col howdoes-disc-content">
-						<h3 data-aos="fade-right">Briefing</h3>
-						<p>Fill in a few important details about your book and let our project manager guide you from that moment forward.</p>
+						<h3 data-aos="fade-right">Manuscript Review and Publishing Plan</h3>
+						<p>Start with your manuscript. Who is it for and which formats and publication goals do you have in mind? We’ll discuss its condition and recommend any preparation needed. The proposal lets you check what you’ll receive and the fees involved, along with the project milestones and estimated schedule. This is the time to raise questions, explain your priorities, and agree on the work before your project moves forward.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num"  data-aos="fade-right"  data-aos-duration="2000"><span>2</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>Selection and Research</h3>
-						<p>Our strategists select the perfect ghost-writer for your project. The selected writer then delves into extensive research and crafts an outline for your work.</p>
+						<h3>Editing and Author Approval</h3>
+						<p>Where your scope includes <a href="/book-editing" class="inline-link">book editing</a>, the agreed editorial work addresses the needs identified in your manuscript. You review the changes and provide feedback before the text moves into design. A focused review helps settle the approved version. Any extra writing or changes outside the original scope can be discussed separately before that work starts.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num"  data-aos="fade-right"  data-aos-duration="3000"><span>3</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>First Chapter Approval</h3>
-						<p>The writer pens down the first chapter with the hope of captivating the readers to yearn for more. </p>
+						<h3>Cover and Interior Approval</h3>
+						<p>Let us know your design preferences; examples can help show the feel you want for the book. You’ll review a proposed cover direction and an interior sample. Bring your feedback together for the revision rounds included in your project. Work through typography, chapter openings, and visual consistency at this stage, before the full layout is completed for your final review.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num"  data-aos="fade-right"  data-aos-duration="4000"><span>4</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>Editing and Proofreading</h3>
-						<p>As the writer is crafting your masterpiece, our editors are invested in scrutinizing your book for a critical review.</p>
+						<h3>Formatting and Proof Checks</h3>
+						<p>With the text and design approved, file preparation can begin for the formats you’ve chosen. The previews let you examine headings, image placement, and the way pages flow. If your project includes a proof stage, use it to look for further corrections. Give your approval to the final version before publication setup and submission preparation begin.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num"  data-aos="fade-right"  data-aos-duration="5000"><span>5</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>Formatting</h3>
-						<p>Once the manuscript is completed and approved by you, it is formatted to publishing standards. The book also gets a distinct look with an artistic cover, elegant font selection, and miscellaneous fine touches.</p>
+						<h3>Getting Your Book Ready for Submission</h3>
+						<p>Before approving the book for your chosen platform, read its listing text and check the author details and price. Clarify who has account access, who handles the ISBN, and what submission help is included. Your approval helps confirm that the information matches your intentions. The platform reviews the submission itself. Its decisions and processing time can affect when your book becomes available.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num" data-aos="fade-right"  data-aos-duration="6000"><span>6</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>Publishing and Marketing</h3>
-						<p>After a few finishing touches, your book becomes ready to be published. A customized marketing plan is also developed.</p>
+						<h3>Checking the Live Listing and Delivering Your Files</h3>
+						<p>For any included listing review, compare the live page with what you approved. Complete the agreed file and access handover, and confirm when support ends. You may later want to update the book, add a format, or arrange marketing. Discuss those jobs separately so the deliverables and any extra fees are clear.</p>
 					</div>
 				</div>
 			</div>
 			<div class="col-md-6 my-auto">
 				<div class="howdoes-contact text-center">
 					<div class="col-md-9 mx-auto py-3">
-						<h3>CONTACT US</h3>
-						<p>We are an internationally recognized ghostwriting, editing, and publishing agency.</p>
+						<h2>Tell Us Where Your Manuscript Stands</h2>
+						<p>What stage is your manuscript at? Tell our book publishing agency its approximate length, the formats you want, and your goals. Use the message field to explain where you need help. Contact Bookora about book publishing services and request a quote.</p>
 					</div>
 					<form action='/submitform' id="faram" method='POST'
                         onSubmit='javascript:document.charset="UTF-8"; return checkMandatory51982510000004090015()'

@@ -1,12 +1,63 @@
 @extends('components.layout')
 
-@section('title') {{'Children Book Editing Services | Bookora Publishing'}} @endsection
+@section('title') {{'Children’s Book Editing Services | Bookora Publishing'}} @endsection
+@section('description'){{'Children’s book editing services for young readers of all ages. Improve your story, strengthen your writing, and prepare for publication. Request a quote.'}}@endsection
 
 @section('canonical')
 <link rel="canonical" href="https://bookorapublishing.com/childrens-book-editors" />
-<meta name="title" content="Children Book Editing Services | Bookora Publishing">
-<meta name="description" content="Improve your children's book with expert editors from Bookora Publishing. We refine grammar, strengthen flow, improve clarity, and polish your manuscript.">
+<meta name="title" content="Children's Book Editing Services | Bookora Publishing">
 <meta name="keywords" content="childrens book editors, childrens book editor, Childrens Books Editors">
+<style>
+    /* Children's Book Editing page: layout support for the longer content */
+    .banner-content .main-banner-btn,
+    .ultimate-content .main-banner-btn {
+        padding: 0 !important;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 14px;
+    }
+    .banner-content .main-banner-btn a,
+    .ultimate-content .main-banner-btn a {
+        display: inline-block;
+        white-space: nowrap;
+        margin: 0;
+    }
+    .ultimate-content h3.sub-heading {
+        font-size: 24px;
+        font-weight: 700;
+        color: #17154c;
+        padding: 20px 0 8px;
+    }
+    .howdoes-contact h2 {
+        font-size: 35px;
+        font-weight: 700;
+        color: #17154c;
+        padding: 0 0 10px;
+    }
+    a.inline-link { color: #f89838; text-decoration: underline; }
+    a.inline-link:hover { color: #17154c; }
+    .processwe-bg .row > .col-md-4 { display: flex; }
+    .processwe-bg .process-cart { height: auto !important; width: 100%; }
+    .howdoes-disc p { height: auto !important; overflow: visible !important; }
+    /* CTA banner: keep text in the clear middle of the background, between the book images */
+    .cta-bg .cta-text h2,
+    .cta-bg .cta-text p {
+        max-width: 44vw;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .process-cart h3 { font-size: 25px; color: #000; font-weight: 700; }
+    @media (max-width: 991.98px) {
+        .ultimate-content h3.sub-heading { font-size: 21px; }
+        .howdoes-contact h2 { font-size: 28px; }
+        .cta-bg .cta-text h2,
+        .cta-bg .cta-text p { max-width: 52vw; }
+    }
+    @media (max-width: 576px) {
+        .cta-bg .cta-text h2,
+        .cta-bg .cta-text p { max-width: none; }
+    }
+</style>
 @endsection
 
 @section('content')
@@ -20,9 +71,10 @@
 			<div class="col-md-6 my-auto">
 				<div class="banner-content">
 					<h5  data-aos="fade-right" data-aos-duration="2000"> <img src="/assets/images/line-2.svg" class="img-fluid px-2" alt="Bookora Publishing">Children’s Book Editors </h5>
-					<h1>THE HOME OF EXPERIENCED CHILDREN’S BOOK EDITORS</h1>
+					<h1>Children's Book Editing Services</h1>
 					<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-					<p>Bookora Publishing houses the best Children’s Book Editors in the literary space.</p>
+					<p>Writing a story for children is deceptively difficult. You've got a limited number of words to introduce characters, build excitement, and tell a story worth remembering. And younger readers rarely give a confusing book a second chance.</p>
+					<p>At Bookora Publishing, our children's book editing services help you get more out of the story you've already written. From finding the right words for a preschool audience to fixing gaps in a middle-grade adventure, we help get your book ready for its readers.</p>
 
 					<div class="main-banner-btn ">
 	<div class="service-btn">
@@ -122,9 +174,9 @@ event.charCode < 91) || (event.charCode > 96 && event.charCode < 123)" required>
 	<div class="container">
 		<div class="row">
            <div class="main-heading col-md-12 text-center">
-                <h2 data-aos="zoom-in-up" data-aos-duration="1000">Accomplished Kids’ Book Editors for Hire</h2>
+                <h2 data-aos="zoom-in-up" data-aos-duration="1000">Children's Book Editing That Connects With Young Readers</h2>
                 <br>
-                <p>Kids’ Books are written differently hence they require specialized editing as well.</p>
+                <p>Children don't necessarily need simple stories. They need stories they can understand. There's a difference. A six-year-old can follow a story about friendship, loss, or jealousy if the writing makes those experiences relatable. The difficulty lies in choosing words that suit the reader without talking down to them. That's where a professional children's book editor comes in. At Bookora Publishing, we look at how your story works for its intended age group. Perhaps the opening takes too long to introduce the main character. Maybe the dialogue sounds more like a conversation between adults. Small adjustments in these areas can make a considerable difference.</p>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
 			</div>
 			<div class="col-md-6 ultimate-main-img my-auto">
@@ -132,10 +184,8 @@ event.charCode < 91) || (event.charCode > 96 && event.charCode < 123)" required>
 			</div>
 			<div class="col-md-6 my-auto">
 				<div class="exceptional-content">
-					<h5  data-aos="fade-right" data-aos-duration="2000"> <img src="/assets/images/line-2.svg" class="img-fluid px-2" alt="Bookora Publishing">Leaders in Book Editing</h5>
-					<h3>Kids’ Book Editing with Great Attention-to-Detail</h3>
-					<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-					<p>At Bookora Publishing, we focus on competence and professionalism. We understand that Kids’ Book Editing is vastly different from Standard editing. That is why we house uniquely specialized editors that have decades of accumulated experience in editing children’s books. <br><br> They have previously worked with specialized publishers and NGOs to ensure that the manuscripts are apt for kids of relevant ages. <br><br> They also ascertain that the books maintain the delivery, tone, readability, clarity, and structure are perfectly suitable for kids.</p>
+					<p>Then there are problems that have nothing to do with vocabulary or grammar. Imagine writing a story about a little bear who is afraid of the dark. By the final page, he's suddenly brave, but nothing in the story explains how he overcame that fear. The ending feels incomplete, even if every sentence is perfectly written. Our children's story editing services address these gaps. We look at what happens between the beginning and the ending, whether characters have believable reasons for their actions, and where the story needs more room to develop. Our <a href="/book-editing" class="inline-link">book editing services</a> also address inconsistencies that are particularly easy to overlook when you've been working on the same draft for months.</p>
+					<p>When you hire a children's book editor, you're bringing another creative perspective into your work. That doesn't mean handing over control of your story. If you've deliberately written a character who speaks in unusual ways, correcting every expression might actually spoil the dialogue. A good editor knows when to question something and when to leave it alone. Tell us what inspired your book, which parts matter most to you, and where you feel the writing falls short. We'll take those details into account. Still working out the plot or struggling to finish the draft? Our <a href="/childrens-books" class="inline-link">children's book writing</a> services are available separately for authors who need help getting their ideas onto the page.</p>
 				</div>
 				<div class="exceptional-icon-inner">
 	<div class="exceptional-icon row">
@@ -201,9 +251,9 @@ counter("count1", 0, 10 , 3000);
 	<div class="container">
 		<div class="row">
 			<div class="cta-text text-center">
-				<h2>Have a Story That’s Worth Telling?</h2>
+				<h2>Ready to Bring Out the Best in Your Story?</h2>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-				<p>We write your story in a way that renders the readers utterly spellbound.</p>
+				<p>You've written the story. Now give it the attention it deserves. If you're searching for a children's book editor for hire, send us your draft and tell us who you've written it for.</p>
 				<div class=" cta-btn pt-3">
 					<div class="contact-btn">
 						<a href="javascript:;" class="top-btn-1" title="Live Chat" target="_self" onclick="setButtonURL();"> Live Chat</a>
@@ -226,35 +276,35 @@ counter("count1", 0, 10 , 3000);
     <div class="container">
         <div class="row">
             <div class="main-heading col-md-12 text-center py-3 col-md-9 mx-auto">
-                <h2  data-aos="zoom-in-up" data-aos-duration="1000">What You Get with Our Editing Service</h2>
+                <h2  data-aos="zoom-in-up" data-aos-duration="1000">What You Get With Our Children's Book Editing Services</h2>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-                <p>Bookora Publishing leads the way in Book Editing because of our commitment to deliver quality and satisfaction to our clients.</p>
+                <p>Working with a children's book editing company gives you an opportunity to see your writing through someone else's eyes. Here's what you can expect when you bring your story to Bookora Publishing.</p>
 			</div>
             <div class="col-md-4">
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>01</h2>
-                    <h4>Experience</h4>
+                    <h3>Experience</h3>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>Our ghostwriters hold immense experience in working with esteemed authors and aspiring writers alike. </p>
+                    <p>There's an art to editing books for younger audiences. A sentence that works beautifully in a chapter book might feel unnecessarily long in a bedtime story. We consider these differences when reviewing your writing, paying attention to the particular demands of your book's format.</p>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>02</h2>
-                    <h4>Availability</h4>
+                    <h3>Availability</h3>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>We are always just a phone call away from you. Have any queries? Contact Now.</p>
+                    <p>Wondering why an editor has suggested removing your favorite line? Ask us. Editorial feedback shouldn't leave you guessing. We encourage discussions about suggested changes, particularly when they affect a character, an important scene, or something you've included for a personal reason.</p>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>03</h2>
-                    <h4>Double-Check</h4>
+                    <h3>Double-Check</h3>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>Your edited manuscript goes through another rigorous review to ensure perfection.</p>
+                    <p>Perhaps your character leaves home wearing a red coat but returns wearing a blue one. Details like these are surprisingly easy to miss. An additional review helps catch inconsistencies, accidental repetitions, and language errors that might have escaped your attention during earlier drafts.</p>
                 </div>
             </div>
 
@@ -262,27 +312,27 @@ counter("count1", 0, 10 , 3000);
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>04</h2>
-                    <h4>Unlimited Revisions</h4>
+                    <h3>Unlimited Revisions</h3>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>You can ask us for revisions until you are completely satisfied. No questions asked.</p>
+                    <p>Sometimes an editor's suggestion gives you an entirely new idea for a scene. Other times, you'd rather keep what you originally wrote. Our revision support gives you room to discuss changes and work through feedback within the agreed terms of your editing package.</p>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>05</h2>
-                    <h4>Quick Updates</h4>
+                    <h3>Quick Updates</h3>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>We keep you updated with all the developments in your editing project.</p>
+                    <p>You shouldn't have to wonder whether anyone has started reading your book. We share progress updates at important stages and get in touch when something needs your input. That way, questions about your story can be addressed while the work is still underway.</p>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>06</h2>
-                    <h4>Trust</h4>
+                    <h3>Trust</h3>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>You can trust us with sensitive information as we are strictly bound by a non-disclosure policy.</p>
+                    <p>Some children's books begin with family stories or memories that aren't meant to be shared publicly. We understand the personal nature of such material. Your creative decisions remain yours, and we establish confidentiality and ownership arrangements before beginning work on your manuscript.</p>
                 </div>
             </div>
         </div>
@@ -295,9 +345,11 @@ counter("count1", 0, 10 , 3000);
 			<div class="col-md-6 my-auto">
 				<div class="ultimate-content">
 					<!-- <h5><img src="/assets/images/line-2.svg" class="img-fluid px-2" alt="Bookora Publishing">Our troupe of diversified songwriters encompasses virtually every genre of music. </h5> -->
-					<h2>A Team of Vastly Experienced Editors</h2>
+					<h2>Work With a Professional Children's Book Editor</h2>
 					<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-					<p>Our editors have helped numerous successful authors publish children’s books that have featured in New York Times Bestsellers. They are driven by utmost professionalism and unwavering commitment. <br><br>Bookora Publishing’s matchless Book Editing Services ensure that your book is thoroughly edited in a few business days so it is ready to publish without any delays.  <br><br>Our editors deliver persistently to provide our invaluable clients with peace of mind. Contact us now to get started.</p>
+					<p>Picture books present an unusual editorial challenge. Much of the story happens in the illustrations, which means the author doesn't always need to describe what the reader can already see. A sentence about a messy bedroom, for example, might be unnecessary if the artwork shows toys scattered across the floor. Our picture book editing services examine where the writing adds something the illustrations cannot. We also pay attention to rhyme, rhythm, repetition, and the natural pauses between pages. With early readers and chapter books, the priorities change. Vocabulary becomes increasingly important, and longer stories need enough momentum to encourage children to keep reading beyond the first chapter.</p>
+					<p>How much editing does your book actually need? Developmental editing is useful when the story itself isn't quite working. It addresses issues with the plot, characters, and overall structure. Line editing deals with the writing at sentence level, while copyediting catches inconsistencies and problems with grammar or usage. Our children's book proofreading services serve a different purpose. They're intended for manuscripts that have already undergone substantial revision and need a final check for errors. There's little point in correcting every comma in a chapter you might decide to remove. That's why we recommend completing major story revisions before arranging <a href="/proofreading" class="inline-link">professional proofreading</a>.</p>
+					<p>You might already have considered working with a freelance children's book editor. A freelancer with suitable experience can be an excellent choice. However, if your book needs several rounds of different editorial work, having a coordinated team can make those stages easier to manage. At Bookora Publishing, we discuss what your draft needs before putting together a quote. A 500-word picture book and a 40,000-word middle-grade novel naturally require different amounts of work. Manuscript length isn't the only factor, though. The condition of your draft and the type of editing you request also influence the cost and delivery schedule. We'll discuss these details with you beforehand.</p>
 					<div class="main-banner-btn col-md-11">
 						<div class="service-btn">
 							<a href="#" data-bs-toggle="modal" data-bs-target="#exampleModal"> GET STARTED</a>
@@ -316,65 +368,65 @@ counter("count1", 0, 10 , 3000);
 </section>
 <!-- Ultimate End -->
 <!-- Testimonial Start -->
-<x-testimonials></x-testimonials><!-- Testimonial End -->
+<x-testimonials heading="What Our Clients Say About Us" :intro="new \Illuminate\Support\HtmlString('Get to know Bookora Publishing through the experiences of people who have worked with us. Browse our <a href=\'/testimonials\' class=\'inline-link\'>client testimonials</a> before deciding who to trust with your book.')"></x-testimonials><!-- Testimonial End -->
 <!-- How Does It Work Start -->
 <section class="howdoes-bg">
 	<div class="container">
 		<div class="row">
 			<div class="col-md-8 mx-auto howdoes-header text-center">
-				<h2 data-aos="zoom-in-up" data-aos-duration="1000">We Make Writing Simpler </h2>
+				<h2 data-aos="zoom-in-up" data-aos-duration="1000">We Make Editing Your Children's Book Simpler</h2>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-				<p>Bookora Publishing offers writing services that accompany you at every stage of your journey, from ghostwriting, formatting, and cover designs, to marketing and publishing. Give us a call now to embark on your journey towards success.</p>
+				<p>You don't need to understand every technical term associated with children's book editing before contacting us. Start with your draft and tell us what's bothering you about it. We'll discuss where the work should begin and explain the stages involved in preparing your revised manuscript.</p>
 			</div>
 			<div class="col-md-6 pt-5">
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num" data-aos="fade-right"  data-aos-duration="1000"><span>1</span></div>
 					<div class="col howdoes-disc-content">
 						<h3>Order Details</h3>
-						<p>Book your spot on our website by providing the relevant draft of your book that you need to get edited. You also need to provide any instructions and guidelines where necessary.</p>
+						<p>Send us your draft, along with its word count and the age group you have in mind. Is it a bedtime story for preschoolers or a mystery for independent readers? Let us know if you're working toward a particular publication date, too.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num" data-aos="fade-right"  data-aos-duration="2000"><span>2</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>Research & Outline Draft</h3>
-						<p>Our professional book editors will carry out further research on the topic of your book and add more points wherever required. Afterward, they will draft an outline describing the editing that would be made to your book.</p>
+						<h3>Research &amp; Outline Draft</h3>
+						<p>Before suggesting changes, we need to understand the story as a whole. We examine its structure, characters, and language to establish where editing would be most useful. This initial assessment also helps us distinguish minor writing problems from larger storytelling issues.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num" data-aos="fade-right"  data-aos-duration="3000"><span>3</span></div>
 					<div class="col howdoes-disc-content">
 						<h3>First Chapter Approval</h3>
-						<p>After completing the editing of the first chapter, we ask our clients for their approval. If approved, we carry out the editing of the next chapters in a similar manner. If unapproved, we incorporate whatever guidelines we’re provided with and redo them until our clients are fully satisfied.</p>
+						<p>With longer books, an edited opening chapter gives you a chance to see how the proposed changes affect your writing. A short passage might serve the same purpose for picture books. We discuss suitable samples and take your feedback into consideration before continuing.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num" data-aos="fade-right"  data-aos-duration="4000"><span>4</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>Editing & Proofreading</h3>
-						<p>We perform further editing and keep our professional proofreaders to ensure the book is free from any grammatical or spelling errors. If there are any errors, they are instantly eliminated without affecting the theme of the book.</p>
+						<h3>Editing &amp; Proofreading</h3>
+						<p>This is where we work through the draft. Depending on your package, we might tighten dialogue, remove unnecessary descriptions, or identify problems with the sequence of events. Final proofreading, when included, takes place after the substantive changes have been addressed.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num" data-aos="fade-right"  data-aos-duration="5000"><span>5</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>Formatting, Typesetting & Designing</h3>
-						<p>Once the writing and editing part is finished, the beauty of the book is enhanced by proper formatting, typesetting, and designing. Since many people judge a book by its cover, we make sure it’s perfect.</p>
+						<h3>Formatting, Typesetting &amp; Designing</h3>
+						<p>A picture book's layout can influence how its story is experienced. Longer children's books have different requirements, including chapter spacing and readable typography. If you need help preparing the edited text for publication, our <a href="/book-formatting" class="inline-link">book formatting</a> services are available as a separate option.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num" data-aos="fade-right"  data-aos-duration="6000"><span>6</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>Publishing & Promotion</h3>
-						<p>As soon as your book is complete, we step onto the last part, the publishing, on various outlets and platforms. Planned promotion and marketing of your book are done by us as well.</p>
+						<h3>Publishing &amp; Promotion</h3>
+						<p>With the agreed editing work complete, your manuscript is ready for its next stage. Some authors prefer to handle publication themselves. Others want assistance with the production and release of their books. You can explore our <a href="/book-publishing" class="inline-link">book publishing</a> services if you need further support.</p>
 					</div>
 				</div>
 			</div>
 			<div class="col-md-6 my-auto">
 				<div class="howdoes-contact text-center">
 					<div class="col-md-9 mx-auto py-3">
-						<h3>CONTACT US</h3>
-						<p>We are an internationally recognized ghostwriting, editing, and publishing agency.</p>
+						<h2>Contact Us</h2>
+						<p>Have a children's manuscript you'd like us to read? Tell Bookora Publishing about your book and request a personalized quote for our children's book editing services.</p>
 					</div>
 					<form action="/submitform" method="post">
 						@csrf

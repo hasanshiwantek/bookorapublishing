@@ -368,6 +368,14 @@
 
     /* Portfolio intro */
     .portfolio-header p { color: #fff; max-width: 820px; margin: 0 auto; }
+    /* Book store covers on the homepage: same size as the old portfolio covers (213 x 304) */
+    .home-book-store img {
+      width: 100%;
+      max-width: 213px;
+      height: auto;
+      aspect-ratio: 213 / 304;
+      object-fit: cover;
+    }
 
     /* Story / writer sections: sub-points */
     .ultimate-ul.story-points li { padding: 0 0 10px; }
@@ -394,6 +402,107 @@
     }
   </style>
 
+<!-- Video testimonials: horizontal auto-scrolling row (copied from the testimonials page) -->
+<style>
+    .hs-testimonials { padding: 40px 0 10px; }
+    .hs-viewport {
+        overflow: hidden;
+        position: relative;
+        -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 24px, #000 calc(100% - 24px), transparent 100%);
+                mask-image: linear-gradient(90deg, transparent 0, #000 24px, #000 calc(100% - 24px), transparent 100%);
+    }
+    .hs-track {
+        display: flex;
+        gap: 24px;
+        width: max-content;
+        padding: 10px 24px 20px 0; /* right padding = gap, so the loop has no jump */
+        animation: hs-move-right var(--hs-duration, 60s) linear infinite;
+    }
+    /* Pause while hovering, or while a video is playing */
+    .hs-viewport:hover .hs-track,
+    .hs-viewport.is-playing .hs-track { animation-play-state: paused; }
+    /* Left-to-right: start shifted left by one full set of cards, move to 0 */
+    @keyframes hs-move-right {
+        from { transform: translateX(-50%); }
+        to   { transform: translateX(0); }
+    }
+    /* Two cards fill the row (width set by the script); one card on phones */
+    .hs-card {
+        flex: 0 0 var(--hs-card-w, 48%);
+        background: #fff;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 0 15px #00000017;
+        border: 1px solid #7070704d;
+        display: flex;
+        flex-direction: row;
+    }
+    .hs-media { background: #222; flex: 0 0 45%; aspect-ratio: 4 / 5; }
+    .hs-media video { display: block; width: 100%; height: 100%; object-fit: contain; background: #222; }
+    .hs-body { flex: 1 1 auto; padding: 26px 26px 26px; text-align: left; display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+    .hs-quote img { max-width: 34px; margin-bottom: 12px; }
+    .hs-title { font-size: 19px; line-height: 1.3; font-weight: 800; color: #011f52; margin: 0; }
+    .hs-rule { width: 100%; height: 2px; background: #f89838; margin: 14px 0 12px; }
+    .hs-copy {
+        font-size: 14px; line-height: 1.7; color: #011f52; margin: 0;
+        display: -webkit-box; -webkit-line-clamp: 7; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    @media (max-width: 991.98px) {
+        .hs-title { font-size: 17px; }
+        .hs-body { padding: 20px; }
+    }
+    @media (max-width: 767.98px) {
+        .hs-card { flex-direction: column; }
+        .hs-media { flex-basis: auto; }
+    }
+    /* Visitors who turn off animations can scroll the row by hand instead */
+    @media (prefers-reduced-motion: reduce) {
+        .hs-track { animation: none; }
+        .hs-viewport { overflow-x: auto; }
+    }
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    var viewport = document.querySelector('.hs-viewport');
+    var track = document.querySelector('.hs-track');
+    if (!viewport || !track) return;
+
+    // Duplicate the cards once so the loop is seamless
+    Array.prototype.slice.call(track.children).forEach(function (card) {
+        var clone = card.cloneNode(true);
+        clone.setAttribute('aria-hidden', 'true');
+        track.appendChild(clone);
+    });
+
+    // Card width: 2 cards fill the row on tablet/desktop, 1 card on phones
+    function sizeCards() {
+        var gap = 24;
+        var perView = window.innerWidth < 768 ? 1 : 2;
+        var w = (viewport.clientWidth - gap * (perView - 1)) / perView;
+        track.style.setProperty('--hs-card-w', w + 'px');
+        // Speed: about 45px per second whatever the number of cards
+        var setWidth = (w + gap) * (track.children.length / 2);
+        track.style.setProperty('--hs-duration', Math.max(30, Math.round(setWidth / 45)) + 's');
+    }
+    sizeCards();
+    window.addEventListener('resize', sizeCards);
+
+    // Only one video plays at a time; the row stops moving while one plays
+    var videos = track.querySelectorAll('.hs-video');
+    function updatePlaying() {
+        var anyPlaying = Array.prototype.some.call(videos, function (v) { return !v.paused && !v.ended; });
+        viewport.classList.toggle('is-playing', anyPlaying);
+    }
+    videos.forEach(function (video) {
+        video.addEventListener('play', function () {
+            videos.forEach(function (other) { if (other !== video && !other.paused) other.pause(); });
+            updatePlaying();
+        });
+        video.addEventListener('pause', updatePlaying);
+        video.addEventListener('ended', updatePlaying);
+    });
+});
+</script>
   <script>
     document.addEventListener('DOMContentLoaded', function () {
 
@@ -401,8 +510,7 @@
         const backgroundVideo = document.querySelector('.video-bg');
 
         if (!mainVideo || !backgroundVideo) {
-            console.error('Video elements not found');
-            return;
+            return; // single-video layout is commented out; nothing to sync
         }
 
         mainVideo.addEventListener('play', function () {
@@ -557,384 +665,302 @@
     </div>
 </section>
 <!-- Banner Logo End -->
-<!-- Exceptational  Approach Start -->
-<section class="exceptional-bg">
-    <div class="container-fluid">
-        <div class="row ">
-            <div class="col-md-6 p-0 my-auto">
-                <img src="/assets/images/exceptional.webp" class="img-fluid exceptional-right-img"
-                    alt="Bookora Publishing">
-            </div>
-            <div class="col-lg-5 m-auto ">
-                <div class="exceptional-content">
-                    <h5 data-aos="fade-right" data-aos-duration="2000"> <img src="/assets/images/line-2.svg"
-                            class="img-fluid px-2" alt="Bookora Publishing">We Simplify Book Writing</h5>
-                    <h2>Numbers Behind Our Work</h2>
-                    <img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-                </div>
-                <div class="exceptional-icon-inner">
-                    <div class="exceptional-icon row">
-                        <div class="col-md-5">
-                            <img src="/assets/images/icon/icon-1.webp" class="img-fluid" alt="Bookora Publishing">
-                        </div>
-                        <div class="col-md-7 py-2">
-                            <h2 id="count1">10 +</h2>
-                            <h5>Years of Experience</h5>
-                        </div>
-                    </div>
-                    <div class="exceptional-icon row">
-                        <div class="col-md-5">
-                            <img src="/assets/images/icon/icon-2.webp" class="img-fluid" alt="Bookora Publishing">
-                        </div>
-                        <div class="col-md-7 py-2">
-                            <h2 id="count2">700 +</h2>
-                            <h5>Books Written</h5>
-                        </div>
-                    </div>
-                    <div class="exceptional-icon row">
-                        <div class="col-md-5">
-                            <img src="/assets/images/icon/icon-3.webp" class="img-fluid" alt="Bookora Publishing">
-                        </div>
-                        <div class="col-md-7 py-2">
-                            <h2 id="count3">250 +</h2>
-                            <h5>American Writers</h5>
-                        </div>
-                    </div>
-                </div>
-
-                <script type="text/javascript">
-
-                    document.addEventListener("DOMContentLoaded", () => {
-                        function counter(id, start, end, duration) {
-                            let obj = document.getElementById(id),
-                                current = start,
-                                range = end - start,
-                                increment = end > start ? 1 : -1,
-                                step = Math.abs(Math.floor(duration / range)),
-                                timer = setInterval(() => {
-                                    current += increment;
-                                    obj.textContent = current + '+';
-                                    // console.log(obj.textContent);
-                                    if (current == end) {
-                                        clearInterval(timer);
-                                    }
-                                }, step);
-                        }
-                        counter("count1", 0, 10, 3000);
-                        counter("count2", 100, 700, 2500);
-                        counter("count3", 0, 250, 3000);
-                    });
-
-
-
-                </script>
-            </div>
-        </div>
-    </div>
-</section>
-<!-- Exceptational Approach End -->
-<!-- Your Leader Start -->
-<section class="leader-bg">
+<!-- Video Testimonials Start -->
+<section class="howdoes-bg">
     <div class="container">
         <div class="row">
-            <div class="leader-text col-md-9 mx-auto">
-                <h2 data-aos="zoom-in-up" data-aos-duration="1000">Support That Goes Beyond the Manuscript</h2>
+            <div class="col-md-8 mx-auto howdoes-header text-center">
+                <h2 data-aos="zoom-in-up" data-aos-duration="1000">Authors on Working With Us</h2>
                 <img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-                <p>Giving a book to another team takes trust, and not just in your ideas. Your time and creative
-                    direction are involved too. Bookora Publishing, a book writing company, answers that with plain
-                    guidance and quick replies. We also keep a close eye on each project so you're never left
-                    guessing where it stands.</p>
+                <p>See what authors say about working with Bookora Publishing, including manuscript
+                    development, editorial help and the final publishing stages.</p>
             </div>
-            <div class="leader-card ">
-                <div class="box-container row ">
-                    <div class="box-item col-md-3 col-md-4">
-                        <div class="flip-box">
-                            <div class="flip-box-front "
-                                style="background-image: url('assets/images/book-cover/f-1.webp');">
-                                <div class="inner leader-inner-text color-black">
-                                    <img class="flip-box-img img-fluid pb-2" src="/assets/images/icon/icon-4.webp"
-                                        alt="Bookora Publishing">
-                                    <h3 class="flip-box-header">Clear Project Guidance</h3>
-                                    <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp"
-                                        alt="Bookora Publishing">
-                                    <p>We start by talking. We want to hear your concept and who you're writing it for. Your goals matter too. Once we know all that, we can say what kind of support the book needs.</p>
-                                </div>
+            <!-- ===== NEW LAYOUT: horizontal auto-scrolling video testimonials (same as the testimonials page) =====
+                 To go back to the single-video layout, delete this block (down to "END NEW LAYOUT")
+                 and remove the "OLD LAYOUT" comment markers below it. -->
+            <div class="col-12 hs-testimonials">
+                <div class="hs-viewport">
+                    <div class="hs-track">
+                        <div class="hs-card">
+                            <div class="hs-media">
+                                <video class="hs-video" controls controlsList="nodownload" preload="none" playsinline poster="/assets/images/thumbnails/testimonial-3.png">
+                                    <source src="/assets/testimonials/testimonial-3.mp4" type="video/mp4">
+                                    Your browser does not support HTML5 video.
+                                </video>
                             </div>
-                            <div class="flip-box-back"
-                                style="background-image: url('assets/images/book-cover/f-1b.webp');">
-                                <div class="inner leader-inner-text color-white">
-                                    <img class="flip-box-img img-fluid pb-2" src="/assets/images/icon/icon-4.webp"
-                                        alt="Bookora Publishing">
-                                    <h3 class="flip-box-header">Clear Project Guidance</h3>
-                                    <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp"
-                                        alt="Bookora Publishing">
-                                    <p>We start by talking. We want to hear your concept and who you're writing it for. Your goals matter too. Once we know all that, we can say what kind of support the book needs.</p>
-                                </div>
+                            <div class="hs-body">
+                                <div class="hs-quote"><img src="/assets/images/commas.png" alt=""></div>
+                                <h3 class="hs-title">How Bookora Publishing Turned My Manuscript Into a Best-Seller</h3>
+                                <div class="hs-rule"></div>
+                                <p class="hs-copy">Working with Bookora Publishing was a transformative experience. From refining the manuscript to launch, their dedicated editorial and marketing team supported me at every step—turning my book into a true reader favorite. I couldn’t have asked for a more professional, caring, and results-driven partner.</p>
                             </div>
                         </div>
-                    </div>
-                    <div class="box-item col-md-3 col-md-4">
-                        <div class="flip-box">
-                            <div class="flip-box-front "
-                                style="background-image: url('assets/images/book-cover/f-2.webp');">
-                                <div class="inner leader-inner-text color-black">
-                                    <img class="flip-box-img img-fluid pb-2" src="/assets/images/icon/icon-5.webp"
-                                        alt="Bookora Publishing">
-                                    <h3 class="flip-box-header">Responsive Communication</h3>
-                                    <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp"
-                                        alt="Bookora Publishing">
-                                    <p>Questions are welcome at any point. The team sends updates as the project moves through its planned stages.</p>
-                                </div>
+                        <div class="hs-card">
+                            <div class="hs-media">
+                                <video class="hs-video" controls controlsList="nodownload" preload="none" playsinline poster="/assets/images/thumbnails/testimonial-4.png">
+                                    <source src="/assets/testimonials/testimonial-4.mp4" type="video/mp4">
+                                    Your browser does not support HTML5 video.
+                                </video>
                             </div>
-                            <div class="flip-box-back"
-                                style="background-image: url('assets/images/book-cover/f-2b.webp');">
-                                <div class="inner leader-inner-text color-white">
-                                    <img class="flip-box-img img-fluid pb-2" src="/assets/images/icon/icon-5.webp"
-                                        alt="Bookora Publishing">
-                                    <h3 class="flip-box-header">Responsive Communication</h3>
-                                    <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp"
-                                        alt="Bookora Publishing">
-                                    <p>Questions are welcome at any point. The team sends updates as the project moves through its planned stages.</p>
-                                </div>
+                            <div class="hs-body">
+                                <div class="hs-quote"><img src="/assets/images/commas.png" alt=""></div>
+                                <h3 class="hs-title">A heartfelt thank you to Bookora Publishing</h3>
+                                <div class="hs-rule"></div>
+                                <p class="hs-copy">for making my dream of becoming a published author a reality.</p>
                             </div>
                         </div>
-                    </div>
-                    <div class="box-item col-md-3 col-md-4">
-                        <div class="flip-box">
-                            <div class="flip-box-front "
-                                style="background-image: url('assets/images/book-cover/f-3.webp');">
-                                <div class="inner leader-inner-text color-black">
-                                    <img class="flip-box-img img-fluid pb-2" src="/assets/images/icon/icon-6.webp"
-                                        alt="Bookora Publishing">
-                                    <h3 class="flip-box-header">Revision Support</h3>
-                                    <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp"
-                                        alt="Bookora Publishing">
-                                    <p>Got feedback on a draft? Send it over and the team will talk through the changes with you, within the revision terms agreed for your project.</p>
-                                </div>
+                        <div class="hs-card">
+                            <div class="hs-media">
+                                <video class="hs-video" controls controlsList="nodownload" preload="none" playsinline poster="/assets/images/thumbnails/testimonial-2.png">
+                                    <source src="/assets/testimonials/testimonial-2.mp4" type="video/mp4">
+                                    Your browser does not support HTML5 video.
+                                </video>
                             </div>
-                            <div class="flip-box-back"
-                                style="background-image: url('assets/images/book-cover/f-3b.webp');">
-                                <div class="inner leader-inner-text color-white">
-                                    <img class="flip-box-img img-fluid pb-2" src="/assets/images/icon/icon-6.webp"
-                                        alt="Bookora Publishing">
-                                    <h3 class="flip-box-header">Revision Support</h3>
-                                    <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp"
-                                        alt="Bookora Publishing">
-                                    <p>Got feedback on a draft? Send it over and the team will talk through the changes with you, within the revision terms agreed for your project.</p>
-                                </div>
+                            <div class="hs-body">
+                                <div class="hs-quote"><img src="/assets/images/commas.png" alt=""></div>
+                                <h3 class="hs-title">I would like to thank bookora publishing</h3>
+                                <div class="hs-rule"></div>
+                                <p class="hs-copy">I would like to thank bookora publishing, especially Ronnie Adams. They have made it possible</p>
                             </div>
                         </div>
-                    </div>
-                    <div class="box-item col-md-3 col-md-4">
-                        <div class="flip-box">
-                            <div class="flip-box-front "
-                                style="background-image: url('assets/images/book-cover/f-4.webp');">
-                                <div class="inner leader-inner-text color-black">
-                                    <img class="flip-box-img img-fluid pb-2" src="/assets/images/icon/icon-7.webp"
-                                        alt="Bookora Publishing">
-                                    <h3 class="flip-box-header">Careful Review</h3>
-                                    <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp"
-                                        alt="Bookora Publishing">
-                                    <p>Every stage gets a proper look, whether it's the outline, the first draft, the final manuscript or the publishing files.</p>
-                                </div>
+                        <div class="hs-card">
+                            <div class="hs-media">
+                                <video class="hs-video" controls controlsList="nodownload" preload="none" playsinline poster="/assets/images/thumbnails/testimonial-1-2.png">
+                                    <source src="/assets/testimonials/testimonial-1-2.mp4" type="video/mp4">
+                                    Your browser does not support HTML5 video.
+                                </video>
                             </div>
-                            <div class="flip-box-back"
-                                style="background-image: url('assets/images/book-cover/f-4b.webp');">
-                                <div class="inner leader-inner-text color-white">
-                                    <img class="flip-box-img img-fluid pb-2" src="/assets/images/icon/icon-7.webp"
-                                        alt="Bookora Publishing">
-                                    <h3 class="flip-box-header">Careful Review</h3>
-                                    <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp"
-                                        alt="Bookora Publishing">
-                                    <p>Every stage gets a proper look, whether it's the outline, the first draft, the final manuscript or the publishing files.</p>
-                                </div>
+                            <div class="hs-body">
+                                <div class="hs-quote"><img src="/assets/images/commas.png" alt=""></div>
+                                <h3 class="hs-title">How Bookora Publishing Turned My Manuscript Into a Best-Seller</h3>
+                                <div class="hs-rule"></div>
+                                <p class="hs-copy">Working with Bookora Publishing was a transformative experience. From refining the manuscript to launch, their dedicated editorial and marketing team supported me at every step—turning my book into a true reader favorite. I couldn’t have asked for a more professional, caring, and results-driven partner.</p>
+                            </div>
+                        </div>
+                        <div class="hs-card">
+                            <div class="hs-media">
+                                <video class="hs-video" controls controlsList="nodownload" preload="none" playsinline poster="/assets/images/thumbnails/testimonial-5.png">
+                                    <source src="/assets/testimonials/testimonial-5.mp4" type="video/mp4">
+                                    Your browser does not support HTML5 video.
+                                </video>
+                            </div>
+                            <div class="hs-body">
+                                <div class="hs-quote"><img src="/assets/images/commas.png" alt=""></div>
+                                <h3 class="hs-title">I would like to thank bookora publishing</h3>
+                                <div class="hs-rule"></div>
+                                <p class="hs-copy">I would like to thank bookora publishing, especially Ronnie Adams. They have made it possible</p>
+                            </div>
+                        </div>
+                        <div class="hs-card">
+                            <div class="hs-media">
+                                <video class="hs-video" controls controlsList="nodownload" preload="none" playsinline poster="/assets/images/thumbnails/testimonial-6.png">
+                                    <source src="/assets/testimonials/spanish.mp4" type="video/mp4">
+                                    Your browser does not support HTML5 video.
+                                </video>
+                            </div>
+                            <div class="hs-body">
+                                <div class="hs-quote"><img src="/assets/images/commas.png" alt=""></div>
+                                <h3 class="hs-title">Cómo Bookora Publishing convirtió mi manuscrito en un éxito de ventas</h3>
+                                <div class="hs-rule"></div>
+                                <p class="hs-copy">"Hola, soy Mariluz Orjuela y este es nuestro libro Luke the Keeshond On the Farm. Quiero agradecer a Book Ora y especialmente a Ronnie Adams por su apoyo, consejos y paciencia durante todo el proceso.</p>
+                            </div>
+                        </div>
+                        <div class="hs-card">
+                            <div class="hs-media">
+                                <video class="hs-video" controls controlsList="nodownload" preload="none" playsinline poster="/assets/images/thumbnails/testimonial-6-1.png">
+                                    <source src="/assets/testimonials/englis.mp4" type="video/mp4">
+                                    Your browser does not support HTML5 video.
+                                </video>
+                            </div>
+                            <div class="hs-body">
+                                <div class="hs-quote"><img src="/assets/images/commas.png" alt=""></div>
+                                <h3 class="hs-title">I would like to thank bookora publishing</h3>
+                                <div class="hs-rule"></div>
+                                <p class="hs-copy">I am Mary Luz Orjuela and this is my new book, Luke the Keeshond On the Farm. I want to thank Book Ora and especially Ronnie Adams for all their support, their guidance and patience during the whole publishing process.</p>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
+            <!-- ===== END NEW LAYOUT ===== -->
+
+            {{-- OLD LAYOUT: single video testimonial START
+            <main class="testimonial-wrapper">
+
+                <!-- First section: video + content -->
+                <!--<section class="testimonial-section first">-->
+                <!--<div class="container px-2 px-md-3">-->
+                <!--    <div class="row g-0 testimonial-row">-->
+
+                <!--    <div class="col-lg-5 media-column">-->
+                <!--        <div class="video-wrapper">-->
+
+                <!--            <video-->
+                <!--            class="video-bg"-->
+                <!--            muted-->
+                <!--            loop-->
+                <!--            playsinline-->
+                <!--            poster="/assets/images/thumbnails/testimonial-1-2.png">-->
+                <!--            <source src="/assets/testimonials/testimonial-1-2.mp4" type="video/mp4">-->
+                <!--            Your browser does not support HTML5 video.-->
+                <!--            </video>-->
+
+                <!--            <video-->
+                <!--            class="testimonial-video"-->
+                <!--            controls-->
+                <!--            autoplay-->
+                <!--            controlsList="nodownload"-->
+                <!--            preload="metadata"-->
+                <!--            poster="/assets/images/thumbnails/testimonial-1-2.png">-->
+                <!--            <source src="/assets/testimonials/testimonial-1-2.mp4" type="video/mp4">-->
+                <!--            Your browser does not support HTML5 video.-->
+                <!--            </video>-->
+
+                <!--        </div>-->
+                <!--    </div>-->
+
+                <!--    <div class="col-lg-7">-->
+                <!--        <div class="content-column">-->
+                <!--        <div class="quote-mark"><img src="/assets/images/commas.png" alt=""></div>-->
+
+                <!--        <h1 class="testimonial-title">-->
+                <!--        How Bookora Publishing Turned My Manuscript Into a Best-Seller-->
+                <!--        </h1>-->
+
+                <!--        <div class="orange-rule"></div>-->
+
+                <!--        <p class="testimonial-copy">-->
+                <!--        Working with Bookora Publishing was a transformative experience.-->
+                <!--        From refining the manuscript to launch, their dedicated editorial and-->
+                <!--        marketing team supported me at every step—turning my book into a true-->
+                <!--        reader favorite. I couldn’t have asked for a more professional, caring,-->
+                <!--        and results-driven partner.-->
+                <!--        </p>-->
+                <!--        </div>-->
+                <!--    </div>-->
+
+                <!--    </div>-->
+                <!--</div>-->
+                <!--</section>-->
+                <section class="testimonial-section first">
+                <div class="container px-2 px-md-3">
+                    <div class="row g-0 testimonial-row">
+
+                    <div class="col-lg-5 media-column">
+                        <div class="video-wrapper">
+
+                            <video
+                            class="video-bg"
+                            muted
+                            loop
+                            playsinline
+                            poster="/assets/images/thumbnails/testimonial-3.png">
+                            <source src="/assets/testimonials/testimonial-3.mp4" type="video/mp4">
+                            Your browser does not support HTML5 video.
+                            </video>
+
+                            <video
+                            class="testimonial-video"
+                            controls
+                            controlsList="nodownload"
+                            preload="metadata"
+                            poster="/assets/images/thumbnails/testimonial-3.png">
+                            <source src="/assets/testimonials/testimonial-3.mp4" type="video/mp4">
+                            Your browser does not support HTML5 video.
+                            </video>
+
+                        </div>
+                    </div>
+
+                    <div class="col-lg-7">
+                        <div class="content-column">
+                        <div class="quote-mark"><img src="/assets/images/commas.png" alt=""></div>
+
+                        <h3 class="testimonial-title">
+                        How Bookora Publishing Turned My Manuscript Into a Best-Seller
+                        </h3>
+
+                        <div class="orange-rule"></div>
+
+                        <p class="testimonial-copy">
+                        Working with Bookora Publishing was a transformative experience.
+                        From refining the manuscript to launch, their dedicated editorial and
+                        marketing team supported me at every step—turning my book into a true
+                        reader favorite. I couldn’t have asked for a more professional, caring,
+                        and results-driven partner.
+                        </p>
+                        </div>
+                    </div>
+
+                    </div>
+                </div>
+                </section>
+
+                <!-- Second section: content + image -->
+                <!-- <section class="testimonial-section second">
+                <div class="container-fluid px-2 px-md-3">
+                    <div class="row g-0 testimonial-row">
+
+                    <div class="col-lg-7 content-column">
+                        <div class="content-column">
+                        <div class="quote-mark"><img src="/assets/images/commas.png" alt=""></div>
+
+                        <h2 class="testimonial-title">
+                        Why I Chose Atlas Publishing Group and the Results Surprised Me
+                        </h2>
+
+                        <div class="orange-rule"></div>
+
+                        <p class="testimonial-copy">
+                        Working with Atlas Publishing Group exceeded all my expectations.
+                        Their team guided me beyond just editing they helped shape my vision,
+                        build confidence, and elevate my story to a level I couldn’t have
+                        achieved alone. The support, understanding, and professionalism they
+                        offered made this journey not just successful, but truly fulfilling.
+                        </p>
+                    </div>
+                    </div>
+
+                    <div class="col-lg-5 media-column">
+                        <img
+                        src="testimonial-2.jpg"
+                        class="testimonial-image"
+                        alt="Atlas Publishing Group testimonial">
+                    </div>
+
+                    </div>
+                </div>
+                </section> -->
+
+            </main>
+            OLD LAYOUT END --}}
         </div>
     </div>
 </section>
-
-<!-- Your Leader End -->
-<section class="cta-bg" data-aos="zoom-in-down" data-aos-duration="3000">
-    <div class="container">
-        <div class="row">
-            <div class="cta-text text-center">
-                <h2>Have a Story That’s Worth Telling?</h2>
-                <img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-                <p>We write your story in a way that renders the readers utterly spellbound.</p>
-                <div class=" cta-btn pt-3">
-                    <div class="contact-btn">
-                        <a href="/javascript:;" class="top-btn-1" title="Live Chat" target="_self"
-                            onclick="setButtonURL();"> Live Chat</a>
-                    </div>
-                    <div class="contact-btn">
-                        <a href="/tel:+16266860175"> Call us: (626) 686-0175 </a>
-                    </div>
-                    <div class="service-btn">
-                        <a href="/#" data-bs-toggle="modal" data-bs-target="#exampleModal"> GET STARTED</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Our Services Start -->
-<!-- Ultimate Start -->
-<section class="ultimate-bg-2">
-    <div class="container">
-        <div class="row">
-            <div class="col-md-6">
-                <div class="ultimate-content">
-                    <h5 data-aos="fade-right" data-aos-duration="2000"> <img src="/assets/images/line-2.svg"
-                            class="img-fluid px-2" alt="Bookora Publishing"> Have a Story That’s Worth
-                        Telling?</h5>
-                    <h2>Start With the Idea You Already Have</h2>
-                    <img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-                    <p>Some books come out of a personal experience. A business idea can be the starting point.
-                        Or maybe it's a fictional character that's stayed in your head, or an idea you've meant to
-                        write down for years. You can begin without having every chapter worked out. We have a
-                        team of professional book writers who can efficiently transform your thoughts into quality
-                        words. <br><br> Before writing begins, we need to know who you hope will read the book.
-                        Then there's the question of how you want it to sound. We keep both answers in view
-                        throughout the project, right up to the final manuscript.</p>
-                    <p class="mt-3"><strong>What goes into the work:</strong></p>
-                    <ul class="ultimate-ul story-points mt-2">
-                        <li><strong>Project Planning:</strong> At the start, we settle the purpose, the scope and
-                            the direction of the book.</li>
-                        <li><strong>Research and Development:</strong> We gather the facts and background material
-                            the manuscript needs. Some details call for a closer look.</li>
-                        <li><strong>Book Outlining:</strong> Your ideas become a detailed plan for the chapters,
-                            showing how the book fits together.</li>
-                        <li><strong>Writer Collaboration:</strong> You'll see drafts while the writing is in
-                            progress. Your comments and preferences help us work out what to change.</li>
-                        <li><strong>Final Refinement:</strong> One more careful read, and any last changes, before
-                            the manuscript moves toward publication.</li>
-                    </ul>
-                    <div class="main-banner-btn">
-                        <div class="contact-btn">
-                            <a href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#exampleModal">
-                                LET'S DISCUSS YOUR STORY</a>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-            <div class="col-md-6 my-auto">
-                <img src="/assets/images/story-1.webp" class="img-fluid " alt="Bookora Publishing ">
-            </div>
-        </div>
-    </div>
-</section>
-<!-- Ultimate End -->
-<section class="our-services-bg" id="services">
-    <div class="container">
-        <div class="row">
-            <div class="services-header text-center">
-                <h4>OUR SERVICE</h4>
-                <h2 data-aos="zoom-in-up" data-aos-duration="1000">Writing and Publishing, All in One Place</h2>
-                <p>Need help with one part of your book? You can choose just that service. Or, if you'd rather
-                    keep the work together, we can help with the stages leading from the manuscript to
-                    publication and promotion.</p>
-            </div>
-            <div class="col-md-3 our-service-card-border">
-                <div class="our-service-card ">
-                    <img src="/assets/images/book-cover/s-7.webp" class="img-fluid" alt="Book Writing - Bookora Publishing">
-                    <h4>Book Writing</h4>
-                    <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp"
-                        alt="Bookora Publishing">
-                    <p>Thinking about a book but haven't started drafting? It might be a novel, a memoir, a biography or a nonfiction book. We work from your concept, organizing and writing the material into a complete manuscript that's easy to follow.</p>
-                    <a href="/ebook-writing" class="service-explore">Explore Book Writing &rarr;</a>
-                </div>
-            </div>
-            <div class="col-md-3 our-service-card-border">
-                <div class="our-service-card ">
-                    <img src="/assets/images/book-cover/s-6.webp" class="img-fluid" alt="Ghostwriting - Bookora Publishing">
-                    <h4>Ghostwriting</h4>
-                    <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp"
-                        alt="Bookora Publishing">
-                    <p>Your ideas, experiences or expertise go in. A manuscript comes out, written in a voice that reflects your vision. That's our book ghostwriting services.</p>
-                    <a href="/ghostwriting-services" class="service-explore">Explore Ghostwriting &rarr;</a>
-                </div>
-            </div>
-            <div class="col-md-3 our-service-card-border">
-                <div class="our-service-card ">
-                    <img src="/assets/images/book-cover/s-3.webp" class="img-fluid" alt="Book Editing and Proofreading - Bookora Publishing">
-                    <h4>Book Editing and Proofreading</h4>
-                    <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp"
-                        alt="Bookora Publishing">
-                    <p>Some drafts need a closer look at the chapter order or the way one passage leads to the next. Others need attention to grammar, wording or details that don't agree. We deal with those issues during editing, then proofread for errors still left on the page.</p>
-                    <a href="/book-editing" class="service-explore">Explore Book Editing &rarr;</a>
-                </div>
-            </div>
-            <div class="col-md-3 our-service-card-border">
-                <div class="our-service-card ">
-                    <img src="/assets/images/book-cover/s-5.webp" class="img-fluid" alt="eBook Formatting - Bookora Publishing">
-                    <h4>eBook Formatting</h4>
-                    <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp"
-                        alt="Bookora Publishing">
-                    <p>Layout matters on a screen. Our ebook formatting services give your manuscript a clean, readable look on compatible digital devices and publishing platforms.</p>
-                    <a href="/book-formatting" class="service-explore">Explore eBook Formatting &rarr;</a>
-                </div>
-            </div>
-            <div class="col-md-3 our-service-card-border2">
-                <div class="our-service-card ">
-                    <img src="/assets/images/book-cover/s-2.webp" class="img-fluid" alt="eBook Publishing - Bookora Publishing">
-                    <h4>eBook Publishing</h4>
-                    <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp"
-                        alt="Bookora Publishing">
-                    <p>Preparing a digital book for release comes with its own files and requirements. We guide you through those and through the remaining steps that make the book available to readers.</p>
-                    <a href="/book-publishing" class="service-explore">Explore eBook Publishing services &rarr;</a>
-                </div>
-            </div>
-            <div class="col-md-3 our-service-card-border2">
-                <div class="our-service-card ">
-                    <img src="/assets/images/book-cover/s-4.webp" class="img-fluid" alt="Book Cover Design - Bookora Publishing">
-                    <h4>Book Cover Design</h4>
-                    <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp"
-                        alt="Bookora Publishing">
-                    <p>A cover needs to look professional. It also has to communicate subject, genre, and tone. Our book cover design services aim for exactly that.</p>
-                    <a href="/book-cover-design" class="service-explore">Explore Cover Design &rarr;</a>
-                </div>
-            </div>
-            <div class="col-md-3 our-service-card-border2">
-                <div class="our-service-card ">
-                    <img src="/assets/images/book-cover/s-1.webp" class="img-fluid" alt="Book Marketing - Bookora Publishing">
-                    <h4>Book Marketing</h4>
-                    <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp"
-                        alt="Bookora Publishing">
-                    <p>Marketing support is built around your launch goals. Together we plan how to introduce the book to potential readers, using promotional content.</p>
-                    <a href="/book-marketing" class="service-explore">Explore Book Marketing &rarr;</a>
-                </div>
-            </div>
-            <div class="col-md-3">
-                <div class="our-service-card ">
-                    <img src="/assets/images/book-cover/s-8.webp" class="img-fluid pt-2" alt="Author Website Design - Bookora Publishing">
-                    <h4>Author Website Design</h4>
-                    <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp"
-                        alt="Bookora Publishing">
-                    <p>Your author website is somewhere readers can find your books, get to know your work and contact you.</p>
-                    <a href="/author-website-design" class="service-explore">Explore Author Websites &rarr;</a>
-                </div>
-            </div>
-        </div>
-
-    </div>
-</section>
-<!-- Our Services End -->
-<!-- Portfolio Start -->
+<!-- Video Testimonials End -->
+<!-- Book Store (replaces Portfolio) Start -->
 <section class="portfolio-bg">
     <div class="container">
         <div class="row">
             <div class="portfolio-header text-center">
-                <h4>BOOK BEST SELLERS</h4>
+                <h4>BOOK STORE</h4>
                 <h2 data-aos="zoom-in-up" data-aos-duration="1000">A Look at Books and Projects</h2>
                 <p>Browse titles and projects linked to the book writing company, Bookora Publishing. You'll
                     see different book categories and the creative work behind each featured title.</p>
             </div>
+            {{-- BOOK STORE COVERS (new): the latest published books from the book store.
+                 To bring back the old portfolio with category tabs, delete this block and
+                 remove the "OLD PORTFOLIO" comment markers below. --}}
+            <div class="row justify-content-center home-book-store">
+                @foreach($books ?? [] as $book)
+                <div class="col-md-2 p-3">
+                    <a href="/book-store/{{ $book->slug }}" title="{{ $book->short_title }}"><img
+                            src="{{ asset($book->cover_image) }}" class="img-fluid" width="213" height="304"
+                            loading="lazy" alt="{{ $book->title }} by {{ $book->author }}"></a>
+                </div>
+                @endforeach
+            </div>
+            {{-- OLD PORTFOLIO (category tabs) START
             <div class="">
                 <ul class="nav nav-pills mb-3 d-flex justify-content-center portfolio-btn" id="pills-tab"
                     role="tablist">
@@ -1352,13 +1378,382 @@
                     </div>
                 </div>
             </div>
+            OLD PORTFOLIO END --}}
             <div class="portfolio-btn-btm d-flex justify-content-center mx-auto py-4">
-                <a href="/portfolio"> VIEW OUR PORTFOLIO</a>
+                <a href="/book-store"> VIEW ALL BOOKS</a>
             </div>
         </div>
     </div>
 </section>
-<!-- Portfolio End -->
+<!-- Book Store (replaces Portfolio) End -->
+<!-- Exceptational  Approach Start -->
+<section class="exceptional-bg">
+    <div class="container-fluid">
+        <div class="row ">
+            <div class="col-md-6 p-0 my-auto">
+                <img src="/assets/images/exceptional.webp" class="img-fluid exceptional-right-img"
+                    alt="Bookora Publishing">
+            </div>
+            <div class="col-lg-5 m-auto ">
+                <div class="exceptional-content">
+                    <h5 data-aos="fade-right" data-aos-duration="2000"> <img src="/assets/images/line-2.svg"
+                            class="img-fluid px-2" alt="Bookora Publishing">We Simplify Book Writing</h5>
+                    <h2>Numbers Behind Our Work</h2>
+                    <img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
+                </div>
+                <div class="exceptional-icon-inner">
+                    <div class="exceptional-icon row">
+                        <div class="col-md-5">
+                            <img src="/assets/images/icon/icon-1.webp" class="img-fluid" alt="Bookora Publishing">
+                        </div>
+                        <div class="col-md-7 py-2">
+                            <h2 id="count1">10 +</h2>
+                            <h5>Years of Experience</h5>
+                        </div>
+                    </div>
+                    <div class="exceptional-icon row">
+                        <div class="col-md-5">
+                            <img src="/assets/images/icon/icon-2.webp" class="img-fluid" alt="Bookora Publishing">
+                        </div>
+                        <div class="col-md-7 py-2">
+                            <h2 id="count2">700 +</h2>
+                            <h5>Books Written</h5>
+                        </div>
+                    </div>
+                    <div class="exceptional-icon row">
+                        <div class="col-md-5">
+                            <img src="/assets/images/icon/icon-3.webp" class="img-fluid" alt="Bookora Publishing">
+                        </div>
+                        <div class="col-md-7 py-2">
+                            <h2 id="count3">250 +</h2>
+                            <h5>American Writers</h5>
+                        </div>
+                    </div>
+                </div>
+
+                <script type="text/javascript">
+
+                    document.addEventListener("DOMContentLoaded", () => {
+                        function counter(id, start, end, duration) {
+                            let obj = document.getElementById(id),
+                                current = start,
+                                range = end - start,
+                                increment = end > start ? 1 : -1,
+                                step = Math.abs(Math.floor(duration / range)),
+                                timer = setInterval(() => {
+                                    current += increment;
+                                    obj.textContent = current + '+';
+                                    // console.log(obj.textContent);
+                                    if (current == end) {
+                                        clearInterval(timer);
+                                    }
+                                }, step);
+                        }
+                        counter("count1", 0, 10, 3000);
+                        counter("count2", 100, 700, 2500);
+                        counter("count3", 0, 250, 3000);
+                    });
+
+
+
+                </script>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Exceptational Approach End -->
+<!-- Your Leader Start -->
+<section class="leader-bg">
+    <div class="container">
+        <div class="row">
+            <div class="leader-text col-md-9 mx-auto">
+                <h2 data-aos="zoom-in-up" data-aos-duration="1000">Support That Goes Beyond the Manuscript</h2>
+                <img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
+                <p>Giving a book to another team takes trust, and not just in your ideas. Your time and creative
+                    direction are involved too. Bookora Publishing, a book writing company, answers that with plain
+                    guidance and quick replies. We also keep a close eye on each project so you're never left
+                    guessing where it stands.</p>
+            </div>
+            <div class="leader-card ">
+                <div class="box-container row ">
+                    <div class="box-item col-md-3 col-md-4">
+                        <div class="flip-box">
+                            <div class="flip-box-front "
+                                style="background-image: url('assets/images/book-cover/f-1.webp');">
+                                <div class="inner leader-inner-text color-black">
+                                    <img class="flip-box-img img-fluid pb-2" src="/assets/images/icon/icon-4.webp"
+                                        alt="Bookora Publishing">
+                                    <h3 class="flip-box-header">Clear Project Guidance</h3>
+                                    <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp"
+                                        alt="Bookora Publishing">
+                                    <p>We start by talking. We want to hear your concept and who you're writing it for. Your goals matter too. Once we know all that, we can say what kind of support the book needs.</p>
+                                </div>
+                            </div>
+                            <div class="flip-box-back"
+                                style="background-image: url('assets/images/book-cover/f-1b.webp');">
+                                <div class="inner leader-inner-text color-white">
+                                    <img class="flip-box-img img-fluid pb-2" src="/assets/images/icon/icon-4.webp"
+                                        alt="Bookora Publishing">
+                                    <h3 class="flip-box-header">Clear Project Guidance</h3>
+                                    <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp"
+                                        alt="Bookora Publishing">
+                                    <p>We start by talking. We want to hear your concept and who you're writing it for. Your goals matter too. Once we know all that, we can say what kind of support the book needs.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="box-item col-md-3 col-md-4">
+                        <div class="flip-box">
+                            <div class="flip-box-front "
+                                style="background-image: url('assets/images/book-cover/f-2.webp');">
+                                <div class="inner leader-inner-text color-black">
+                                    <img class="flip-box-img img-fluid pb-2" src="/assets/images/icon/icon-5.webp"
+                                        alt="Bookora Publishing">
+                                    <h3 class="flip-box-header">Responsive Communication</h3>
+                                    <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp"
+                                        alt="Bookora Publishing">
+                                    <p>Questions are welcome at any point. The team sends updates as the project moves through its planned stages.</p>
+                                </div>
+                            </div>
+                            <div class="flip-box-back"
+                                style="background-image: url('assets/images/book-cover/f-2b.webp');">
+                                <div class="inner leader-inner-text color-white">
+                                    <img class="flip-box-img img-fluid pb-2" src="/assets/images/icon/icon-5.webp"
+                                        alt="Bookora Publishing">
+                                    <h3 class="flip-box-header">Responsive Communication</h3>
+                                    <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp"
+                                        alt="Bookora Publishing">
+                                    <p>Questions are welcome at any point. The team sends updates as the project moves through its planned stages.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="box-item col-md-3 col-md-4">
+                        <div class="flip-box">
+                            <div class="flip-box-front "
+                                style="background-image: url('assets/images/book-cover/f-3.webp');">
+                                <div class="inner leader-inner-text color-black">
+                                    <img class="flip-box-img img-fluid pb-2" src="/assets/images/icon/icon-6.webp"
+                                        alt="Bookora Publishing">
+                                    <h3 class="flip-box-header">Revision Support</h3>
+                                    <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp"
+                                        alt="Bookora Publishing">
+                                    <p>Got feedback on a draft? Send it over and the team will talk through the changes with you, within the revision terms agreed for your project.</p>
+                                </div>
+                            </div>
+                            <div class="flip-box-back"
+                                style="background-image: url('assets/images/book-cover/f-3b.webp');">
+                                <div class="inner leader-inner-text color-white">
+                                    <img class="flip-box-img img-fluid pb-2" src="/assets/images/icon/icon-6.webp"
+                                        alt="Bookora Publishing">
+                                    <h3 class="flip-box-header">Revision Support</h3>
+                                    <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp"
+                                        alt="Bookora Publishing">
+                                    <p>Got feedback on a draft? Send it over and the team will talk through the changes with you, within the revision terms agreed for your project.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="box-item col-md-3 col-md-4">
+                        <div class="flip-box">
+                            <div class="flip-box-front "
+                                style="background-image: url('assets/images/book-cover/f-4.webp');">
+                                <div class="inner leader-inner-text color-black">
+                                    <img class="flip-box-img img-fluid pb-2" src="/assets/images/icon/icon-7.webp"
+                                        alt="Bookora Publishing">
+                                    <h3 class="flip-box-header">Careful Review</h3>
+                                    <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp"
+                                        alt="Bookora Publishing">
+                                    <p>Every stage gets a proper look, whether it's the outline, the first draft, the final manuscript or the publishing files.</p>
+                                </div>
+                            </div>
+                            <div class="flip-box-back"
+                                style="background-image: url('assets/images/book-cover/f-4b.webp');">
+                                <div class="inner leader-inner-text color-white">
+                                    <img class="flip-box-img img-fluid pb-2" src="/assets/images/icon/icon-7.webp"
+                                        alt="Bookora Publishing">
+                                    <h3 class="flip-box-header">Careful Review</h3>
+                                    <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp"
+                                        alt="Bookora Publishing">
+                                    <p>Every stage gets a proper look, whether it's the outline, the first draft, the final manuscript or the publishing files.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Your Leader End -->
+<section class="cta-bg" data-aos="zoom-in-down" data-aos-duration="3000">
+    <div class="container">
+        <div class="row">
+            <div class="cta-text text-center">
+                <h2>Have a Story That’s Worth Telling?</h2>
+                <img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
+                <p>We write your story in a way that renders the readers utterly spellbound.</p>
+                <div class=" cta-btn pt-3">
+                    <div class="contact-btn">
+                        <a href="javascript:;" class="top-btn-1" title="Live Chat" target="_self"
+                            onclick="setButtonURL();"> Live Chat</a>
+                    </div>
+                    <div class="contact-btn">
+                        <a href="tel:+16266860175"> Call us: (626) 686-0175 </a>
+                    </div>
+                    <div class="service-btn">
+                        <a href="/#" data-bs-toggle="modal" data-bs-target="#exampleModal"> GET STARTED</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Our Services Start -->
+<!-- Ultimate Start -->
+<section class="ultimate-bg-2">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="ultimate-content">
+                    <h5 data-aos="fade-right" data-aos-duration="2000"> <img src="/assets/images/line-2.svg"
+                            class="img-fluid px-2" alt="Bookora Publishing"> Have a Story That’s Worth
+                        Telling?</h5>
+                    <h2>Start With the Idea You Already Have</h2>
+                    <img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
+                    <p>Some books come out of a personal experience. A business idea can be the starting point.
+                        Or maybe it's a fictional character that's stayed in your head, or an idea you've meant to
+                        write down for years. You can begin without having every chapter worked out. We have a
+                        team of professional book writers who can efficiently transform your thoughts into quality
+                        words. <br><br> Before writing begins, we need to know who you hope will read the book.
+                        Then there's the question of how you want it to sound. We keep both answers in view
+                        throughout the project, right up to the final manuscript.</p>
+                    <p class="mt-3"><strong>What goes into the work:</strong></p>
+                    <ul class="ultimate-ul story-points mt-2">
+                        <li><strong>Project Planning:</strong> At the start, we settle the purpose, the scope and
+                            the direction of the book.</li>
+                        <li><strong>Research and Development:</strong> We gather the facts and background material
+                            the manuscript needs. Some details call for a closer look.</li>
+                        <li><strong>Book Outlining:</strong> Your ideas become a detailed plan for the chapters,
+                            showing how the book fits together.</li>
+                        <li><strong>Writer Collaboration:</strong> You'll see drafts while the writing is in
+                            progress. Your comments and preferences help us work out what to change.</li>
+                        <li><strong>Final Refinement:</strong> One more careful read, and any last changes, before
+                            the manuscript moves toward publication.</li>
+                    </ul>
+                    <div class="main-banner-btn">
+                        <div class="contact-btn">
+                            <a href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#exampleModal">
+                                LET'S DISCUSS YOUR STORY</a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <div class="col-md-6 my-auto">
+                <img src="/assets/images/story-1.webp" class="img-fluid " alt="Bookora Publishing ">
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Ultimate End -->
+<section class="our-services-bg" id="services">
+    <div class="container">
+        <div class="row">
+            <div class="services-header text-center">
+                <h4>OUR SERVICE</h4>
+                <h2 data-aos="zoom-in-up" data-aos-duration="1000">Writing and Publishing, All in One Place</h2>
+                <p>Need help with one part of your book? You can choose just that service. Or, if you'd rather
+                    keep the work together, we can help with the stages leading from the manuscript to
+                    publication and promotion.</p>
+            </div>
+            <div class="col-md-3 our-service-card-border">
+                <div class="our-service-card ">
+                    <img src="/assets/images/book-cover/s-7.webp" class="img-fluid" alt="Book Writing - Bookora Publishing">
+                    <h4>Book Writing</h4>
+                    <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp"
+                        alt="Bookora Publishing">
+                    <p>Thinking about a book but haven't started drafting? It might be a novel, a memoir, a biography or a nonfiction book. We work from your concept, organizing and writing the material into a complete manuscript that's easy to follow.</p>
+                    <a href="/ebook-writing" class="service-explore">Explore Book Writing &rarr;</a>
+                </div>
+            </div>
+            <div class="col-md-3 our-service-card-border">
+                <div class="our-service-card ">
+                    <img src="/assets/images/book-cover/s-6.webp" class="img-fluid" alt="Ghostwriting - Bookora Publishing">
+                    <h4>Ghostwriting</h4>
+                    <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp"
+                        alt="Bookora Publishing">
+                    <p>Your ideas, experiences or expertise go in. A manuscript comes out, written in a voice that reflects your vision. That's our book ghostwriting services.</p>
+                    <a href="/ghostwriting-services" class="service-explore">Explore Ghostwriting &rarr;</a>
+                </div>
+            </div>
+            <div class="col-md-3 our-service-card-border">
+                <div class="our-service-card ">
+                    <img src="/assets/images/book-cover/s-3.webp" class="img-fluid" alt="Book Editing and Proofreading - Bookora Publishing">
+                    <h4>Book Editing and Proofreading</h4>
+                    <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp"
+                        alt="Bookora Publishing">
+                    <p>Some drafts need a closer look at the chapter order or the way one passage leads to the next. Others need attention to grammar, wording or details that don't agree. We deal with those issues during editing, then proofread for errors still left on the page.</p>
+                    <a href="/book-editing" class="service-explore">Explore Book Editing &rarr;</a>
+                </div>
+            </div>
+            <div class="col-md-3 our-service-card-border">
+                <div class="our-service-card ">
+                    <img src="/assets/images/book-cover/s-5.webp" class="img-fluid" alt="eBook Formatting - Bookora Publishing">
+                    <h4>eBook Formatting</h4>
+                    <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp"
+                        alt="Bookora Publishing">
+                    <p>Layout matters on a screen. Our ebook formatting services give your manuscript a clean, readable look on compatible digital devices and publishing platforms.</p>
+                    <a href="/book-formatting" class="service-explore">Explore eBook Formatting &rarr;</a>
+                </div>
+            </div>
+            <div class="col-md-3 our-service-card-border2">
+                <div class="our-service-card ">
+                    <img src="/assets/images/book-cover/s-2.webp" class="img-fluid" alt="eBook Publishing - Bookora Publishing">
+                    <h4>eBook Publishing</h4>
+                    <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp"
+                        alt="Bookora Publishing">
+                    <p>Preparing a digital book for release comes with its own files and requirements. We guide you through those and through the remaining steps that make the book available to readers.</p>
+                    <a href="/book-publishing" class="service-explore">Explore eBook Publishing services &rarr;</a>
+                </div>
+            </div>
+            <div class="col-md-3 our-service-card-border2">
+                <div class="our-service-card ">
+                    <img src="/assets/images/book-cover/s-4.webp" class="img-fluid" alt="Book Cover Design - Bookora Publishing">
+                    <h4>Book Cover Design</h4>
+                    <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp"
+                        alt="Bookora Publishing">
+                    <p>A cover needs to look professional. It also has to communicate subject, genre, and tone. Our book cover design services aim for exactly that.</p>
+                    <a href="/book-cover-design" class="service-explore">Explore Cover Design &rarr;</a>
+                </div>
+            </div>
+            <div class="col-md-3 our-service-card-border2">
+                <div class="our-service-card ">
+                    <img src="/assets/images/book-cover/s-1.webp" class="img-fluid" alt="Book Marketing - Bookora Publishing">
+                    <h4>Book Marketing</h4>
+                    <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp"
+                        alt="Bookora Publishing">
+                    <p>Marketing support is built around your launch goals. Together we plan how to introduce the book to potential readers, using promotional content.</p>
+                    <a href="/book-marketing" class="service-explore">Explore Book Marketing &rarr;</a>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="our-service-card ">
+                    <img src="/assets/images/book-cover/s-8.webp" class="img-fluid pt-2" alt="Author Website Design - Bookora Publishing">
+                    <h4>Author Website Design</h4>
+                    <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp"
+                        alt="Bookora Publishing">
+                    <p>Your author website is somewhere readers can find your books, get to know your work and contact you.</p>
+                    <a href="/author-website-design" class="service-explore">Explore Author Websites &rarr;</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+<!-- Our Services End -->
 <!-- Ultimate Start -->
 <section class="ultimate-bg">
     <div class="container">
@@ -1393,7 +1788,7 @@
                             <!-- <a href="/" data-bs-toggle="modal" data-bs-target="#exampleModal"> GET STARTED</a> -->
                         </div>
                         <div class="ultimate-btn">
-                            <a href="/javascript:;" class="top-btn-1" title="Live Chat" target="_self"
+                            <a href="javascript:;" class="top-btn-1" title="Live Chat" target="_self"
                                 onclick="setButtonURL();"> Live Chat</a>
                         </div>
                     </div>
@@ -1407,168 +1802,6 @@
 </section>
 <!-- Ultimate End -->
 
-<!-- How Does It Work Start -->
-<section class="howdoes-bg">
-    <div class="container">
-        <div class="row">
-            <div class="col-md-8 mx-auto howdoes-header text-center">
-                <h2 data-aos="zoom-in-up" data-aos-duration="1000">One Author on Working With Us</h2>
-                <img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-                <p>See what one author says about working with Bookora Publishing, including manuscript
-                    development, editorial help and the final publishing stages.</p>
-            </div>
-            <main class="testimonial-wrapper">
-
-                <!-- First section: video + content -->
-                <!--<section class="testimonial-section first">-->
-                <!--<div class="container px-2 px-md-3">-->
-                <!--    <div class="row g-0 testimonial-row">-->
-
-                <!--    <div class="col-lg-5 media-column">-->
-                <!--        <div class="video-wrapper">-->
-
-                <!--            <video-->
-                <!--            class="video-bg"-->
-                <!--            muted-->
-                <!--            loop-->
-                <!--            playsinline-->
-                <!--            poster="/assets/images/thumbnails/testimonial-1-2.png">-->
-                <!--            <source src="/assets/testimonials/testimonial-1-2.mp4" type="video/mp4">-->
-                <!--            Your browser does not support HTML5 video.-->
-                <!--            </video>-->
-
-                <!--            <video-->
-                <!--            class="testimonial-video"-->
-                <!--            controls-->
-                <!--            autoplay-->
-                <!--            controlsList="nodownload"-->
-                <!--            preload="metadata"-->
-                <!--            poster="/assets/images/thumbnails/testimonial-1-2.png">-->
-                <!--            <source src="/assets/testimonials/testimonial-1-2.mp4" type="video/mp4">-->
-                <!--            Your browser does not support HTML5 video.-->
-                <!--            </video>-->
-
-                <!--        </div>-->
-                <!--    </div>-->
-
-                <!--    <div class="col-lg-7">-->
-                <!--        <div class="content-column">-->
-                <!--        <div class="quote-mark"><img src="/assets/images/commas.png" alt=""></div>-->
-
-                <!--        <h1 class="testimonial-title">-->
-                <!--        How Bookora Publishing Turned My Manuscript Into a Best-Seller-->
-                <!--        </h1>-->
-
-                <!--        <div class="orange-rule"></div>-->
-
-                <!--        <p class="testimonial-copy">-->
-                <!--        Working with Bookora Publishing was a transformative experience.-->
-                <!--        From refining the manuscript to launch, their dedicated editorial and-->
-                <!--        marketing team supported me at every step—turning my book into a true-->
-                <!--        reader favorite. I couldn’t have asked for a more professional, caring,-->
-                <!--        and results-driven partner.-->
-                <!--        </p>-->
-                <!--        </div>-->
-                <!--    </div>-->
-
-                <!--    </div>-->
-                <!--</div>-->
-                <!--</section>-->
-                <section class="testimonial-section first">
-                <div class="container px-2 px-md-3">
-                    <div class="row g-0 testimonial-row">
-
-                    <div class="col-lg-5 media-column">
-                        <div class="video-wrapper">
-
-                            <video
-                            class="video-bg"
-                            muted
-                            loop
-                            playsinline
-                            poster="/assets/images/thumbnails/testimonial-3.png">
-                            <source src="/assets/testimonials/testimonial-3.mp4" type="video/mp4">
-                            Your browser does not support HTML5 video.
-                            </video>
-
-                            <video
-                            class="testimonial-video"
-                            controls
-                            controlsList="nodownload"
-                            preload="metadata"
-                            poster="/assets/images/thumbnails/testimonial-3.png">
-                            <source src="/assets/testimonials/testimonial-3.mp4" type="video/mp4">
-                            Your browser does not support HTML5 video.
-                            </video>
-
-                        </div>
-                    </div>
-
-                    <div class="col-lg-7">
-                        <div class="content-column">
-                        <div class="quote-mark"><img src="/assets/images/commas.png" alt=""></div>
-
-                        <h3 class="testimonial-title">
-                        How Bookora Publishing Turned My Manuscript Into a Best-Seller
-                        </h3>
-
-                        <div class="orange-rule"></div>
-
-                        <p class="testimonial-copy">
-                        Working with Bookora Publishing was a transformative experience.
-                        From refining the manuscript to launch, their dedicated editorial and
-                        marketing team supported me at every step—turning my book into a true
-                        reader favorite. I couldn’t have asked for a more professional, caring,
-                        and results-driven partner.
-                        </p>
-                        </div>
-                    </div>
-
-                    </div>
-                </div>
-                </section>
-
-                <!-- Second section: content + image -->
-                <!-- <section class="testimonial-section second">
-                <div class="container-fluid px-2 px-md-3">
-                    <div class="row g-0 testimonial-row">
-
-                    <div class="col-lg-7 content-column">
-                        <div class="content-column">
-                        <div class="quote-mark"><img src="/assets/images/commas.png" alt=""></div>
-
-                        <h2 class="testimonial-title">
-                        Why I Chose Atlas Publishing Group and the Results Surprised Me
-                        </h2>
-
-                        <div class="orange-rule"></div>
-
-                        <p class="testimonial-copy">
-                        Working with Atlas Publishing Group exceeded all my expectations.
-                        Their team guided me beyond just editing they helped shape my vision,
-                        build confidence, and elevate my story to a level I couldn’t have
-                        achieved alone. The support, understanding, and professionalism they
-                        offered made this journey not just successful, but truly fulfilling.
-                        </p>
-                    </div>
-                    </div>
-
-                    <div class="col-lg-5 media-column">
-                        <img
-                        src="testimonial-2.jpg"
-                        class="testimonial-image"
-                        alt="Atlas Publishing Group testimonial">
-                    </div>
-
-                    </div>
-                </div>
-                </section> -->
-
-            </main>
-        </div>
-    </div>
-</section>
-<!-- How Does It Work End -->
  
 <!-- CTA Start -->
 <section class="cta1-bg">
@@ -1580,7 +1813,7 @@
                 <p>We write your story in a way that renders the readers utterly spellbound.</p>
                 <div class=" cta-btn pt-3">
                     <div class="contact-btn">
-                        <a href="/javascript:;" class="top-btn-1" title="Live Chat" target="_self"
+                        <a href="javascript:;" class="top-btn-1" title="Live Chat" target="_self"
                             onclick="setButtonURL();"> Live Chat</a>
                     </div>
                     <div class="contact-btn">

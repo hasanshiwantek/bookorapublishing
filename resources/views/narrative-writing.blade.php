@@ -1,12 +1,63 @@
 @extends('components.layout')
 
-@section('title') {{'Narrative Writing Services | Bookora Publishing'}} @endsection
+@section('title') {{'Hire a Narrative Writer | Bookora Publishing'}} @endsection
+@section('description'){{'Have a story in mind? Explore our narrative writing services for custom essays, personal narratives, and articles. Request a quote today.'}}@endsection
 
 @section('canonical')
 <link rel="canonical" href="https://bookorapublishing.com/narrative-writing" />
-<meta name="title" content="Narrative Writing Services | Bookora Publishing">
-<meta name="description" content="Bring your ideas to life with Bookora Publishing’s narrative writing services. We create vivid, emotional narratives and engaging stories that captivate readers.">
+<meta name="title" content="Hire a Narrative Writer | Bookora Publishing">
 <meta name="keywords" content="narrative writing, narrative essay writing service">
+<style>
+    /* Narrative Writing page: layout support for the longer content */
+    .banner-content .main-banner-btn,
+    .ultimate-content .main-banner-btn {
+        padding: 0 !important;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 14px;
+    }
+    .banner-content .main-banner-btn a,
+    .ultimate-content .main-banner-btn a {
+        display: inline-block;
+        white-space: nowrap;
+        margin: 0;
+    }
+    .ultimate-content h3.sub-heading {
+        font-size: 24px;
+        font-weight: 700;
+        color: #17154c;
+        padding: 20px 0 8px;
+    }
+    .howdoes-contact h2 {
+        font-size: 35px;
+        font-weight: 700;
+        color: #17154c;
+        padding: 0 0 10px;
+    }
+    a.inline-link { color: #f89838; text-decoration: underline; }
+    a.inline-link:hover { color: #17154c; }
+    .processwe-bg .row > .col-md-4 { display: flex; }
+    .processwe-bg .process-cart { height: auto !important; width: 100%; }
+    .howdoes-disc p { height: auto !important; overflow: visible !important; }
+    /* CTA banner: keep text in the clear middle of the background, between the book images */
+    .cta-bg .cta-text h2,
+    .cta-bg .cta-text p {
+        max-width: 44vw;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .process-cart h3 { font-size: 25px; color: #000; font-weight: 700; }
+    @media (max-width: 991.98px) {
+        .ultimate-content h3.sub-heading { font-size: 21px; }
+        .howdoes-contact h2 { font-size: 28px; }
+        .cta-bg .cta-text h2,
+        .cta-bg .cta-text p { max-width: 52vw; }
+    }
+    @media (max-width: 576px) {
+        .cta-bg .cta-text h2,
+        .cta-bg .cta-text p { max-width: none; }
+    }
+</style>
 @endsection
 
 @section('content')
@@ -19,9 +70,9 @@
 			<div class="col-md-6 my-auto">
 				<div class="banner-content">
 					<h5  data-aos="fade-right" data-aos-duration="2000"> <img src="/assets/images/line-2.svg" class="img-fluid px-2" alt="Bookora Publishing">Narrative Writing </h5>
-					<h1>Proficient narrative writing services That captivates your readers</h1>
+					<h1>Narrative Writing Services That Bring Your Story to Life</h1>
 					<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-					<p>We write riveting narratives that incite emotions in the minds of readers. Bookora Publishing’s narrative writing services are designed to transform your ideas into vividly described narratives.</p>
+					<p>You know what happened. Finding the words to make someone else care can be harder. You do not need a complete outline to begin. At Bookora Publishing, we take your experiences, ideas, and rough notes and work them into a story readers can follow. A personal narrative, essay, or article should sound like you and say what you mean. That's the focus of our narrative writing services. Tell us who you want to reach and what you'd like to share. We'll discuss how to tell it in a way that sounds like you.</p>
 
 					<div class="main-banner-btn ">
 	<div class="service-btn">
@@ -121,9 +172,9 @@ event.charCode < 91) || (event.charCode > 96 && event.charCode < 123)" required>
 	<div class="container">
 		<div class="row">
            <div class="main-heading col-md-12 text-center">
-                <h2 data-aos="zoom-in-up" data-aos-duration="1000">Exceptional Narrative Writing Services</h2>
+                <h2 data-aos="zoom-in-up" data-aos-duration="1000">Professional Narrative Writing Services in Your Voice</h2>
                 <br>
-                <p>The narratives written by Bookora Publishing have been published in various magazines, websites, and journals.</p>
+                <p>A strong narrative gives readers a reason to keep going. We begin by understanding what your story means and who needs to hear it. We use that understanding to choose where the story opens, how events unfold, and whose perspective carries the telling. Some moments need room; others need only a few lines. Your writer works out which details to keep and how the ending ties back to the central idea. Readers get the context they need to follow the story and understand its meaning. We can also discuss whether the material works best as one piece or a longer narrative.</p>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
 			</div>
 			<div class="col-md-6 ultimate-main-img my-auto">
@@ -131,10 +182,8 @@ event.charCode < 91) || (event.charCode > 96 && event.charCode < 123)" required>
 			</div>
 			<div class="col-md-6 my-auto">
 				<div class="exceptional-content">
-					<h5  data-aos="fade-right" data-aos-duration="2000"> <img src="/assets/images/line-2.svg" class="img-fluid px-2" alt="Bookora Publishing">A Team of Experienced Narrative Writers</h5>
-					<h3>We Create Riveting Narratives That Captivate The Readers</h3>
-					<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-					<p>Our narrative writers create professionally crafted narratives owing to their invaluable writing experience and priceless intellect. Do you have an assignment that is due soon? Maybe an article to publish online? We ensure that your ideas are converted into a riveting narrative that’s written professionally and eloquently. <br><br>Contact us now and transform your amateurishly written articles and essays into a professionally crafted read. </p>
+					<p>Working with a narrative writing company should give you space to shape the result. Journal entries, recorded memories, research, or an unfinished draft can all give us somewhere to start. After reviewing what you have, we ask questions and talk through the tone. You can tell us when a phrase doesn't sound like you or a detail needs more care. With our <a href="/ghostwriting-services" class="inline-link">ghostwriting services</a>, you help shape the story. Your comments help us organize it without losing the meaning. You can flag sensitive material before drafting.</p>
+					<p>The quote starts with your brief. We look at the length, available source material, research, and review stages to work out what's involved. An essay about one experience calls for different work from an article drawn from several interviews. Share your preferred deadline and any publication requirements, too. After reviewing the brief, we'll agree with you on what you'll receive, what it costs, and when it will be ready. You will know what to expect and when your feedback is needed, with any additional services discussed separately.</p>
 				</div>
 				<div class="exceptional-icon-inner">
 	<div class="exceptional-icon row">
@@ -200,9 +249,9 @@ counter("count1", 0, 10 , 3000);
 	<div class="container">
 		<div class="row">
 			<div class="cta-text text-center">
-				<h2>Have a Story That’s Worth Telling?</h2>
+				<h2>Have a Story You Want to Share</h2>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-				<p>We write your story in a way that renders the readers utterly spellbound.</p>
+				<p>Looking for a narrative writer for hire? Send us your topic, rough notes, or an existing draft. Include your preferred length and deadline, and we'll help you define the next step toward a finished story.</p>
 				<div class=" cta-btn pt-3">
 					<div class="contact-btn">
 						<a href="javascript:;" class="top-btn-1" title="Live Chat" target="_self" onclick="setButtonURL();"> Live Chat</a>
@@ -225,35 +274,35 @@ counter("count1", 0, 10 , 3000);
     <div class="container">
         <div class="row">
             <div class="main-heading col-md-12 text-center py-3 col-md-9 mx-auto">
-                <h2  data-aos="zoom-in-up" data-aos-duration="1000">WHAT YOU GET WITH OUR WRITING SERVICE</h2>
+                <h2  data-aos="zoom-in-up" data-aos-duration="1000">What You Get With Our Narrative Writing Services</h2>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-                <p>Bookora Publishing is the unparalleled leader in writing services because we prioritize the quality of work and client satisfaction.</p>
+                <p>Choose a narrative writing agency that keeps your purpose in view. From the first brief to your reviewed draft, our approach helps you make informed decisions about your story.</p>
 			</div>
             <div class="col-md-4">
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>01</h2>
-                    <h4>Experience</h4>
+                    <h3>Experience</h3>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>Our ghostwriters hold immense experience in working with esteemed authors and aspiring writers alike.</p>
+                    <p>Your story needs structure as well as expressive language. We focus on point of view, pacing, scenes, and reflection, helping readers understand both the events and their significance. Tell us the format you have in mind; we'll consider which writing skills the project calls for.</p>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>02</h2>
-                    <h4>Availability</h4>
+                    <h3>Availability</h3>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>We are always just a phone call away from you. Have any queries? Contact Now.</p>
+                    <p>Once you've read a draft, you may have questions or want something changed. Use the communication channels agreed for your project to send comments or raise a concern. The review stages give you time to check where the story is going and talk through changes.</p>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>03</h2>
-                    <h4>Unlimited Revisions</h4>
+                    <h3>Unlimited Revisions</h3>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>You can ask us for revisions until you are completely satisfied. No questions asked.</p>
+                    <p>If a passage doesn't sound like you or misses your point, let us know. We check your requested changes against the brief and revise the passages concerned. Your revision terms set out the review window, what's included, and how we handle requests beyond it.</p>
                 </div>
             </div>
 
@@ -261,27 +310,27 @@ counter("count1", 0, 10 , 3000);
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>04</h2>
-                    <h4>Research</h4>
+                    <h3>Research</h3>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>We do not begin working on your project without undergoing thorough research.</p>
+                    <p>A narrative is more convincing when its details hold up. We review the background material within your project scope and raise questions about names, dates, and context. For personal stories, we clarify which details you can verify and which reflect your memory of events.</p>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>05</h2>
-                    <h4>Ownership</h4>
+                    <h3>Ownership</h3>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>You always remain the rightful owner of the book and can use your own byline.</p>
+                    <p>You should understand how you can use your finished narrative. Your agreement sets out ownership, byline arrangements, and any conditions affecting the final work. Before drafting starts, we go through those terms with you so you can decide how to share or publish the narrative.</p>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>06</h2>
-                    <h4>Trust</h4>
+                    <h3>Trust</h3>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>You can trust us with sensitive information as we are bound by a strict non-disclosure policy.</p>
+                    <p>You may be writing about something private or about people close to you. Let us know which parts need care and what you'd prefer to leave out. Before you share sensitive information, we discuss confidentiality and any nondisclosure terms your project needs.</p>
                 </div>
             </div>
         </div>
@@ -294,9 +343,13 @@ counter("count1", 0, 10 , 3000);
 			<div class="col-md-6 my-auto">
 				<div class="ultimate-content">
 					<!-- <h5><img src="/assets/images/line-2.svg" class="img-fluid px-2" alt="Bookora Publishing">Our troupe of diversified songwriters encompasses virtually every genre of music. </h5> -->
-					<h2>Narrative Writing with a Flair</h2>
+					<h2>Custom Narrative Writing for Essays and Articles</h2>
 					<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-					<p>Narrative Writing is purposeful, engaging, and intricate. When written by a professional, it can mesmerize the reader and transport them into the writer’s imagination. It’s relatable as the reader can feel a silhouette of themselves in one of the characters. All of these attributes make it difficult for an amateur or a non-writer to create riveting narratives on their own. <br><br>Bookora Publishing offers exceptional narrative writing services to help you submit a professionally written narrative essay or article as your assignment, or publish it online. <br> <br>	</p>
+					<p>The story you want to tell determines the format. We work from the material you have. How we tell the story depends on who's going to read it and what you want them to take away. That helps us settle on the structure, tone and level of detail.</p>
+					<p>It could be a tradition you grew up with or the experience of moving somewhere new. Perhaps you want to revisit a difficult decision or a moment that changed your outlook. Our personal narrative writing services help you explore experiences that shaped your life. We use your memories and supporting material to describe the setting and how the experience felt. What readers learn, and how events unfold for them, follow your perspective. We also separate details you remember from facts that need checking. For a story spanning several stages of your life, our <a href="/memoir-writing" class="inline-link">memoir writing</a> service may be the more suitable format.</p>
+					<p>What do you want a reader to understand about the experience? Our narrative essay writing services build the piece around that question. The opening sets up the situation, and the events follow in an order readers can understand. We use description, dialogue, and reflection where they help make your point. At the end, the story returns to what the experience revealed. Your audience, preferred perspective, and word limit guide those choices. Send a topic, outline, or early draft, and we can discuss how to develop it.</p>
+					<p>An article can open with a scene before moving into the wider story. Our narrative article writing services can bring this approach to profiles, features, and pieces based on interviews or reporting. We arrange the material so readers can follow the story without losing track of the facts or who said what. If something is missing, we'll bring it to your attention. Any further interviews or research will need to fall within the scope of your project. Share the publication's name, audience, and editorial guidelines so we can judge the length, tone, and amount of explanation the article needs.</p>
+					<p>You may need an outline, a new draft, or a revision of something you've already written. We can discuss any of these with you. A sample of your writing can help us hear the language and rhythm you prefer. You can identify wording to preserve. We also agree on the research needed and the stages when you will review the work. Writing and editing form the scope we discuss with you; publication and promotion require separate arrangements. Tell us what you want the finished piece to achieve, and we will help you identify an approach that suits the project.</p>
 					<div class="main-banner-btn col-md-11">
 						<div class="service-btn">
 							<a href="#" data-bs-toggle="modal" data-bs-target="#exampleModal"> GET STARTED</a>
@@ -315,65 +368,65 @@ counter("count1", 0, 10 , 3000);
 </section>
 <!-- Ultimate End -->
 <!-- Testimonial Start -->
-<x-testimonials></x-testimonials><!-- Testimonial End -->
+<x-testimonials heading="What Our Clients Say About Us" :intro="new \Illuminate\Support\HtmlString('Read our <a href=\'/testimonials\' class=\'inline-link\'>client testimonials</a> to learn about working with Bookora Publishing, including feedback on communication, editing, and the publishing process.')"></x-testimonials><!-- Testimonial End -->
 <!-- How Does It Work Start -->
 <section class="howdoes-bg">
 	<div class="container">
 		<div class="row">
 			<div class="col-md-8 mx-auto howdoes-header text-center">
-				<h2 data-aos="zoom-in-up" data-aos-duration="1000">We Make Writing Simpler </h2>
+				<h2 data-aos="zoom-in-up" data-aos-duration="1000">Hire a Narrative Writer in Six Clear Steps</h2>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-				<p>Bookora Publishing offers writing services that accompany you at every stage of your journey, from ghostwriting, formatting, and cover designs, to marketing and publishing. Give us a call now to embark on your journey towards success.</p>
+				<p>You bring the story and the purpose behind it. We help you develop the work through agreed stages, with opportunities to review the direction and refine the draft. Here is how a narrative project takes shape.</p>
 			</div>
 			<div class="col-md-6 pt-5">
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num" data-aos="fade-right"  data-aos-duration="1000"><span>1</span></div>
 					<div class="col howdoes-disc-content">
 						<h3 data-aos="fade-right">Briefing</h3>
-						<p>Fill in a few important details about your book and let our project manager guide you from that moment forward.</p>
+						<p>Start with the topic and who you're writing for. Along with the source material and background, send the length and tone you want and the deadline you're working toward. Before writing begins, we'll go over the cost, what you'll receive and when you'll get to review the work. Let us know if there are sensitive topics to handle carefully, facts that need checking or specific requirements from your intended publication.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num"  data-aos="fade-right"  data-aos-duration="2000"><span>2</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>Selection and Research</h3>
-						<p>Our strategists select the perfect ghost-writer for your project. The selected writer then delves into extensive research and crafts an outline for your work.</p>
+						<h3>Writer Selection and Research</h3>
+						<p>After reading your material, we consider what kind of writer would suit the project. Your writer then maps out the main focus of the story and the order in which events will appear. You'll see this plan before drafting begins, so there's time to catch anything that's missing. If interviews or outside research are needed, they must be covered by your project agreement.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num"  data-aos="fade-right"  data-aos-duration="3000"><span>3</span></div>
 					<div class="col howdoes-disc-content">
 						<h3>First Chapter Approval</h3>
-						<p>The writer pens down the first chapter with the hope of captivating the readers to yearn for more. </p>
+						<p>You review an opening passage or agreed sample to check the voice and direction. For a short essay or article, this replaces a full chapter. Your comments help refine the perspective, level of detail, and pacing before the writer continues with the complete piece. You can flag wording that sounds unlike you.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num"  data-aos="fade-right"  data-aos-duration="4000"><span>4</span></div>
 					<div class="col howdoes-disc-content">
 						<h3>Editing and Proofreading</h3>
-						<p>As the writer is crafting your masterpiece, our editors are invested in scrutinizing your book for a critical review.</p>
+						<p>Are there parts of the story that are difficult to follow? Do any sections feel out of place? These are some of the issues we address during editing. We work through your feedback within the scope of the project and bring any unresolved factual questions to you. For longer manuscripts, book editing may be worth considering. Proofreading takes place toward the end, when we check the text for errors in grammar, spelling and punctuation.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num"  data-aos="fade-right"  data-aos-duration="5000"><span>5</span></div>
 					<div class="col howdoes-disc-content">
 						<h3>Formatting</h3>
-						<p>Once the manuscript is completed and approved by you, it is formatted to publishing standards. The book also gets a distinct look with an artistic cover, elegant font selection, and miscellaneous fine touches.</p>
+						<p>After you sign off on the text, we prepare the document in the format we've agreed on. If you've provided a house style or submission guidelines, we'll follow those too. You'll receive the work listed in your quote. We can discuss book layout, cover design and any other production work separately.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num" data-aos="fade-right"  data-aos-duration="6000"><span>6</span></div>
 					<div class="col howdoes-disc-content">
 						<h3>Publishing and Marketing</h3>
-						<p>After a few finishing touches, your book becomes ready to be published. A customized marketing plan is also developed.</p>
+						<p>Once you've completed the final review, we hand over the agreed work. Publishing and promotion are separate services we can discuss if you need them. You decide which support fits your plans, with the scope and cost agreed before any additional work begins.</p>
 					</div>
 				</div>
 			</div>
 			<div class="col-md-6 my-auto">
 				<div class="howdoes-contact text-center">
 					<div class="col-md-9 mx-auto py-3">
-						<h3>CONTACT US</h3>
-						<p>We are an internationally recognized ghostwriting, editing, and publishing agency.</p>
+						<h2>Start Your Narrative Writing Project</h2>
+						<p>Tell us your topic, format, preferred length, and deadline. Discuss our narrative writing services and request a quote based on your project needs.</p>
 					</div>
 					<form action='/submitform' id="faram" method='POST'
                         onSubmit='javascript:document.charset="UTF-8"; return checkMandatory51982510000004090015()'

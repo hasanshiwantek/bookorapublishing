@@ -1,12 +1,63 @@
 @extends('components.layout')
 
-@section('title') {{'Comedy & Humor Writing Services | Bookora Publishing'}} @endsection
+@section('title') {{'Comedy Writing Services | Hire Expert Comedy Writers'}} @endsection
+@section('description'){{'Bring your funny ideas to life with professional comedy writing services. Hire expert writers for humorous, engaging books. Request a free quote today.'}}@endsection
 
 @section('canonical')
 <link rel="canonical" href="https://bookorapublishing.com/comedy-writing" />
-<meta name="title" content="Comedy & Humor Writing Services | Bookora Publishing">
-<meta name="description" content="Get professional comedy writing services from Bookora Publishing. We create witty, engaging, and entertaining humor writing for every audience and stories.">
+<meta name="title" content="Comedy Writing Services | Hire Expert Comedy Writers">
 <meta name="keywords" content="comedy writing, comedy writing services, Humor Writing">
+<style>
+    /* Comedy Writing page: layout support for the longer content */
+    .banner-content .main-banner-btn,
+    .ultimate-content .main-banner-btn {
+        padding: 0 !important;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 14px;
+    }
+    .banner-content .main-banner-btn a,
+    .ultimate-content .main-banner-btn a {
+        display: inline-block;
+        white-space: nowrap;
+        margin: 0;
+    }
+    .ultimate-content h3.sub-heading {
+        font-size: 24px;
+        font-weight: 700;
+        color: #17154c;
+        padding: 20px 0 8px;
+    }
+    .howdoes-contact h2 {
+        font-size: 35px;
+        font-weight: 700;
+        color: #17154c;
+        padding: 0 0 10px;
+    }
+    a.inline-link { color: #f89838; text-decoration: underline; }
+    a.inline-link:hover { color: #17154c; }
+    .processwe-bg .row > .col-md-4 { display: flex; }
+    .processwe-bg .process-cart { height: auto !important; width: 100%; }
+    .howdoes-disc p { height: auto !important; overflow: visible !important; }
+    /* CTA banner: keep text in the clear middle of the background, between the book images */
+    .cta-bg .cta-text h2,
+    .cta-bg .cta-text p {
+        max-width: 44vw;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .process-cart h3 { font-size: 25px; color: #000; font-weight: 700; }
+    @media (max-width: 991.98px) {
+        .ultimate-content h3.sub-heading { font-size: 21px; }
+        .howdoes-contact h2 { font-size: 28px; }
+        .cta-bg .cta-text h2,
+        .cta-bg .cta-text p { max-width: 52vw; }
+    }
+    @media (max-width: 576px) {
+        .cta-bg .cta-text h2,
+        .cta-bg .cta-text p { max-width: none; }
+    }
+</style>
 
 @endsection
 
@@ -20,9 +71,11 @@
 			<div class="col-md-6 my-auto">
 				<div class="banner-content">
 					<h5  data-aos="fade-right" data-aos-duration="2000"> <img src="/assets/images/line-2.svg" class="img-fluid px-2" alt="Bookora Publishing">Comedy Writing</h5>
-					<h1>Humorous and Experienced Comedy Writers for Hire </h1>
+					<h1>Professional Comedy Writing Services</h1>
 					<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-					<p>Create a great comedy piece that brings smiles into the faces of millions. Hire our comedy ghostwriters to write an enthralling comedy read for you.</p>
+					<p>Bookora Publishing's <strong>comedy writing services</strong> connect you with professional comedy writers who turn raw ideas, personal experiences and humorous concepts into fully structured, entertaining manuscripts. Our comedy ghostwriters preserve your unique voice while sharpening comedic timing, dialogue and storytelling, so request a quote to start your project today.</p>
+					<p>Turning a genuinely funny idea into a story that actually makes people laugh is harder than it looks. A great premise can fall flat without the right pacing, dialogue and structure holding it together. Comedy demands more than clever punchlines; it requires carefully built characters, believable situations and a narrative rhythm that keeps readers hooked from the first page to the last.</p>
+					<p>That's where Bookora Publishing comes in. Our team of <strong>professional comedy writers</strong> specializes in shaping original ideas into polished, publishable manuscripts without losing what makes your humor distinctly yours. Whether you've got a half-finished draft or a concept scribbled on a napkin, our writers adapt to your personal sense of humor and creative vision. Ready to talk about your project? Let's turn your idea into a book readers won't put down.</p>
 
 					<div class="main-banner-btn ">
 	<div class="service-btn">
@@ -122,9 +175,7 @@ event.charCode < 91) || (event.charCode > 96 && event.charCode < 123)" required>
 	<div class="container">
 		<div class="row">
            <div class="main-heading col-md-12 text-center">
-                <h2 data-aos="zoom-in-up" data-aos-duration="1000">The Home of Award-Winning Comedy Writers</h2>
-                <br>
-                <p>Our team of comedy ghostwriters has won several prestigious awards in the world of comedy and literature.</p>
+                <h2 data-aos="zoom-in-up" data-aos-duration="1000">Expert Comedy Writers for Hire Who Understand Humor</h2>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
 			</div>
 			<div class="col-md-6 ultimate-main-img my-auto">
@@ -132,10 +183,11 @@ event.charCode < 91) || (event.charCode > 96 && event.charCode < 123)" required>
 			</div>
 			<div class="col-md-6 my-auto">
 				<div class="exceptional-content">
-					<h5  data-aos="fade-right" data-aos-duration="2000"> <img src="/assets/images/line-2.svg" class="img-fluid px-2" alt="Bookora Publishing">Masterful Comedy Writers For Hire</h5>
-					<h3>Leave Comedy Writing To The Experts  </h3>
+					<h3>Where Creativity Meets Comedy</h3>
 					<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-					<p> Writing comedy is not an easy achievement. Thankfully, our vastly experienced team is here to help. From the development of an intriguing opening to gaining the interest of the reader, our comedy ghostwriters are adept at everything. Our expert comedy ghostwriters will assist you in limiting the errors faced by an unprofessionally written piece. <br><br> We are rather proficient at entirely amusing the readers and leaving them longing for more. </p>
+					<p>Writing comedy well calls for a specific skill set that goes beyond basic storytelling. Comedic timing, witty dialogue and relatable situations have to work together, and that's before you even factor in character development or audience expectations. A joke that lands in conversation can completely miss the mark on the page if the setup isn't right. Bookora Publishing's experienced <strong>comedy ghostwriters</strong> understand this balance. Our writers have worked across humor styles, from dry wit to slapstick, and know how to build the comedic foundation a story needs to actually connect with readers.</p>
+					<p>Every writer we assign takes the time to understand your ideas, your preferred comedy style, your target audience and the creative direction you're aiming for. Satire, irony, wordplay, observational humor and situational comedy all require a different touch, and forcing the wrong style onto your story tends to show. Our <strong>comedy writers for hire</strong> work closely with you to incorporate the right comedic elements naturally, so the final manuscript still sounds like something you'd write yourself, just polished and refined.</p>
+					<p>Beyond the writing itself, Bookora Publishing supports clients through the entire journey, from concept development and research to outlining, drafting, editing and publishing, depending on your chosen package. Our <strong>comedy ghostwriting services</strong> emphasize originality and close collaboration at every stage, so your voice and creative ownership remain front and center throughout the process. You stay involved; we handle the craftsmanship.</p>
 				</div>
 				<div class="exceptional-icon-inner">
 	<div class="exceptional-icon row">
@@ -201,9 +253,9 @@ counter("count1", 0, 10 , 3000);
 	<div class="container">
 		<div class="row">
 			<div class="cta-text text-center">
-				<h2>Have a Story That’s Worth Telling?</h2>
+				<h2>Have a Funny Story Worth Telling?</h2>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-				<p>We write your story in a way that renders the readers utterly spellbound.</p>
+				<p>Got an unfinished manuscript gathering dust, a string of funny experiences worth sharing, or a brand-new book idea you haven't put on paper yet? Our <strong>comedy writers for hire</strong> can help you shape it into something readers will genuinely enjoy. Reach out today and let's start turning your story into a book.</p>
 				<div class=" cta-btn pt-3">
 					<div class="contact-btn">
 						<a href="javascript:;" class="top-btn-1" title="Live Chat" target="_self" onclick="setButtonURL();"> Live Chat</a>
@@ -226,35 +278,35 @@ counter("count1", 0, 10 , 3000);
     <div class="container">
         <div class="row">
             <div class="main-heading col-md-12 text-center py-3 col-md-9 mx-auto">
-                <h2  data-aos="zoom-in-up" data-aos-duration="1000">WHAT YOU GET WITH OUR WRITING SERVICE</h2>
+                <h2  data-aos="zoom-in-up" data-aos-duration="1000">What You Get With Our Comedy Writing Services</h2>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-                <p>Bookora Publishing is the unparalleled leader in writing services because we prioritize the quality of work and client satisfaction.</p>
+                <p>Bookora Publishing is built on creative originality, professional writing standards and a genuine commitment to client satisfaction. Partnering with an experienced <strong>comedy writing services</strong> team means working with writers who treat humor as a craft, backed by <strong>humor writing services</strong> designed around your vision.</p>
 			</div>
             <div class="col-md-4">
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>01</h2>
-                    <h4>Experience</h4>
+                    <h3>Experience</h3>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>Our ghostwriters hold immense experience in working with esteemed authors and aspiring writers alike.</p>
+                    <p>Our professional comedy writers understand humor, narrative structure, dialogue and character development inside and out, bringing years of hands-on storytelling expertise to every project you hand us.</p>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>02</h2>
-                    <h4>Availability</h4>
+                    <h3>Availability</h3>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>We are always just a phone call away from you. Have any queries? Contact Now.</p>
+                    <p>We keep communication open throughout your project, providing regular updates and remaining accessible whenever you have questions, feedback or new ideas you want incorporated into your manuscript.</p>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>03</h2>
-                    <h4>Unlimited Revisions</h4>
+                    <h3>Unlimited Revisions</h3>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>You can ask us for revisions until you are completely satisfied. No questions asked.</p>
+                    <p>Not quite right yet? You can request adjustments to humor, dialogue, pacing, characters and storytelling under our revision policy until the manuscript genuinely reflects your vision.</p>
                 </div>
             </div>
 
@@ -262,27 +314,27 @@ counter("count1", 0, 10 , 3000);
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>04</h2>
-                    <h4>Research</h4>
+                    <h3>Research</h3>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>We do not begin working on your project without undergoing thorough research.</p>
+                    <p>Before writing begins, our team researches your target audience, genre expectations, cultural references and character development needs to ensure the humor lands exactly as intended.</p>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>05</h2>
-                    <h4>Ownership</h4>
+                    <h3>Ownership</h3>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>You always remain the rightful owner of the book and can use your own byline.</p>
+                    <p>Your manuscript belongs to you. In line with our service agreement, you retain full ownership rights and can publish the finished work under your own name.</p>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>06</h2>
-                    <h4>Trust</h4>
+                    <h3>Trust</h3>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>You can trust us with sensitive information as we are bound by a strict non-disclosure policy.</p>
+                    <p>Confidentiality matters. Our non-disclosure policies protect your original ideas and unpublished manuscripts from the first conversation through final delivery.</p>
                 </div>
             </div>
         </div>
@@ -295,20 +347,12 @@ counter("count1", 0, 10 , 3000);
 			<div class="col-md-6 my-auto">
 				<div class="ultimate-content">
 					<!-- <h5><img src="/assets/images/line-2.svg" class="img-fluid px-2" alt="Bookora Publishing">Our troupe of diversified songwriters encompasses virtually every genre of music. </h5> -->
-					<h2>Kickstart your Career as a Comedy Writer	</h2>
+					<h2>Bring Your Ideas to Life With Comedy Book Writing</h2>
 					<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-					</p>
-					<p>Are you having trouble incorporating enough satire in your writing? Do not be concerned. Hire one of our stand-up comedians to make your job easier. <br><br>Our comedy ghostwriters work hard to guarantee that we give the greatest content to you, based on their extensive knowledge in the sector. <br><br>Our services are built on the foundations of complete client satisfaction and quality assurance. <br><br>Our feedback and expanding list of ghostwriting books back up our claim of delivering exceptional content on time. <br><br></p>
-					<ul class="ultimate-ul">
-                        <div class="row">
-                            <div class="col-md-6 ">
-                                <li>Romantic comedy</li>
-                                <li>Sentimental comedy</li>
-                                 <li>Tragicomedy</li>
-                            </div>
-                           
-                        </div>
-                    </ul>
+					<p>A professionally written <strong>humorous book writing services</strong> project combines genuine entertainment with a narrative that holds together from start to finish. Our writers build funny situations, memorable characters, engaging dialogue and unexpected twists that keep readers turning pages. Whether you're publishing your first book or you've got several titles under your belt, our team adapts the process to match your experience level and creative goals.</p>
+					<p>Humor doesn't have to come from fiction alone. Personal experiences, everyday situations and relatable observations can all become compelling material with the right storytelling approach. Our <strong>funny story writing services</strong> cover short stories, humorous anecdotes and comedy-driven fiction, with a focus on natural humor, smooth story progression and a narrative voice that stays consistent from the opening line to the closer.</p>
+					<p>Our team also works across distinct comedy genres. <strong>Romantic comedy</strong> projects lean into lighthearted relationships, witty exchanges and humorous misunderstandings between characters. <strong>Sentimental comedy</strong> blends heartwarming moments with humor and relatable life experiences for a story with genuine emotional depth. <strong>Tragicomedy</strong> combines serious themes and emotional conflict with carefully placed comedic beats, giving your <strong>comedy book writing</strong> project range and nuance.</p>
+					<p>No matter where your idea currently stands, whether it's a rough concept or a manuscript you've already started, Bookora Publishing can help develop it further. Our <strong>funny book writing services</strong> are built around personalized storytelling and hands-on support at every stage. Let's talk about your project and figure out the right starting point together.</p>
 					<div class="main-banner-btn col-md-11">
 						<div class="service-btn">
 							<a href="#" data-bs-toggle="modal" data-bs-target="#exampleModal"> GET STARTED</a>
@@ -327,65 +371,65 @@ counter("count1", 0, 10 , 3000);
 </section>
 <!-- Ultimate End -->
 <!-- Testimonial Start -->
-<x-testimonials></x-testimonials><!-- Testimonial End -->
+<x-testimonials heading="What Our Clients Say About Us" intro="Client satisfaction drives how we work. The feedback below reflects the creative collaboration, professionalism and quality our authors have come to expect from our writing team."></x-testimonials><!-- Testimonial End -->
 <!-- How Does It Work Start -->
 <section class="howdoes-bg">
 	<div class="container">
 		<div class="row">
 			<div class="col-md-8 mx-auto howdoes-header text-center">
-				<h2 data-aos="zoom-in-up" data-aos-duration="1000">We Make Writing Simpler </h2>
+				<h2 data-aos="zoom-in-up" data-aos-duration="1000">We Make Comedy Writing Simpler</h2>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-				<p>Bookora Publishing offers writing services that accompany you at every stage of your journey, from ghostwriting, formatting, and cover designs, to marketing and publishing. Give us a call now to embark on your journey towards success.</p>
+				<p>Bookora Publishing follows a structured, collaborative process that takes your initial concept and develops it into a fully written manuscript. You stay involved at every step, with opportunities for feedback and creative input guiding the direction of your <strong>comedy ghostwriting services</strong> project from start to finish.</p>
 			</div>
 			<div class="col-md-6 pt-5">
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num" data-aos="fade-right"  data-aos-duration="1000"><span>1</span></div>
 					<div class="col howdoes-disc-content">
 						<h3 data-aos="fade-right">Briefing</h3>
-						<p>Fill in a few important details about your book and let our project manager guide you from that moment forward.</p>
+						<p>We gather details about your concept, preferred humor style, genre, characters, target audience and overall writing objectives to set the foundation for your project.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num"  data-aos="fade-right"  data-aos-duration="2000"><span>2</span></div>
 					<div class="col howdoes-disc-content">
 						<h3>Selection and Research</h3>
-						<p>Our strategists select the perfect ghost-writer for your project. The selected writer then delves into extensive research and crafts an outline for your work.</p>
+						<p>A suitable comedy ghostwriter is assigned to your project. They research your subject, audience and humor style before developing a structured outline for approval.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num"  data-aos="fade-right"  data-aos-duration="3000"><span>3</span></div>
 					<div class="col howdoes-disc-content">
 						<h3>First Chapter Approval</h3>
-						<p>The writer pens down the first chapter with the hope of captivating the readers to yearn for more. </p>
+						<p>Your writer develops the opening chapter to establish comedic tone, narrative voice, characters and storytelling direction. We collect your feedback before moving forward.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num"  data-aos="fade-right"  data-aos-duration="4000"><span>4</span></div>
 					<div class="col howdoes-disc-content">
 						<h3>Editing and Proofreading</h3>
-						<p>As the writer is crafting your masterpiece, our editors are invested in scrutinizing your book for a critical review.</p>
+						<p>Our editors refine comedic timing, dialogue, punchlines and pacing while addressing grammar, consistency and overall manuscript quality throughout the draft.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num"  data-aos="fade-right"  data-aos-duration="5000"><span>5</span></div>
 					<div class="col howdoes-disc-content">
 						<h3>Formatting</h3>
-						<p>Once the manuscript is completed and approved by you, it is formatted to publishing standards. The book also gets a distinct look with an artistic cover, elegant font selection, and miscellaneous fine touches.</p>
+						<p>Once approved, your <strong>comedy book writing</strong> manuscript is formatted to match your intended publishing platform, with decisions made together on typography, layout and cover design.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num" data-aos="fade-right"  data-aos-duration="6000"><span>6</span></div>
 					<div class="col howdoes-disc-content">
 						<h3>Publishing and Marketing</h3>
-						<p>After a few finishing touches, your book becomes ready to be published. A customized marketing plan is also developed.</p>
+						<p>Depending on your selected package, we offer publishing assistance, book distribution support and customized promotional strategies to help your finished book reach readers.</p>
 					</div>
 				</div>
 			</div>
 			<div class="col-md-6 my-auto">
 				<div class="howdoes-contact text-center">
 					<div class="col-md-9 mx-auto py-3">
-						<h3>CONTACT US</h3>
-						<p>We are an internationally recognized ghostwriting, editing, and publishing agency.</p>
+						<h2>Contact Us</h2>
+						<p>Ready to bring your humorous book, funny story idea or comedy manuscript to life? Reach out to our <strong>comedy writing services</strong> team today for personalized assistance.</p>
 					</div>
 					<form action='/submitform' id="faram" method='POST'
                         onSubmit='javascript:document.charset="UTF-8"; return checkMandatory51982510000004090015()'

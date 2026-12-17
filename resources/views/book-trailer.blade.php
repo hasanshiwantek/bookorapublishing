@@ -1,12 +1,63 @@
 @extends('components.layout')
 
-@section('title') {{'Video Book Trailer Services | Book Trailer | Bookora Publishing'}} @endsection
+@section('title') {{'Book Trailer Services for Authors | Bookora Publishing'}} @endsection
+@section('description'){{'Introduce readers to your book with Bookora Publishing’s book trailer services. We handle scriptwriting and video production. Request a quote today.'}}@endsection
 
 @section('canonical')
 <link rel="canonical" href="https://bookorapublishing.com/book-trailer" />
-<meta name="title" content="Video Book Trailer Services | Book Trailer | Bookora Publishing">
-<meta name="description" content="Choose Bookora Publishing for video book trailer services that turn your story into engaging book trailers designed to capture attention and reach readers.">
+<meta name="title" content="Book Trailer Services for Authors | Bookora Publishing">
 <meta name="keywords" content="video book trailer services, book trailer">
+<style>
+    /* Book Trailer page: layout support for the longer content */
+    .banner-content .main-banner-btn,
+    .ultimate-content .main-banner-btn {
+        padding: 0 !important;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 14px;
+    }
+    .banner-content .main-banner-btn a,
+    .ultimate-content .main-banner-btn a {
+        display: inline-block;
+        white-space: nowrap;
+        margin: 0;
+    }
+    .ultimate-content h3.sub-heading {
+        font-size: 24px;
+        font-weight: 700;
+        color: #17154c;
+        padding: 20px 0 8px;
+    }
+    .howdoes-contact h2 {
+        font-size: 35px;
+        font-weight: 700;
+        color: #17154c;
+        padding: 0 0 10px;
+    }
+    a.inline-link { color: #f89838; text-decoration: underline; }
+    a.inline-link:hover { color: #17154c; }
+    .processwe-bg .row > .col-md-4 { display: flex; }
+    .processwe-bg .process-cart { height: auto !important; width: 100%; }
+    .howdoes-disc p { height: auto !important; overflow: visible !important; }
+    /* CTA banner: keep text in the clear middle of the background, between the book images */
+    .cta-bg .cta-text h2,
+    .cta-bg .cta-text p {
+        max-width: 44vw;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .process-cart h3 { font-size: 25px; color: #000; font-weight: 700; }
+    @media (max-width: 991.98px) {
+        .ultimate-content h3.sub-heading { font-size: 21px; }
+        .howdoes-contact h2 { font-size: 28px; }
+        .cta-bg .cta-text h2,
+        .cta-bg .cta-text p { max-width: 52vw; }
+    }
+    @media (max-width: 576px) {
+        .cta-bg .cta-text h2,
+        .cta-bg .cta-text p { max-width: none; }
+    }
+</style>
 @endsection
 
 @section('content')
@@ -19,19 +70,16 @@
 			<div class="col-md-6 my-auto">
 				<div class="banner-content">
 					<h5  data-aos="fade-right" data-aos-duration="2000"> <img src="/assets/images/line-2.svg" class="img-fluid px-2" alt="Bookora Publishing">Book Trailer</h5>
-					<h1>Artistic Video Book Trailer Services </h1>
+					<h1>Professional Book Trailer Services</h1>
 					<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-					<p>Get a captivating book trailer that helps you reach your initial marketing goals effectively.</p>
+					<p>A trailer can be a reader's first encounter with your book. Before they read a page, it can suggest the mood and leave a question in their mind that makes them want to read on. Bookora Publishing offers book trailer services that connect scriptwriting with visual direction and video production. We help decide what to reveal, what to leave unanswered, and how to end with a clear next step. Bring us your synopsis, cover, and launch plans. We'll discuss an approach that fits your book, with the creative work and production options defined around the project you have in mind.</p>
 
 					<div class="main-banner-btn ">
-	<div class="service-btn">
-	    <a href="javascript:;" class="top-btn-1" title="Live Chat" target="_self" onclick="setButtonURL();"> CHAT NOW</a>
-	</div>
 	<div class="contact-btn">
-		<a href="#" data-bs-toggle="modal" data-bs-target="#exampleModal"> GET A QUOTE</a>
+		<a href="#" data-bs-toggle="modal" data-bs-target="#exampleModal"> REQUEST QUOTE</a>
 	</div>
 	<div class="service-btn">
-		<a href="/contact"> CONTACT US </a>
+	    <a href="javascript:;" class="top-btn-1" title="Live Chat" target="_self" onclick="setButtonURL();"> LIVE CHAT</a>
 	</div>
 </div>							<div class="trust-pilots-link">
 					    <ul>
@@ -121,9 +169,9 @@ event.charCode < 91) || (event.charCode > 96 && event.charCode < 123)" required>
 	<div class="container">
 		<div class="row">
            <div class="main-heading col-md-12 text-center">
-                <h2 data-aos="zoom-in-up" data-aos-duration="1000">Spectacular Book Trailer Services</h2>
+                <h2 data-aos="zoom-in-up" data-aos-duration="1000">Book Trailer Production Services Built Around Your Story</h2>
                 <br>
-                <p>Bookora Publishing offers scriptwriting, direction, and post-production of mesmerizing book trailers, commercials, and promos to help you achieve resounding success.</p>
+                <p>The best starting point for a trailer is the reason someone would want to read the book. That might be an unresolved conflict, an unfamiliar world, or a practical problem the book addresses. Our book trailer production services begin by exploring that reason with you. We look at the audience, genre, and tone, then consider which details will make sense to someone meeting the book for the first time. A trailer does not need to explain every character or chapter. It needs a clear focus. We develop the concept around that focus, keeping important reveals out of the script and making room for the book's own character. Tell us how you describe the book to a new reader. That conversation helps us find the opening.</p>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
 			</div>
 			<div class="col-md-6 ultimate-main-img my-auto">
@@ -131,10 +179,8 @@ event.charCode < 91) || (event.charCode > 96 && event.charCode < 123)" required>
 			</div>
 			<div class="col-md-6 my-auto">
 				<div class="exceptional-content">
-					<h5  data-aos="fade-right" data-aos-duration="2000"> <img src="/assets/images/line-2.svg" class="img-fluid px-2" alt="Bookora Publishing">Utilize Effective Visual Marketing</h5>
-					<h3>A Team of Expert Video Producers and Editors</h3>
-					<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-					<p>Every book needs to reach its desired audience to achieve success. There are various marketing and distribution methods to achieve recognition but none are as effective in this day and age as Visual Marketing. This is precisely the reason why we offer book video trailers and commercials production to help you utilize the most effective marketing tool under your belt with perfection. <br><br> Contact us now to have a book trailer or commercial produced and published by the best in the business. </p>
+					<p>The script connects the words viewers hear or read with the images they see. We plan the opening, the information that follows, and the final invitation to explore the book. On-screen wording needs to be readable; narration, where included, needs to work when spoken. Visual cues help communicate the setting or idea without crowding the sequence. Our <a href="/script-writing" class="inline-link">scriptwriting services</a> support this development, with a chance to discuss the direction before production. The script also identifies the title, author name, and closing action, such as reading a sample or visiting the book's website. Those choices give the production team a practical basis for the visual plan and edit.</p>
+					<p>Choosing a book trailer production company also means understanding how the work will be delivered. When comparing book trailer maker services, look at their samples and whether the creative approach suits your book. Ask how reviews work, too, and weigh those details alongside the quote. We'll talk through the trailer's proposed length and visual approach, what materials you can provide, and what audio it needs. Animation takes different resources from original filming or voiceover, so be clear about which of these the project includes. The proposal should distinguish scriptwriting from production and identify the files and versions you will receive. You'll have a basis for reviewing the work against the agreed concept, with an understanding of which changes are revisions and which would alter the original brief.</p>
 				</div>
 				<div class="exceptional-icon-inner">
 	<div class="exceptional-icon row">
@@ -200,18 +246,18 @@ counter("count1", 0, 10 , 3000);
 	<div class="container">
 		<div class="row">
 			<div class="cta-text text-center">
-				<h2>Have a Story That’s Worth Telling?</h2>
+				<h2>Ready to Give Your Book a Trailer</h2>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-				<p>We write your story in a way that renders the readers utterly spellbound.</p>
+				<p>Have a book ready for a different kind of introduction? Share your synopsis, cover, intended audience, and where you plan to use the trailer. We'll talk through the concept and production needs, then help you work out the right scope for a quote.</p>
 				<div class=" cta-btn pt-3">
+					<div class="service-btn">
+						<a href="#" data-bs-toggle="modal" data-bs-target="#exampleModal"> GET STARTED</a>
+					</div>
 					<div class="contact-btn">
 						<a href="javascript:;" class="top-btn-1" title="Live Chat" target="_self" onclick="setButtonURL();"> Live Chat</a>
 					</div>
 					<div class="contact-btn">
 						<a href="tel:+16266860175"> Call us: (626) 686-0175 </a>
-					</div>
-					<div class="service-btn">
-						<a href="#" data-bs-toggle="modal" data-bs-target="#exampleModal"> GET STARTED</a>
 					</div>
 				</div>
 			</div>
@@ -225,35 +271,35 @@ counter("count1", 0, 10 , 3000);
     <div class="container">
         <div class="row">
             <div class="main-heading col-md-12 text-center py-3 col-md-9 mx-auto">
-                <h2  data-aos="zoom-in-up" data-aos-duration="1000">WHAT YOU GET WITH OUR WRITING SERVICE</h2>
+                <h2  data-aos="zoom-in-up" data-aos-duration="1000">What Our Professional Book Trailer Services Include</h2>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-                <p>Bookora Publishing is the unparalleled leader in writing services because we prioritize the quality of work and client satisfaction.</p>
+                <p>Our professional book trailer services bring the creative decisions and practical production details into one discussion. These are the parts of the working relationship that help keep your book at the center.</p>
 			</div>
             <div class="col-md-4">
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>01</h2>
-                    <h4>Experience</h4>
+                    <h3>Story and Video Expertise</h3>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>Our ghostwriters hold immense experience in working with esteemed authors and aspiring writers alike.</p>
+                    <p>A strong passage from a book does not always work unchanged in a video. We look at how the words will work with the images and how quickly the video should move, so the introduction suits the medium. Ask us about relevant examples to get a sense of how that approach might work for your book.</p>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>02</h2>
-                    <h4>Availability</h4>
+                    <h3>How We Stay in Touch</h3>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>We are always just a phone call away from you. Have any queries? Contact Now.</p>
+                    <p>As we plan the project, we'll talk through who to contact, how reviews will work, and when and where to send your input. Tell us what you think of the tone or imagery, or point out wording you'd like changed. Your comments show us what you prefer, so we can follow the brief when deciding what to change.</p>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>03</h2>
-                    <h4>Unlimited Revisions</h4>
+                    <h3>Planned Reviews and Revisions</h3>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>You can ask us for revisions until you are completely satisfied. No questions asked.</p>
+                    <p>Review the script and visual direction before production moves ahead, then comment on the video at the agreed stage. We address feedback within the revision terms for your project. Changes to an approved concept may require a separate discussion about the work and schedule.</p>
                 </div>
             </div>
 
@@ -261,27 +307,27 @@ counter("count1", 0, 10 , 3000);
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>04</h2>
-                    <h4>Research</h4>
+                    <h3>Audience and Genre Research</h3>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>We do not begin working on your project without undergoing thorough research.</p>
+                    <p>The audience helps determine which parts of your book deserve attention in a short trailer. To find the hook, we research the book's genre and themes and look at how you'll use the trailer. That gives us a basis for choosing wording and images that fit the book.</p>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>05</h2>
-                    <h4>Ownership</h4>
+                    <h3>What You Receive and How You Can Use It</h3>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>You always remain the rightful owner of the book and can use your own byline.</p>
+                    <p>Check the proposal for the files and versions you should receive, along with the uses permitted for each. Music, imagery, and other supplied or licensed assets can have separate conditions. We discuss these details so you know what you receive, where it can be used, and whether source files are included.</p>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>06</h2>
-                    <h4>Trust</h4>
+                    <h3>Care for Your Manuscript and Materials</h3>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>You can trust us with sensitive information as we are bound by a strict non-disclosure policy.</p>
+                    <p>An unpublished manuscript needs care throughout a promotional project. We treat the material you share as confidential project information and discuss what is needed for the work. Tell us which assets we may use. Before you send sensitive material, let us know about any confidentiality requirements.</p>
                 </div>
             </div>
         </div>
@@ -294,9 +340,11 @@ counter("count1", 0, 10 , 3000);
 			<div class="col-md-6 my-auto">
 				<div class="ultimate-content">
 					<!-- <h5><img src="/assets/images/line-2.svg" class="img-fluid px-2" alt="Bookora Publishing">Our troupe of diversified songwriters encompasses virtually every genre of music. </h5> -->
-					<h2>Unparalleled Leaders in Book Marketing</h2>
+					<h2>Custom Book Trailer Production for Different Genres and Readers</h2>
 					<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-					<p>Writing a wonderful book is a huge achievement, but becoming the author of a remarkable book and being a notable author is even more so. <br><br>The author of a best-selling book is not the same as the author of a non-fiction book. A well-marketed book outsells a well-written book in the real world. Why not have it both ways? Make use of our professional book trailer video services to get your book ready for a worldwide release. <br><br>How are we going to make that happen? With sophisticated marketing, just like all the other large publishers and writers. Self-help and nonfiction, for example, are best sold with advertising. Thrillers, mysteries, romances, and various sorts of fiction, on the other hand, work well with cinematic trailers and epic soundtracks. We are experts in both. <br><br>Are you unsure which method will be most effective for you? By clicking the link below, you may tell us about your book and have professionals help you.</p>
+					<p>In custom book trailer production, we consider what reading your book will feel like. For a work of fiction, a difficult choice or a central relationship might give the script its focus. A hint of danger might set the mood instead. You could leave a question unanswered in a thriller, or give romance readers a glimpse of what draws two people together and what stands in their way. Fantasy may need a glimpse of its world without a long explanation of its rules. We choose enough detail to establish the book's appeal while protecting the discoveries that belong to the reader. The tone should feel connected to the actual story, so the trailer sets an expectation the book can follow through on.</p>
+					<p>Nonfiction and memoir call for their own decisions. A practical guide might open with the problem it helps readers understand. A memoir may begin with a turning point or a question that runs through the author's life. You don't have to summarize the whole book in the script. A perspective, a subject, or one useful idea may be enough to introduce it. We'll talk about the details your readers care about and how to show them on screen. Show viewers what the book offers and give them a reason to learn more, with words and images that stay true to its content. Claims about expertise or endorsements need to be accurate and supported, as do claims about what readers can achieve. A specific example can help explain the subject without promising every reader the same results.</p>
+					<p>Choose the final files and versions with their intended use in mind. A trailer on your author website may have a different job from a brief launch announcement or a video in a social post. Our <a href="/author-website-design" class="inline-link">author website design</a> and <a href="/book-marketing" class="inline-link">book marketing services</a> offer related support when you need a wider campaign. Alternate cuts, aspect ratios, captions, posting, and paid advertising should be discussed as part of their own scope. The approved cover, title, and author details help keep the presentation consistent; <a href="/book-cover-design" class="inline-link">book cover design</a>, if needed, is a separate service. Tell us how you want readers to discover the book, and we'll discuss how the trailer can support that plan.</p>
 					
 					<div class="main-banner-btn col-md-11">
 						<div class="service-btn">
@@ -316,65 +364,65 @@ counter("count1", 0, 10 , 3000);
 </section>
 <!-- Ultimate End -->
 <!-- Testimonial Start -->
-<x-testimonials></x-testimonials><!-- Testimonial End -->
+<x-testimonials heading="What Authors Say About Working With Bookora" :intro="new \Illuminate\Support\HtmlString('Read our <a href=\'/testimonials\' class=\'inline-link\'>client testimonials</a> for accounts of working with Bookora Publishing. Reviews relate to individual projects; speak with us about relevant trailer examples and the approach that could suit your book.')"></x-testimonials><!-- Testimonial End -->
 <!-- How Does It Work Start -->
 <section class="howdoes-bg">
 	<div class="container">
 		<div class="row">
 			<div class="col-md-8 mx-auto howdoes-header text-center">
-				<h2 data-aos="zoom-in-up" data-aos-duration="1000">We Make Writing Simpler </h2>
+				<h2 data-aos="zoom-in-up" data-aos-duration="1000">How Our Book Trailer Video Production Process Works</h2>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-				<p>Bookora Publishing offers writing services that accompany you at every stage of your journey, from ghostwriting, formatting, and cover designs, to marketing and publishing. Give us a call now to embark on your journey towards success.</p>
+				<p>We plan the trailer around your book and the services agreed for the project. The steps below show where your material and feedback shape the work. With a script-only project, you'll receive the approved script and the notes we've agreed to provide. The proposal defines what video production covers, which revisions are included, and what final exports you'll receive.</p>
 			</div>
 			<div class="col-md-6 pt-5">
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num" data-aos="fade-right"  data-aos-duration="1000"><span>1</span></div>
 					<div class="col howdoes-disc-content">
-						<h3 data-aos="fade-right">Briefing</h3>
-						<p>Fill in a few important details about your book and let our project manager guide you from that moment forward.</p>
+						<h3 data-aos="fade-right">Share Your Book Details</h3>
+						<p>Send us a synopsis, or the manuscript material we've agreed on, together with your cover. Let us know the genre and who the book is for. We'll need to know your release plans and where the trailer will appear, too. Then we'll talk through its tone and proposed length, the assets available, and what you'd like viewers to do after watching.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num"  data-aos="fade-right"  data-aos-duration="2000"><span>2</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>Selection and Research</h3>
-						<p>Our strategists select the perfect ghost-writer for your project. The selected writer then delves into extensive research and crafts an outline for your work.</p>
+						<h3>Developing the Concept and Script</h3>
+						<p>We find the main hook, then write the script around it. The words and visual cues should flow together with any proposed narration. The draft lets you follow the trailer from its introduction to the book through the details that build interest and on to the final call to action.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num"  data-aos="fade-right"  data-aos-duration="3000"><span>3</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>First Chapter Approval</h3>
-						<p>The writer pens down the first chapter with the hope of captivating the readers to yearn for more. </p>
+						<h3>Review and Approve the Script and Visuals</h3>
+						<p>Read through the script for accuracy and tone, and flag anything that reveals more than you want readers to know. We'll also go over the visual ideas with you and work through your feedback before production starts. A storyboard may suit your project, though we may use another format to plan the visuals. Your approval confirms the direction we'll follow.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num"  data-aos="fade-right"  data-aos-duration="4000"><span>4</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>Editing and Proofreading</h3>
-						<p>As the writer is crafting your masterpiece, our editors are invested in scrutinizing your book for a critical review.</p>
+						<h3>Producing and Editing the Trailer</h3>
+						<p>For a project that includes video production, the approved plan is what we work from. We put the images and transitions together at a pace that suits the script, adding any audio you've agreed to. The method of production follows your quote, whether we're working with your materials or other assets agreed for the project. Any additional features need to be specified.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num"  data-aos="fade-right"  data-aos-duration="5000"><span>5</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>Formatting</h3>
-						<p>Once the manuscript is completed and approved by you, it is formatted to publishing standards. The book also gets a distinct look with an artistic cover, elegant font selection, and miscellaneous fine touches.</p>
+						<h3>Your Review and Revisions</h3>
+						<p>Watch the review version, then bring your comments together in one set of feedback. Cover the text and imagery as well as the pacing, and comment on audio or captions if they're included. We'll make the agreed revisions and check that the trailer is ready to deliver. A change to the approved concept needs a separate discussion before we proceed.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num" data-aos="fade-right"  data-aos-duration="6000"><span>6</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>Publishing and Marketing</h3>
-						<p>After a few finishing touches, your book becomes ready to be published. A customized marketing plan is also developed.</p>
+						<h3>Receiving and Using Your Trailer</h3>
+						<p>After you approve the trailer, we deliver the agreed formats and versions and confirm how you're allowed to use the files. Those permissions set the terms for using your trailer. Posting, advertising, and support for a wider campaign are separate services unless they're included in your project.</p>
 					</div>
 				</div>
 			</div>
 			<div class="col-md-6 my-auto">
 				<div class="howdoes-contact text-center">
 					<div class="col-md-9 mx-auto py-3">
-						<h3>CONTACT US</h3>
-						<p>We are an internationally recognized ghostwriting, editing, and publishing agency.</p>
+						<h2>Discuss Your Book Trailer With Us</h2>
+						<p>Send us your book's title and a synopsis, along with its genre, intended audience, and release plans. Include any cover or other assets you already have, then <a href="/contact" class="inline-link">contact our team</a> to talk about the trailer and request a quote for the project.</p>
 					</div>
 					<form action='/submitform' id="faram" method='POST'
                         onSubmit='javascript:document.charset="UTF-8"; return checkMandatory51982510000004090015()'

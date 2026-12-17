@@ -1,12 +1,60 @@
 @extends('components.layout')
 
-@section('title') {{'Book Formatting Services | Bookora Publishing'}} @endsection
+@section('title') {{'Book Formatting Services for Authors | Bookora Publishing'}} @endsection
+@section('description'){{'Bookora Publishing offers book formatting services for eBooks and Kindle, with consistent chapter layouts and easy navigation. Request a quote today.'}}@endsection
 
 @section('canonical')
 <link rel="canonical" href="https://bookorapublishing.com/book-formatting" />
-<meta name="title" content="Book Formatting Services | Bookora Publishing">
-<meta name="description" content="Make your book publication-ready with professional book formatting services from Bookora Publishing. Get clean, polished layouts designed for easy reading.">
+<meta name="title" content="Book Formatting Services for Authors | Bookora Publishing">
 <meta name="keywords" content="Book Formatting, book formatting services">
+<style>
+    /* Book Formatting page: layout support for the longer content */
+    .banner-content .main-banner-btn,
+    .ultimate-content .main-banner-btn {
+        padding: 0 !important;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 14px;
+    }
+    .banner-content .main-banner-btn a,
+    .ultimate-content .main-banner-btn a {
+        display: inline-block;
+        white-space: nowrap;
+        margin: 0;
+    }
+    .ultimate-content h2.sub-heading {
+        font-size: 26px;
+        padding: 25px 0 10px;
+    }
+    .howdoes-contact h2 {
+        font-size: 35px;
+        font-weight: 700;
+        color: #17154c;
+        padding: 0 0 10px;
+    }
+    a.inline-link { color: #f89838; text-decoration: underline; }
+    a.inline-link:hover { color: #17154c; }
+    .processwe-bg .row > .col-md-4 { display: flex; }
+    .processwe-bg .process-cart { height: auto !important; width: 100%; }
+    .howdoes-disc p { height: auto !important; overflow: visible !important; }
+    /* CTA banner: keep text in the clear middle of the background, between the book images */
+    .cta-bg .cta-text h2,
+    .cta-bg .cta-text p {
+        max-width: 44vw;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    @media (max-width: 991.98px) {
+        .ultimate-content h2.sub-heading { font-size: 22px; }
+        .howdoes-contact h2 { font-size: 28px; }
+        .cta-bg .cta-text h2,
+        .cta-bg .cta-text p { max-width: 52vw; }
+    }
+    @media (max-width: 576px) {
+        .cta-bg .cta-text h2,
+        .cta-bg .cta-text p { max-width: none; }
+    }
+</style>
 @endsection
 
 @section('content')
@@ -19,9 +67,10 @@
 			<div class="col-md-6 my-auto">
 				<div class="banner-content">
 					<h5  data-aos="fade-right" data-aos-duration="2000"> <img src="/assets/images/line-2.svg" class="img-fluid px-2" alt="Bookora Publishing">Book Formatting</h5>
-					<h1>A team of Book Formatting Champions </h1>
+					<h1>Book Formatting Services</h1>
 					<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-					<p>Bookora Publishing offers premium Book Formatting Services that transform your final draft into a standardized e-book.</p>
+					<p>You’ve finished editing your manuscript. Now it needs a layout that’s as easy to read as the text you’ve worked to polish. Bookora Publishing’s book formatting services give your eBook consistent chapter openings, readable spacing, and clear navigation.</p>
+					<p>For a first Kindle release or a later book, we’ll need a few details for the quote. A short note on the manuscript, the edition you want formatted, and where you’ll publish is enough to start. We’ll use them to scope the work and put together your quote.</p>
 
 					<div class="main-banner-btn ">
 	<div class="service-btn">
@@ -121,9 +170,9 @@ event.charCode < 91) || (event.charCode > 96 && event.charCode < 123)" required>
 	<div class="container">
 		<div class="row">
            <div class="main-heading col-md-12 text-center">
-                <h2 data-aos="zoom-in-up" data-aos-duration="1000">Exceptional Book Formatting Services</h2>
+                <h2 data-aos="zoom-in-up" data-aos-duration="1000">Consistent Chapter Layouts and Clear Navigation</h2>
                 <br>
-                <p>Our Book Formatting Professionals follow the leading industry standards to ensure that your book achieves ground-breaking success.</p>
+                <p>The chapter list can look finished in Word. Open the eBook on an e-reader and tap one of those chapter titles. If the page stays put, the link needs work. You might also find a first paragraph pressed against its chapter title or an image separated from its caption. Setting up consistent styles across the manuscript gives us a structure for fixing those problems. We can then apply the same treatment each time a chapter or caption appears.</p>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
 			</div>
 			<div class="col-md-6 ultimate-main-img my-auto">
@@ -131,10 +180,9 @@ event.charCode < 91) || (event.charCode > 96 && event.charCode < 123)" required>
 			</div>
 			<div class="col-md-6 my-auto">
 				<div class="exceptional-content">
-					<h5  data-aos="fade-right" data-aos-duration="2000"> <img src="/assets/images/line-2.svg" class="img-fluid px-2" alt="Bookora Publishing">Hire Expert Book Formatters</h5>
-					<h3>Book Formatting That Saves Time and Effort</h3>
-					<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-					<p>Our Book Formatting Services not only save you time but tons of effort that ensue after publishing a wrongly formatted e-book. Bookora Publishing houses industry-renowned experts that carefully analyze your book before formatting it according to the platform’s (Kindle, Kobo) standards. <br> <br> They also ensure that your book is utterly free from any formatting errors such as pagination and indentation errors, etc. <br> <br>Contact us now to have your book formatted in the right manner and utilize your efforts to write the next masterpiece. </p>
+					<p>A book formatting company takes the manuscript you’ve approved and builds that structure. We style chapter titles differently from subheadings so readers can tell which part of the book they’re in. A gap or divider marks a scene break when the story jumps in time or the viewpoint changes. A guide full of diagrams needs a different layout from a novel with short chapters. In both cases, we check where illustrations, captions, and tables sit in relation to the text.</p>
+					<p>A rough word count will do for the quote. Name your publishing platform and note any images, tables, or notes in the manuscript. A short book with wide tables can take more layout work than a longer book made mostly of text. If you plan to release the book in more than one format, list each edition when you ask for a quote so your quote covers the editions you plan to release.</p>
+					<p>When you’re still making changes to the text, our <a href="/book-editing" class="inline-link">book editing</a> page can help you choose the right next step. Send the version you’re ready to publish when it’s time to format.</p>
 				</div>
 				<div class="exceptional-icon-inner">
 	<div class="exceptional-icon row">
@@ -200,9 +248,9 @@ counter("count1", 0, 10 , 3000);
 	<div class="container">
 		<div class="row">
 			<div class="cta-text text-center">
-				<h2>Have a Story That’s Worth Telling?</h2>
+				<h2>Get a Quote for Your Book Layout</h2>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-				<p>We write your story in a way that renders the readers utterly spellbound.</p>
+				<p>How long is the manuscript? The format and the platform matter too. If an illustration, table, or another part of the book needs particular care, point it out when you get in touch. We’ll use those details to talk through what your project needs.</p>
 				<div class=" cta-btn pt-3">
 					<div class="contact-btn">
 						<a href="javascript:;" class="top-btn-1" title="Live Chat" target="_self" onclick="setButtonURL();"> Live Chat</a>
@@ -225,35 +273,35 @@ counter("count1", 0, 10 , 3000);
     <div class="container">
         <div class="row">
             <div class="main-heading col-md-12 text-center py-3 col-md-9 mx-auto">
-                <h2  data-aos="zoom-in-up" data-aos-duration="1000">What You Get with Our Editing Service</h2>
+                <h2  data-aos="zoom-in-up" data-aos-duration="1000">What Our Professional Book Formatting Services Include</h2>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-                <p>Bookora Publishing leads the way in Book Editing because of our commitment to deliver quality and satisfaction to our clients.</p>
+                <p>Each part of the layout helps readers do something. They should be able to spot a new chapter, find a reference, or return to a section without losing their place. Here’s what goes into building that experience.</p>
 			</div>
             <div class="col-md-4">
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>01</h2>
-                    <h4>Experience</h4>
+                    <h4>Chapter Layout and Typography</h4>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>Our ghostwriters hold immense experience in working with esteemed authors and aspiring writers alike.</p>
+                    <p>Readers can tell at a glance whether they’re starting a chapter, moving into a subsection, or crossing a scene break. We use a consistent style for each. In a novel, for example, the same scene break treatment can signal a shift throughout the book.</p>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>02</h2>
-                    <h4>Availability</h4>
+                    <h4>Front and Back Matter</h4>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>We are always just a phone call away from you. Have any queries? Contact Now.</p>
+                    <p>A dedication belongs near the front. An author bio can sit at the end. We work with the pages you provide. The title and copyright pages go where readers expect to find them. We place the acknowledgments and any other material in an order that’s easy to follow.</p>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>03</h2>
-                    <h4>Double-Check</h4>
+                    <h4>Images and Tables</h4>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>Your edited manuscript goes through another rigorous review to ensure perfection.</p>
+                    <p>Help readers connect an illustration or table with the passage that explains it. We decide where the item should sit and how much space it needs. On a narrow screen, a caption may take up more lines. It should still be obvious which image it describes.</p>
                 </div>
             </div>
 
@@ -261,27 +309,27 @@ counter("count1", 0, 10 , 3000);
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>04</h2>
-                    <h4>Unlimited Revisions</h4>
+                    <h4>eBook Navigation</h4>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>You can ask us for revisions until you are completely satisfied. No questions asked.</p>
+                    <p>Tap a chapter title in the linked contents to open the chapter directly. That matters when someone returns to a recipe, exercise, or reference section. We use the chapter structure to organize the links and check where they lead.</p>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>05</h2>
-                    <h4>Quick Updates</h4>
+                    <h4>Layout Checks</h4>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>We keep you updated with all the developments in your editing project.</p>
+                    <p>Too much space below a heading can make the paragraph beneath it look as though it starts a separate section. We also look for lists that lose their indents and links that send readers to the wrong place. The checks depend on the edition you’re preparing.</p>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>06</h2>
-                    <h4>Trust</h4>
+                    <h4>File Delivery</h4>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>You can trust us with sensitive information as we are strictly bound by a non-disclosure policy.</p>
+                    <p>You’ll know which file belongs with each edition in your quote. If you’re planning a Kindle release, for example, we’ll identify the file intended for that upload so you can keep it separate from your working manuscript.</p>
                 </div>
             </div>
         </div>
@@ -294,9 +342,16 @@ counter("count1", 0, 10 , 3000);
 			<div class="col-md-6 my-auto">
 				<div class="ultimate-content">
 					<!-- <h5><img src="/assets/images/line-2.svg" class="img-fluid px-2" alt="Bookora Publishing">Our troupe of diversified songwriters encompasses virtually every genre of music. </h5> -->
-					<h2>Your Manuscript Needs to be Flawless</h2>
+					<h2>eBook Formatting Services for Your Publishing Platform</h2>
 					<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-					<p>At Bookora Publishing, we understand that the e-book industry is strictly competitive. Your manuscript may become the next bible but if it’s not properly formatted, even God would be powerless to save you from an impending disaster. <br> <br>However, you need not worry at all. Our Book Formatting experts ensure that your manuscript is transformed into an e-book that perfectly complies with industry standards. We also ascertain that your book is faultless and ready to be published on Kindle, Kobo, or anywhere your readers are. Contact us now and leave the formatting to the established experts. </p>
+					<p>Start with where you want to sell or share your book. If you’re planning a Kindle release, tell us you’re using Amazon KDP. If Kobo is also on your list, include it when you ask for a quote. Knowing your plans helps us discuss how readers will use the book and what you’ll need at handoff.</p>
+					<h2 class="sub-heading">Reflowable eBook Formatting</h2>
+					<p>Try increasing the type size in a reflowable eBook. At a larger type size, fewer words fit on a line. The same paragraph might fill half the screen on your phone and take up only a few lines on a tablet. That’s how a reflowable layout adapts to the screen and the reader’s settings. It works well for novels, memoirs, and nonfiction with mostly text. Headings still show where you are. To get back to a chapter, tap its title in the contents.</p>
+					<p>Does an illustration need to sit beside a specific passage? Does a table depend on its columns lining up? Send an example page with your inquiry. Seeing the original helps us understand what needs to stay together and discuss whether reflowable formatting suits that part of the book.</p>
+					<h2 class="sub-heading">Kindle Formatting Services</h2>
+					<p>Whether someone opens your Kindle book on a phone or an e-reader, they should be able to scan the chapter list, pick out a heading, and recognize a scene break. In the preview, open a chapter from the contents, change the type size, and check the images and captions on the smaller screen. Tell us if there’s a section you’re especially concerned about, such as a chapter with several charts or a reference list with links.</p>
+					<h2 class="sub-heading">Your eBook Files and How to Review Them</h2>
+					<p>Ask which files your quote includes and which one you’ll submit to each store. If you receive an EPUB, open it in a compatible previewer. Try the contents, a chapter opening, and a page with a table or image. For anything that looks off, give us the chapter and the nearest heading or a line of text. A short note about how you expected it to look helps too. We can use those details to find the same spot at another screen size.</p>
 					<div class="main-banner-btn col-md-11">
 						<div class="service-btn">
 							<a href="#" data-bs-toggle="modal" data-bs-target="#exampleModal"> GET STARTED</a>
@@ -315,7 +370,7 @@ counter("count1", 0, 10 , 3000);
 </section>
 <!-- Ultimate End -->
 <!-- Testimonial Start -->
-<x-testimonials></x-testimonials>
+<x-testimonials heading="What Our Clients Say" :intro="new \Illuminate\Support\HtmlString('Read our <a href=\'/testimonials\' class=\'inline-link\'>client testimonials</a> to hear how authors describe their experience with Bookora Publishing, from preparing a manuscript to reviewing their book and getting it ready for release.')"></x-testimonials>
 
 <!-- Testimonial End -->
 <!-- How Does It Work Start -->
@@ -323,59 +378,59 @@ counter("count1", 0, 10 , 3000);
 	<div class="container">
 		<div class="row">
 			<div class="col-md-8 mx-auto howdoes-header text-center">
-				<h2 data-aos="zoom-in-up" data-aos-duration="1000">We Make Writing Simpler </h2>
+				<h2 data-aos="zoom-in-up" data-aos-duration="1000">How We Format Your Book</h2>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-				<p>Bookora Publishing offers writing services that accompany you at every stage of your journey, from ghostwriting, formatting, and cover designs, to marketing and publishing. Give us a call now to embark on your journey towards success.</p>
+				<p>The work starts with the manuscript you’ve approved and the edition you’re planning. We use those details to plan the layout and agree on the files you’ll receive.</p>
 			</div>
 			<div class="col-md-6 pt-5">
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num" data-aos="fade-right"  data-aos-duration="1000"><span>1</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>Order Details</h3>
-						<p>Book your spot on our website by providing the relevant draft of your book that you need to get edited. You also need to provide any instructions and guidelines where necessary.</p>
+						<h3>Share Your Manuscript</h3>
+						<p>Send your final edited manuscript and tell us where you want to publish. Send separate image files if you have them, and mark where they go. Flag any tables, groups of illustrations, or notes whose placement matters to the reader.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num" data-aos="fade-right"  data-aos-duration="2000"><span>2</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>Research & Outline Draft</h3>
-						<p>Our professional book editors will carry out further research on the topic of your book and add more points wherever required. Afterward, they will draft an outline describing the editing that would be made to your book.</p>
+						<h3>Confirm the Scope and Quote</h3>
+						<p>Two editions can mean more layout work than one. We base the quote on the manuscript, the editions you need, and the layout itself. Extra tables or illustrations can add time to both formatting and review. Before you plan around a release date, we’ll talk through what the job covers, which files you’ll get, and how long the work is likely to take.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num" data-aos="fade-right"  data-aos-duration="3000"><span>3</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>First Chapter Approval</h3>
-						<p>After completing the editing of the first chapter, we ask our clients for their approval. If approved, we carry out the editing of the next chapters in a similar manner. If unapproved, we incorporate whatever guidelines we’re provided with and redo them until our clients are fully satisfied.</p>
+						<h3>Agree on the Layout</h3>
+						<p>How do you want each chapter to open? We’ll talk through the look and placement of elements such as subtitles, illustrations, or short quotations. Before we format the rest of the book, we’ll let you know whether a sample page is available.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num" data-aos="fade-right"  data-aos-duration="4000"><span>4</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>Editing & Proofreading</h3>
-						<p>We perform further editing and keep our professional proofreaders to ensure the book is free from any grammatical or spelling errors. If there are any errors, they are instantly eliminated without affecting the theme of the book.</p>
+						<h3>Format the Full Manuscript</h3>
+						<p>Once we’ve agreed on the layout, we use it throughout the manuscript, including the title page and any material after the final chapter. A reader who spots an exercise in one chapter of a guide should recognize the next one by its styling. That applies to recurring tips and case studies too.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num" data-aos="fade-right"  data-aos-duration="5000"><span>5</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>Formatting, Typesetting & Designing</h3>
-						<p>Once the writing and editing part is finished, the beauty of the book is enhanced by proper formatting, typesetting, and designing. Since many people judge a book by its cover, we make sure it’s perfect.</p>
+						<h3>Check the Layout and Send Feedback</h3>
+						<p>Read the formatted book as your readers would. Move between chapters and pause on pages with several images. Notice where a heading or caption makes you pause. Gather your comments and send them together. Chapter names or screenshots help us locate the issues and check each one against the scope we agreed on.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num" data-aos="fade-right"  data-aos-duration="6000"><span>6</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>Publishing & Promotion</h3>
-						<p>As soon as your book is complete, we step onto the last part, the publishing, on various outlets and platforms. Planned promotion and marketing of your book are done by us as well.</p>
+						<h3>Receive Your Final Files</h3>
+						<p>At handoff, use the file identified for each edition you’ve ordered. If you plan to handle the upload yourself, keep the delivery files together so you can find the right version when you need it. If you’d like help with the next step, see our <a href="/book-publishing" class="inline-link">book publishing</a> services.</p>
 					</div>
 				</div>
 			</div>
 			<div class="col-md-6 my-auto">
 				<div class="howdoes-contact text-center">
 					<div class="col-md-9 mx-auto py-3">
-						<h3>CONTACT US</h3>
-						<p>We are an internationally recognized ghostwriting, editing, and publishing agency.</p>
+						<h2>Request a Book Formatting Quote</h2>
+						<p>Tell us what you need from our book formatting services. In the message field, share your estimated word count, preferred format, and publishing platform. Let us know whether you have images or tables, and include a release date if you have one in mind.</p>
 					</div>
 					<form action="/submitform" method="post">
 						@csrf

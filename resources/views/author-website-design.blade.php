@@ -1,12 +1,63 @@
 @extends('components.layout')
 
-@section('title') {{'Author Website Design | Bookora Publishing'}} @endsection
+@section('title') {{'Author Website Design Services | Bookora Publishing'}} @endsection
+@section('description'){{'Showcase your books with Bookora Publishing’s author website design services. Plan a custom, mobile-friendly site and request a quote for your project.'}}@endsection
 
 @section('canonical')
 <link rel="canonical" href="https://bookorapublishing.com/author-website-design" />
-<meta name="title" content="Author Website Design | Bookora Publishing">
-<meta name="description" content="Build your author brand with professional Author Website Design from Bookora Publishing. Create a polished online presence and connect with your audience.">
+<meta name="title" content="Author Website Design Services | Bookora Publishing">
 <meta name="keywords" content="Author Website Design">
+<style>
+    /* Author Website Design page: layout support for the longer content */
+    .banner-content .main-banner-btn,
+    .ultimate-content .main-banner-btn {
+        padding: 0 !important;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 14px;
+    }
+    .banner-content .main-banner-btn a,
+    .ultimate-content .main-banner-btn a {
+        display: inline-block;
+        white-space: nowrap;
+        margin: 0;
+    }
+    .ultimate-content h3.sub-heading {
+        font-size: 24px;
+        font-weight: 700;
+        color: #17154c;
+        padding: 20px 0 8px;
+    }
+    .howdoes-contact h2 {
+        font-size: 35px;
+        font-weight: 700;
+        color: #17154c;
+        padding: 0 0 10px;
+    }
+    a.inline-link { color: #f89838; text-decoration: underline; }
+    a.inline-link:hover { color: #17154c; }
+    .processwe-bg .row > .col-md-4 { display: flex; }
+    .processwe-bg .process-cart { height: auto !important; width: 100%; }
+    .howdoes-disc p { height: auto !important; overflow: visible !important; }
+    /* CTA banner: keep text in the clear middle of the background, between the book images */
+    .cta-bg .cta-text h2,
+    .cta-bg .cta-text p {
+        max-width: 44vw;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .process-cart h3 { font-size: 25px; color: #000; font-weight: 700; }
+    @media (max-width: 991.98px) {
+        .ultimate-content h3.sub-heading { font-size: 21px; }
+        .howdoes-contact h2 { font-size: 28px; }
+        .cta-bg .cta-text h2,
+        .cta-bg .cta-text p { max-width: 52vw; }
+    }
+    @media (max-width: 576px) {
+        .cta-bg .cta-text h2,
+        .cta-bg .cta-text p { max-width: none; }
+    }
+</style>
 @endsection
 
 @section('content')
@@ -19,19 +70,16 @@
 			<div class="col-md-6 my-auto">
 				<div class="banner-content">
 					<h5  data-aos="fade-right" data-aos-duration="2000"> <img src="/assets/images/line-2.svg" class="img-fluid px-2" alt="Bookora Publishing">Author Website Design </h5>
-					<h1>Appealing Author Website Designing Services </h1>
+					<h1>Author Website Design Services</h1>
 					<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-					<p>Bookora Publishing helps you showcase your collection and accolades or market your work on an alluring customized website.</p>
+					<p>Give readers one place to discover your books, learn about you, and find their preferred retailer. Bookora Publishing’s author website design services help you plan a site around your work and the people you want to reach. We can help you introduce your first book, organize a growing catalog, or refresh an existing site before your next release. Select Request Quote to tell us what you want readers to find.</p>
 
 					<div class="main-banner-btn ">
-	<div class="service-btn">
-	    <a href="javascript:;" class="top-btn-1" title="Live Chat" target="_self" onclick="setButtonURL();"> CHAT NOW</a>
-	</div>
 	<div class="contact-btn">
-		<a href="#" data-bs-toggle="modal" data-bs-target="#exampleModal"> GET A QUOTE</a>
+		<a href="#" data-bs-toggle="modal" data-bs-target="#exampleModal"> REQUEST QUOTE</a>
 	</div>
 	<div class="service-btn">
-		<a href="/contact"> CONTACT US </a>
+	    <a href="javascript:;" class="top-btn-1" title="Live Chat" target="_self" onclick="setButtonURL();"> LIVE CHAT</a>
 	</div>
 </div>								<div class="trust-pilots-link">
 					    <ul>
@@ -121,9 +169,9 @@ event.charCode < 91) || (event.charCode > 96 && event.charCode < 123)" required>
 	<div class="container">
 		<div class="row">
            <div class="main-heading col-md-12 text-center">
-                <h2 data-aos="zoom-in-up" data-aos-duration="1000">A Team of Expert Web Designers</h2>
+                <h2 data-aos="zoom-in-up" data-aos-duration="1000">Professional Author Website Design Built Around Your Books</h2>
                 <br>
-                <p>Bookora Publishing houses creative web designers who have years of experience in creating alluring websites to help authors showcase their collection and accolades & market their work effectively. </p>
+                <p>Start with the reason someone is likely to visit your site. A reader who heard you speak might remember your name and want to find your newest book. Someone who just finished the first book in a series may want to know what comes next. We use those needs to decide what belongs on the homepage, how to label the menu, and where to put your retailer links.</p>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
 			</div>
 			<div class="col-md-6 ultimate-main-img my-auto">
@@ -131,10 +179,10 @@ event.charCode < 91) || (event.charCode > 96 && event.charCode < 123)" required>
 			</div>
 			<div class="col-md-6 my-auto">
 				<div class="exceptional-content">
-					<h5  data-aos="fade-right" data-aos-duration="2000"> <img src="/assets/images/line-2.svg" class="img-fluid px-2" alt="Bookora Publishing">Showcase Your Work </h5>
-					<h3>Aesthetic Website Designs That Work for You</h3>
-					<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-					<p>We design websites that are attractive yet minimal to ensure that your information is aptly highlighted. The site also houses redirecting links and snippets of your social media profiles and serves as a robust base for all your digital presence. <br><br>We have helped esteemed authors get a beautiful website to showcase and market their work. Contact us now to get a site that enhances your recognition, boosts sales, and connects your fanbases.</p>
+					<p>With custom author website design, the pages reflect what you’re publishing now and what you plan to add. A debut author might start with a homepage, a book page, and a short bio. A series author may need a reading order and a page for each title. If you have an established backlist, we can discuss how to group books by series, genre, or reading age so readers can browse.</p>
+					<p>For a redesign, show us your current site and tell us which pages people still use. You may have old event listings, links from interviews, or a book page you’ve shared for years. We’ll discuss what content to carry over and which existing links need attention when we plan the new site.</p>
+					<p>Your cover art, author photo, bio, and book descriptions give us a starting point for the visual design. Share approved files and the retailer links you want to use. If the cover for a coming release is still in progress, we can plan the book page around the material you have. You can also explore our <a href="/book-cover-design" class="inline-link">book cover design</a> service if you need help with that part of the launch.</p>
+					<p>If you’re looking for author website design services in the USA, tell us when you plan to launch and where your books will be sold. For a launch with several retailers, decide which links readers should see and when they need to go live. If a publisher or publicist will review the site, tell us early so we can plan for their feedback.</p>
 				</div>
 				<div class="exceptional-icon-inner">
 	<div class="exceptional-icon row">
@@ -200,9 +248,9 @@ counter("count1", 0, 10 , 3000);
 	<div class="container">
 		<div class="row">
 			<div class="cta-text text-center">
-				<h2>Have a Story That’s Worth Telling?</h2>
+				<h2>Ready to Build Your Author Website?</h2>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-				<p>We write your story in a way that renders the readers utterly spellbound.</p>
+				<p>Looking for affordable author website design? Share your goals, the pages you need, your budget, and your target launch date. Start a live chat, call us, or select Get Started to discuss a quote.</p>
 				<div class=" cta-btn pt-3">
 					<div class="contact-btn">
 						<a href="javascript:;" class="top-btn-1" title="Live Chat" target="_self" onclick="setButtonURL();"> Live Chat</a>
@@ -225,35 +273,35 @@ counter("count1", 0, 10 , 3000);
     <div class="container">
         <div class="row">
             <div class="main-heading col-md-12 text-center py-3 col-md-9 mx-auto">
-                <h2  data-aos="zoom-in-up" data-aos-duration="1000">WHAT YOU GET WITH OUR WRITING SERVICE</h2>
+                <h2  data-aos="zoom-in-up" data-aos-duration="1000">What Our Website Design for Authors Covers</h2>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-                <p>Bookora Publishing is the unparalleled leader in writing services because we prioritize the quality of work and client satisfaction.</p>
+                <p>Before the site goes into development, you should know what pages are planned, how you’ll review them, and what you’ll receive at launch. We’ll discuss those details so you know where your input matters most.</p>
 			</div>
             <div class="col-md-4">
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>01</h2>
-                    <h4>Experience</h4>
+                    <h3>Experience</h3>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>Our ghostwriters hold immense experience in working with esteemed authors and aspiring writers alike.</p>
+                    <p>An author website design company should understand how readers look for books. We plan the menu around common tasks, such as finding a standalone title or checking the order of a series. That gives each page a purpose you can review before development.</p>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>02</h2>
-                    <h4>Availability</h4>
+                    <h3>Availability</h3>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>We are always just a phone call away from you. Have any queries? Contact Now.</p>
+                    <p>Bring questions about page content or timing to the project review. If a cover changes or a retailer link arrives late, let us know which page it affects. We’ll explain how updates fit into the schedule and what we need from you to make them.</p>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>03</h2>
-                    <h4>Unlimited Revisions</h4>
+                    <h3>Design Revisions</h3>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>You can ask us for revisions until you are completely satisfied. No questions asked.</p>
+                    <p>You’ll have a chance to review the design and give feedback on choices such as page order, colors, and the placement of book links. We’ll agree on how revisions work in your project. If you add pages or features later, we’ll discuss the effect on scope.</p>
                 </div>
             </div>
 
@@ -261,27 +309,27 @@ counter("count1", 0, 10 , 3000);
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>04</h2>
-                    <h4>Research</h4>
+                    <h3>Research</h3>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>We do not begin working on your project without undergoing thorough research.</p>
+                    <p>We ask who reads your books and how people are most likely to discover you. Share author sites you find easy to use and explain what works for you. That gives us a practical starting point for how your visitors will move between pages.</p>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>05</h2>
-                    <h4>Ownership</h4>
+                    <h3>Ownership</h3>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>You always remain the rightful owner of the book and can use your own byline.</p>
+                    <p>We’ll discuss who registers the domain, who can access the site, and which files or assets you receive at handoff. If you already have a domain or hosting account, tell us during planning. We’ll confirm access, license terms, and any ongoing fees for your project.</p>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>06</h2>
-                    <h4>Trust</h4>
+                    <h3>Trust</h3>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>You can trust us with sensitive information as we are bound by a strict non-disclosure policy.</p>
+                    <p>Before launch, we’ll review what’s ready to go live and who will manage the site afterward. We’ll explain where to ask about updates or support. That way, you can plan for changes such as adding a future title or replacing a link when a preorder ends.</p>
                 </div>
             </div>
         </div>
@@ -294,9 +342,13 @@ counter("count1", 0, 10 , 3000);
 			<div class="col-md-6 my-auto">
 				<div class="ultimate-content">
 					<!-- <h5><img src="/assets/images/line-2.svg" class="img-fluid px-2" alt="Bookora Publishing">Our troupe of diversified songwriters encompasses virtually every genre of music. </h5> -->
-					<h2>Full-Featured Author’s Website For You</h2>
+					<h2>Responsive Author Website Design for Your Readers</h2>
 					<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-					<p>An author's website is a place where they can promote their publications and achievements. <br> <br>Our goal is to provide a positive first impression on visitors. This is accomplished by maintaining a consistent theme throughout the website.  <br><br>Assuring that the site is precise and easy to navigate for the viewer. We want to develop a website for the visitors that stimulates their complete interest with straightforward navigation and exact material. Our website designers strive to meet a variety of needs, including subtly marketing your books on your website, strategically placing testimonials, and creating and maintaining an organized design.</p>
+					<p>Our approach to personal website design for authors starts with the information your visitors are looking for. An About page can introduce you in your own voice. A Books page can show your titles in series order, with descriptions and links to the places that sell them. Readers who arrive from a recommendation can find the title they heard about and see what else they might enjoy.</p>
+					<p>You may also want a place for press materials. A short bio and an approved photo can help event organizers or journalists prepare for an introduction. A simple contact page can show the right way to ask about interviews, school visits, or rights inquiries. We’ll discuss which materials belong on the public site and which requests you prefer to handle by email.</p>
+					<p>If a new release is coming up, a dedicated page can give readers the publication date, a synopsis, and your retailer or preorder links. Depending on the scope, you can also plan for event listings or a newsletter signup. Tell us if you already use an email platform so we can discuss whether connecting it is part of the build. Explore our <a href="/book-marketing" class="inline-link">book marketing services</a> if you’re planning a wider launch campaign.</p>
+					<p>Think about the reader who opens a link from a phone while waiting for an event to begin. They need a menu they can reach, text they can read comfortably, and retailer links they can tap. On a book page, we can plan where the cover, title, and key details should appear as the layout adjusts to a smaller screen.</p>
+					<p>A growing catalog brings its own decisions. If readers often ask which book starts a series, put the reading order where they can find it without searching through each description. If you write in several genres, a clear grouping can make a long list easier to browse. We’ll talk through those use cases and agree on the pages and features that fit your site.</p>
 					
 					<div class="main-banner-btn col-md-11">
 						<div class="service-btn">
@@ -316,65 +368,65 @@ counter("count1", 0, 10 , 3000);
 </section>
 <!-- Ultimate End -->
 <!-- Testimonial Start -->
-<x-testimonials></x-testimonials><!-- Testimonial End -->
+<x-testimonials heading="What Our Clients Say About Us" :intro="new \Illuminate\Support\HtmlString('Read our <a href=\'/testimonials\' class=\'inline-link\'>client testimonials</a> to hear how authors describe working with Bookora Publishing and what they valued about the communication and support they received.')"></x-testimonials><!-- Testimonial End -->
 <!-- How Does It Work Start -->
 <section class="howdoes-bg">
 	<div class="container">
 		<div class="row">
 			<div class="col-md-8 mx-auto howdoes-header text-center">
-				<h2 data-aos="zoom-in-up" data-aos-duration="1000">We Make Writing Simpler </h2>
+				<h2 data-aos="zoom-in-up" data-aos-duration="1000">How We Build Your Author Website</h2>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-				<p>Bookora Publishing offers writing services that accompany you at every stage of your journey, from ghostwriting, formatting, and cover designs, to marketing and publishing. Give us a call now to embark on your journey towards success.</p>
+				<p>A website project moves from deciding what readers need to reviewing the pages before they go live. We’ll discuss the page count, the materials you can provide, and any tools you want to connect. Those decisions help us set the quote and plan a launch date with you.</p>
 			</div>
 			<div class="col-md-6 pt-5">
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num" data-aos="fade-right"  data-aos-duration="1000"><span>1</span></div>
 					<div class="col howdoes-disc-content">
-						<h3 data-aos="fade-right">Briefing</h3>
-						<p>Fill in a few important details about your book and let our project manager guide you from that moment forward.</p>
+						<h3 data-aos="fade-right">Share Your Goals</h3>
+						<p>Tell us about your books, readers, and next release. Share your current site if you have one, along with cover art, photos, and text you want to use. Let us know whether the site needs to be live before a release, event, or announcement.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num"  data-aos="fade-right"  data-aos-duration="2000"><span>2</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>Selection and Research</h3>
-						<p>Our strategists select the perfect ghost-writer for your project. The selected writer then delves into extensive research and crafts an outline for your work.</p>
+						<h3>Plan Pages and Features</h3>
+						<p>We’ll agree on the page list and decide which materials you’ll provide for each page. Tell us which tools you already use for newsletters, events, or contact inquiries. We’ll discuss whether any of those tools need to connect to the site.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num"  data-aos="fade-right"  data-aos-duration="3000"><span>3</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>First Chapter Approval</h3>
-						<p>The writer pens down the first chapter with the hope of captivating the readers to yearn for more. </p>
+						<h3>Review the Design</h3>
+						<p>Review the proposed look, menu, and page content before we move into development. Check whether the homepage leads readers to the books and information you want them to find. Share feedback on the layout and tell us if any copy or images still need approval.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num"  data-aos="fade-right"  data-aos-duration="4000"><span>4</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>Editing and Proofreading</h3>
-						<p>As the writer is crafting your masterpiece, our editors are invested in scrutinizing your book for a critical review.</p>
+						<h3>Build the Website</h3>
+						<p>During custom author website development, we build the agreed pages and connect the tools in your project scope. We use the approved assets and copy to bring the design into the site. If an integration needs account access, we’ll explain what you need to provide.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num"  data-aos="fade-right"  data-aos-duration="5000"><span>5</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>Formatting</h3>
-						<p>Once the manuscript is completed and approved by you, it is formatted to publishing standards. The book also gets a distinct look with an artistic cover, elegant font selection, and miscellaneous fine touches.</p>
+						<h3>Test Before Launch</h3>
+						<p>We check the agreed pages on phone and desktop layouts. That includes reviewing menus and links and testing any forms in scope. You’ll have a chance to confirm names, release dates, and retailer destinations so the live site uses the details you want readers to see.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num" data-aos="fade-right"  data-aos-duration="6000"><span>6</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>Publishing and Marketing</h3>
-						<p>After a few finishing touches, your book becomes ready to be published. A customized marketing plan is also developed.</p>
+						<h3>Launch and Handoff</h3>
+						<p>We’ll confirm when the site is ready to go live and review who handles the domain, hosting, and access. At handoff, we’ll explain how updates are handled under your agreement. If your manuscript is still moving toward release, you can explore our <a href="/book-publishing" class="inline-link">book publishing services</a>.</p>
 					</div>
 				</div>
 			</div>
 			<div class="col-md-6 my-auto">
 				<div class="howdoes-contact text-center">
 					<div class="col-md-9 mx-auto py-3">
-						<h3>CONTACT US</h3>
-						<p>We are an internationally recognized ghostwriting, editing, and publishing agency.</p>
+						<h2>Get a Quote for Your Author Website</h2>
+						<p>Share your launch goals, page needs, budget, and timing. Select Send Message for a quote on our author website design services.</p>
 					</div>
 					<form action='/submitform' id="faram" method='POST'
                         onSubmit='javascript:document.charset="UTF-8"; return checkMandatory51982510000004090015()'

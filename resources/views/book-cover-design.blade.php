@@ -1,12 +1,48 @@
 @extends('components.layout')
 
-@section('title') {{'Book Cover Design | Bookora Publishing'}} @endsection
+@section('title') {{'Professional Book Cover Design | Bookora Publishing'}} @endsection
+@section('description'){{'Bookora Publishing offers professional book cover design for your genre and audience. Tell us about your book and request a custom quote for your project.'}}@endsection
 
 @section('canonical')
 <link rel="canonical" href="https://bookorapublishing.com/book-cover-design" />
-<meta name="title" content="Book Cover Design | Bookora Publishing">
-<meta name="description" content="Turn your book into a visual masterpiece with Bookora Publishing. Our book cover design services create unique, engaging covers that capture readers’ attention.">
+<meta name="title" content="Professional Book Cover Design | Bookora Publishing">
 <meta name="keywords" content="Book cover design services, Book Cover Design">
+<style>
+    /* Book Cover Design page: layout support for the longer content */
+    .banner-content .main-banner-btn,
+    .ultimate-content .main-banner-btn {
+        padding: 0 !important;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 14px;
+    }
+    .banner-content .main-banner-btn a,
+    .ultimate-content .main-banner-btn a {
+        display: inline-block;
+        white-space: nowrap;
+        margin: 0;
+    }
+    a.inline-link { color: #f89838; text-decoration: underline; }
+    a.inline-link:hover { color: #17154c; }
+    .processwe-bg .row > .col-md-4 { display: flex; }
+    .processwe-bg .process-cart { height: auto !important; width: 100%; }
+    .howdoes-disc p { height: auto !important; overflow: visible !important; }
+    /* CTA banner: keep text in the clear middle of the background, between the book images */
+    .cta-bg .cta-text h2,
+    .cta-bg .cta-text p {
+        max-width: 44vw;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    @media (max-width: 991.98px) {
+        .cta-bg .cta-text h2,
+        .cta-bg .cta-text p { max-width: 52vw; }
+    }
+    @media (max-width: 576px) {
+        .cta-bg .cta-text h2,
+        .cta-bg .cta-text p { max-width: none; }
+    }
+</style>
 @endsection
 
 @section('content')
@@ -19,9 +55,9 @@
 			<div class="col-md-6 my-auto">
 				<div class="banner-content">
 					<h5  data-aos="fade-right" data-aos-duration="2000"> <img src="/assets/images/line-2.svg" class="img-fluid px-2" alt="Bookora Publishing">Book Cover Design</h5>
-					<h1>Artistic and Creative Book Cover Designers </h1>
+					<h1>Professional Book Cover Design</h1>
 					<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-					<p>Our Book Cover Designers have mastered the art of creating aesthetic, relatable, and thought-provoking book designs to complement your masterful writing.</p>
+					<p>In search results, a reader may see your cover only as a thumbnail. Can they read the title? Can they tell whether they’re looking at a family memoir or a crime novel? Bookora Publishing offers professional book cover design shaped around your genre, audience, and the way your book will appear to readers. For a quote, give us a sense of the book, the release date you’re working toward, and what you want a reader to take from the cover. An existing design is useful to see, too. Point out what you’d change so we can discuss the scope.</p>
 
 					<div class="main-banner-btn ">
 	<div class="service-btn">
@@ -121,9 +157,9 @@ event.charCode < 91) || (event.charCode > 96 && event.charCode < 123)" required>
 	<div class="container">
 		<div class="row">
            <div class="main-heading col-md-12 text-center">
-                <h2 data-aos="zoom-in-up" data-aos-duration="1000">We Design Award-Winning Book Covers</h2>
+                <h2 data-aos="zoom-in-up" data-aos-duration="1000">What Your Cover Tells Readers About the Book</h2>
                 <br>
-                <p>Bookora Publishing proudly sports a portfolio of impeccable and ingenious Book CoverDesigns that have gathered   <br>  esteem from designers and publishing companies worldwide.</p>
+                <p>Send a short synopsis with a note about who you wrote the book for. On any reference covers, point out the choices that caught your eye. You might prefer the way one cover handles a long title and the mood of another cover’s image. For a redesign, we’ll want to see the published cover alongside the new brief. Perhaps the book now reaches a different audience, or you want readers to see it differently. Tell us what’s changed since the first release.</p>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
 			</div>
 			<div class="col-md-6 ultimate-main-img my-auto">
@@ -131,10 +167,7 @@ event.charCode < 91) || (event.charCode > 96 && event.charCode < 123)" required>
 			</div>
 			<div class="col-md-6 my-auto">
 				<div class="exceptional-content">
-					<h5  data-aos="fade-right" data-aos-duration="2000"> <img src="/assets/images/line-2.svg" class="img-fluid px-2" alt="Bookora Publishing">Book Covers Matter </h5>
-					<h3>Covers That Perfectly Complement Your Work</h3>
-					<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-					<p>Metaphorically, <strong>‘‘we should never judge a book by its cover’’</strong> but literally, that phrase makes little sense. An artistic book cover is one of the most decisive factors in your book’s success. When potential reader observes the level of creativity and effort on the outside, they rightly presume that the content inside would be remarkable as well. Hence, a creative, relatable, and aesthetic book cover is crucial for your book’s success and it should be paramount to ensure that you hire the right people to design that for you. <br><br>Bookora Publishing has a team of specialized designers who have created the book covers of several bestsellers. Contact us now to get the right décor that your book truly deserves. </p>
+					<p>The lettering, colors, and image give a reader clues about the genre before they’ve read the title. On a practical guide, the subtitle may be the reason they pause. Give it room to explain what they’ll learn. A quiet family memoir may be better served by one photograph with room around it. The choice depends on the story and what its readers expect. <br><br> When you meet with book cover designers for hire, ask them to walk you through a sample. What made that image right for the story? How did they make space for the title? A book cover design company should also explain when you’ll see the work and how to send notes. Find out what they’ll need from you before work starts. Check what the quote includes. Those answers help you compare the scope of the work and know what you’ll be asked to review.</p>
 				</div>
 				<div class="exceptional-icon-inner">
 	<div class="exceptional-icon row">
@@ -200,9 +233,9 @@ counter("count1", 0, 10 , 3000);
 	<div class="container">
 		<div class="row">
 			<div class="cta-text text-center">
-				<h2>Have a Story That’s Worth Telling?</h2>
+				<h2>Tell Us About Your Book</h2>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-				<p>We write your story in a way that renders the readers utterly spellbound.</p>
+				<p>What genre is your book? Is it coming out in print, as an ebook, or both? Include a release date if you have one. We can talk through the cover you need and what we’ll need from you to quote the project.</p>
 				<div class=" cta-btn pt-3">
 					<div class="contact-btn">
 						<a href="javascript:;" class="top-btn-1" title="Live Chat" target="_self" onclick="setButtonURL();"> Live Chat</a>
@@ -225,9 +258,9 @@ counter("count1", 0, 10 , 3000);
     <div class="container">
         <div class="row">
             <div class="main-heading col-md-12 text-center py-3 col-md-9 mx-auto">
-                <h2  data-aos="zoom-in-up" data-aos-duration="1000">WHAT YOU GET WITH OUR WRITING SERVICE</h2>
+                <h2  data-aos="zoom-in-up" data-aos-duration="1000">What Our Book Cover Design Service Includes</h2>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-                <p>Bookora Publishing is the unparalleled leader in writing services because we prioritize the quality of work and client satisfaction.</p>
+                <p>Before you approve a cover, you’ll want to know how the designer used your brief, where to send feedback, and what you’ll receive. Here’s what we can discuss when you request a quote.</p>
 			</div>
             <div class="col-md-4">
                 <div class="process-cart">
@@ -235,7 +268,7 @@ counter("count1", 0, 10 , 3000);
                     <h2>01</h2>
                     <h4>Experience</h4>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>Our ghostwriters hold immense experience in working with esteemed authors and aspiring writers alike.</p>
+                    <p>Ask which parts of the sample the designer handled. A long title shows how they use space. Series covers show what they repeat across titles and what they change.</p>
                 </div>
             </div>
             <div class="col-md-4">
@@ -244,7 +277,7 @@ counter("count1", 0, 10 , 3000);
                     <h2>02</h2>
                     <h4>Availability</h4>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>We are always just a phone call away from you. Have any queries? Contact Now.</p>
+                    <p>Back-cover copy can arrive late, and working titles change. Agree on who receives updates and where to send them. The designer should be able to find the latest wording without piecing it together from old messages.</p>
                 </div>
             </div>
             <div class="col-md-4">
@@ -253,7 +286,7 @@ counter("count1", 0, 10 , 3000);
                     <h2>03</h2>
                     <h4>Unlimited Revisions</h4>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>You can ask us for revisions until you are completely satisfied. No questions asked.</p>
+                    <p>Bring up revision terms before the design starts. When you send notes, name the change you want and what’s prompting it. A title that disappears at thumbnail size needs a different fix from artwork that gives a dark story too light a mood.</p>
                 </div>
             </div>
 
@@ -263,7 +296,7 @@ counter("count1", 0, 10 , 3000);
                     <h2>04</h2>
                     <h4>Research</h4>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>We do not begin working on your project without undergoing thorough research.</p>
+                    <p>We compare covers in your genre and consider your subject and the people you wrote the book for. That helps us understand which cues readers recognize. Then we can decide whether the title should lead or a detail in the artwork should catch the eye first.</p>
                 </div>
             </div>
             <div class="col-md-4">
@@ -272,7 +305,7 @@ counter("count1", 0, 10 , 3000);
                     <h2>05</h2>
                     <h4>Ownership</h4>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>You always remain the rightful owner of the book and can use your own byline.</p>
+                    <p>Before you agree on the work, talk through any plans to reuse the artwork in an ad or on another edition. Look for the rights you’ll receive in the finished design. Images, illustrations, and typefaces may be licensed separately, with terms of their own.</p>
                 </div>
             </div>
             <div class="col-md-4">
@@ -281,7 +314,7 @@ counter("count1", 0, 10 , 3000);
                     <h2>06</h2>
                     <h4>Trust</h4>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>You can trust us with sensitive information as we are bound by a strict non-disclosure policy.</p>
+                    <p>For the first conversation, a synopsis and a few visual references will do. Some designs may need more context from the manuscript or your private notes. Ask how Bookora will handle that material before you send it.</p>
                 </div>
             </div>
         </div>
@@ -294,9 +327,9 @@ counter("count1", 0, 10 , 3000);
 			<div class="col-md-6 my-auto">
 				<div class="ultimate-content">
 					<!-- <h5><img src="/assets/images/line-2.svg" class="img-fluid px-2" alt="Bookora Publishing">Our troupe of diversified songwriters encompasses virtually every genre of music. </h5> -->
-					<h2>Book Cover Designers with Immense Creative Potential</h2>
+					<h2>Custom Book Cover Design for Your Publishing Format</h2>
 					<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-					<p>Our book cover artists work in tandem with our writers to help them create relatable designs. They carefully read your manuscript and subsequently debrief the artists who utilize their artistic prowess to design concepts that perfectly complement the text inside. They try to tap into the minds of consumers as well, to make the covers trendy and relatable. <br><br>We design book covers that instantly capture the attention of your potential readers.  </p>
+					<p>A synopsis helps us see where a mystery gets tense, what gives a story its humor, or how closely it follows someone’s private life. That’s where we look for a detail the cover can carry. Suppose a mystery turns on a missing photograph. The cover might show a corner of the print without revealing what’s in it. For a business book, a plainly set title may do more work than the image. It gives a browsing reader the subject right away. <br><br> Flag any images or symbols you’d rather leave off the cover. If there are earlier books in the series, show us the covers and mark the details that should carry over. The lettering might connect the books while the image changes with each title. Your references also help us decide what should catch the reader’s eye first. <br><br> A title can read clearly on the full-size cover and still disappear into the artwork on a retailer’s thumbnail. On the full-size design, look for where lettering crosses a busy part of the image. At thumbnail size, read the title, subtitle, and author name in that order. If the subtitle tells readers what the book is about, give it enough space and contrast to stay readable. <br><br> A different blue won’t necessarily make a thriller-style cover feel right for a cozy mystery. If the design points to the wrong genre, say what kind of book you’d expect from it. The designer can work out which choices give it that edge. Mark the parts you’d keep, too. For instance, you might like the artwork but want more room for the title. That gives the next pass a clear focus. <br><br> Tell us how you’ll publish. A digital edition is generally represented by its front cover, so the title and image have to hold up when a retailer shows them small. A print cover also has to work around the physical book. For a wraparound cover with a front, spine, and back, send the printer’s requirements. Include the trim size, which is the finished size of the pages. Page count is one of the details that determines the spine width. <br><br> If the interior is still changing, let us know. Final page count can depend on <a href="/book-formatting" class="inline-link">book formatting</a>, so it helps to settle those details before the print cover is finalized. Tell us if the back needs room for a description, endorsements, or a barcode. We can discuss which versions and files your quote covers, including any editable files you need. If you also need help with <a href="/book-publishing" class="inline-link">book publishing</a>, bring that up when we talk through the project.</p>
 					<div class="main-banner-btn col-md-11">
 						<div class="service-btn">
 							<a href="#" data-bs-toggle="modal" data-bs-target="#exampleModal"> GET STARTED</a>
@@ -315,65 +348,67 @@ counter("count1", 0, 10 , 3000);
 </section>
 <!-- Ultimate End -->
 <!-- Testimonial Start -->
-<x-testimonials></x-testimonials><!-- Testimonial End -->
+<x-testimonials
+    heading="What Our Clients Say"
+    :intro="new \Illuminate\Support\HtmlString('Read our <a href=\'/testimonials\' class=\'inline-link\'>client testimonials</a> to hear how authors describe working with Bookora Publishing across book projects, including their experience sharing feedback and working with the team.')"></x-testimonials><!-- Testimonial End -->
 <!-- How Does It Work Start -->
 <section class="howdoes-bg">
 	<div class="container">
 		<div class="row">
 			<div class="col-md-8 mx-auto howdoes-header text-center">
-				<h2 data-aos="zoom-in-up" data-aos-duration="1000">We Make Writing Simpler </h2>
+				<h2 data-aos="zoom-in-up" data-aos-duration="1000">How We Design Your Book Cover</h2>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-				<p>Bookora Publishing offers writing services that accompany you at every stage of your journey, from ghostwriting, formatting, and cover designs, to marketing and publishing. Give us a call now to embark on your journey towards success.</p>
+				<p>Your brief gives the designer the first direction. Later, your notes can help decide what stays and what changes. Before that work begins, agree on the editions the design needs to cover, when you’ll see it, and what files you’ll receive. The formats, scope, and delivery date help determine your quote and timeline.</p>
 			</div>
 			<div class="col-md-6 pt-5">
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num" data-aos="fade-right"  data-aos-duration="1000"><span>1</span></div>
 					<div class="col howdoes-disc-content">
-						<h3 data-aos="fade-right">Briefing</h3>
-						<p>Fill in a few important details about your book and let our project manager guide you from that moment forward.</p>
+						<h3 data-aos="fade-right">Project Brief</h3>
+						<p>Put the working title and author name in the brief as you want them to appear on the cover. A short synopsis and the genre give the designer some context. Include a subtitle or series name where relevant, along with the editions you’re planning and your target release date. Mark any title or print details that are still provisional.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num"  data-aos="fade-right"  data-aos-duration="2000"><span>2</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>Selection and Research</h3>
-						<p>Our strategists select the perfect ghost-writer for your project. The selected writer then delves into extensive research and crafts an outline for your work.</p>
+						<h3>Genre Research</h3>
+						<p>We look at how other books in the genre use type, imagery, and color. Bring a few covers your readers might know and point out which feel closest to your book. You might like how spare one is or how boldly another sets the title. That detail matters more than the reference alone.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num"  data-aos="fade-right"  data-aos-duration="3000"><span>3</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>First Chapter Approval</h3>
-						<p>The writer pens down the first chapter with the hope of captivating the readers to yearn for more. </p>
+						<h3>Concept Direction</h3>
+						<p>The brief and research give the designer a direction for the cover. This is where the title, image, and overall mood start to work together. Discuss which ideas you’ll see at this stage and mention any elements that need to match an existing series or author brand.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num"  data-aos="fade-right"  data-aos-duration="4000"><span>4</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>Editing and Proofreading</h3>
-						<p>As the writer is crafting your masterpiece, our editors are invested in scrutinizing your book for a critical review.</p>
+						<h3>Design Review</h3>
+						<p>Open the full-size cover, then shrink it to the size a reader might see online. Is the title easy to pick out? Check that you can see the author name, too, and think about the kind of book the design leads you to expect. Point out what feels right and explain where the design gives the wrong impression.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num"  data-aos="fade-right"  data-aos-duration="5000"><span>5</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>Formatting</h3>
-						<p>Once the manuscript is completed and approved by you, it is formatted to publishing standards. The book also gets a distinct look with an artistic cover, elegant font selection, and miscellaneous fine touches.</p>
+						<h3>Revisions and Approval</h3>
+						<p>Gather your notes in one place so we can see which changes matter most. When the revision comes back, reread the lines that changed and check the spelling of each name. If it’s a print cover, look over the spine and back as well as the front before you approve it.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num" data-aos="fade-right"  data-aos-duration="6000"><span>6</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>Publishing and Marketing</h3>
-						<p>After a few finishing touches, your book becomes ready to be published. A customized marketing plan is also developed.</p>
+						<h3>Final Files</h3>
+						<p>Before handoff, confirm the formats in your quote and where you’ll use each file. If the printer or publisher gives you a template or a list of requirements, send it early so we have time to go over it. Save the final files by edition so you can find the right cover when it’s time to release each one.</p>
 					</div>
 				</div>
 			</div>
 			<div class="col-md-6 my-auto">
 				<div class="howdoes-contact text-center">
 					<div class="col-md-9 mx-auto py-3">
-						<h3>CONTACT US</h3>
-						<p>We are an internationally recognized ghostwriting, editing, and publishing agency.</p>
+						<h3>Request a Book Cover Design Quote</h3>
+						<p>A quote request can start with the working title, genre, likely publishing format, and the date you’re aiming for. If any of those details are still open, include what you know. We’ll discuss the scope.</p>
 					</div>
 					<form action='/submitform' id="faram" method='POST'
                         onSubmit='javascript:document.charset="UTF-8"; return checkMandatory51982510000004090015()'

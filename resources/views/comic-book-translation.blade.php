@@ -1,12 +1,92 @@
 @extends('components.layout')
 
-@section('title') {{'Comic Book Translation | Bookora Publishing'}} @endsection
+@section('title') {{'Comic Translation Services | Bookora Publishing'}} @endsection
+@section('description'){{'Comic translation services for comics, graphic novels, and manga. Keep character voices, humor, and cultural meaning. Request a quote for your project.'}}@endsection
 
 @section('canonical')
 <link rel="canonical" href="https://bookorapublishing.com/comic-book-translation" />
-<meta name="title" content="Comic Book Translation | Bookora Publishing">
-<meta name="description" content="Bring your comic to global readers with Bookora Publishing’s professional Comic Book Translation services. Translate dialogue, stories, and visuals accurately.">
+<meta name="title" content="Comic Translation Services | Bookora Publishing">
 <meta name="keywords" content="Comic Book Translation">
+<style>
+    /* Comic Translation page: layout support for the longer content */
+    .banner-content .main-banner-btn,
+    .ultimate-content .main-banner-btn {
+        padding: 0 !important;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 14px;
+    }
+    .banner-content .main-banner-btn a,
+    .ultimate-content .main-banner-btn a {
+        display: inline-block;
+        white-space: nowrap;
+        margin: 0;
+    }
+    .ultimate-content p strong { color: #17154c; }
+    .howdoes-contact h2 {
+        font-size: 35px;
+        font-weight: 700;
+        color: #17154c;
+        padding: 0 0 10px;
+    }
+    .processwe-bg .row > [class*="col-"]:not(.main-heading) { display: flex; }
+    .processwe-bg .process-cart { height: auto !important; width: 100%; }
+    .process-cart h3 { font-size: 25px; color: #000; font-weight: 700; }
+    .howdoes-disc p { height: auto !important; overflow: visible !important; }
+    /* CTA banner (Explore Languages): centre the background so the book images stay at the
+       edges when the banner grows taller, and set the longer copy in readable sentence case */
+    .cta-bg { background-position: center center; background-color: #001d4c; }
+    .cta-bg .cta-text { max-width: 820px; margin: 0 auto; padding: 100px 15px 70px; }
+    .cta-bg .cta-text h2 { font-size: 35px; line-height: 1.3; margin-bottom: 0; }
+    .cta-bg .cta-text img { padding-top: 18px !important; padding-bottom: 22px !important; }
+    .cta-bg .cta-text p {
+        text-transform: none;
+        font-size: 17px;
+        line-height: 1.75;
+        color: rgba(255, 255, 255, 0.9);
+        margin: 0 0 14px;
+    }
+    .cta-bg .cta-btn {
+        padding: 0 !important;
+        margin: 34px 0 0;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+    .cta-bg .cta-btn a { white-space: nowrap; }
+    /* What your project includes */
+    .comic-includes { padding: 80px 0; background: #fff; }
+    .comic-includes .comic-includes-text p { margin-bottom: 15px; }
+    .comic-includes .comic-includes-text ul { margin: 0 0 20px; padding-left: 22px; }
+    .comic-includes .comic-includes-text li { margin-bottom: 8px; }
+    .comic-includes .comic-includes-text li::marker { color: #f89838; }
+    /* Why choose */
+    .comic-why .comic-why-btn { display: flex; justify-content: center; padding-top: 30px; }
+    .comic-why .comic-why-btn a { white-space: nowrap; }
+    /* FAQ */
+    .faq-bg { padding: 80px 0; background: #fff; }
+    .faq-bg .accordion { max-width: 950px; margin: 0 auto; }
+    .faq-bg .accordion-item { border: 1px solid #7070704d; border-radius: 10px; margin-bottom: 14px; overflow: hidden; box-shadow: 0 0 15px #00000017; }
+    .faq-bg .accordion-header { margin: 0; }
+    .faq-bg .accordion-button { font-size: 20px; font-weight: 700; color: #17154c; background: #fff; padding: 20px 25px; box-shadow: none; }
+    .faq-bg .accordion-button:not(.collapsed) { color: #fff; background: #f89838; }
+    .faq-bg .accordion-button:not(.collapsed)::after { filter: brightness(0) invert(1); }
+    .faq-bg .accordion-button:focus { box-shadow: none; }
+    .faq-bg .accordion-body { padding: 20px 25px; }
+    .faq-bg .accordion-body p { margin: 0; }
+    @media (max-width: 991.98px) {
+        .howdoes-contact h2 { font-size: 28px; }
+        .cta-bg .cta-text { padding: 80px 15px 60px; }
+        .cta-bg .cta-text h2 { font-size: 28px; }
+    }
+    @media (max-width: 576px) {
+        .cta-bg .cta-text { padding: 60px 15px 50px; }
+        .cta-bg .cta-text h2 { font-size: 24px; }
+        .cta-bg .cta-text p { font-size: 16px; }
+        .comic-includes, .faq-bg { padding: 50px 0; }
+        .faq-bg .accordion-button { font-size: 17px; padding: 16px 18px; }
+    }
+</style>
 @endsection
 
 @section('content')
@@ -19,18 +99,17 @@
 			<div class="col-md-6  my-auto">
 				<div class="banner-content">
 					<h5  data-aos="fade-right" data-aos-duration="2000"> <img src="/assets/images/line-2.svg" class="img-fluid px-2" alt="Bookora Publishing">Comic Book Translation</h5>
-					<h1>The Best Comic Book Translation Services </h1>
+					<h1>Comic Translation Services That Bring Your Stories to New Readers</h1>
 					<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-					<p>Get your comic book translated by the best in the business.</p>
+					<p>Your characters have something to say. Help readers experience their stories in another language with comic translation services from Bookora Publishing.</p>
+					<p>Every word shapes how a comic reads, whether it’s a brief exchange between characters or a caption that builds the world around them. A successful translation carries that meaning forward while respecting the artwork, pacing, and personality of your original.</p>
+					<p>Whether you’re planning an international edition of a standalone comic or exploring translation for a continuing series, tell us about your project, audience, and publishing goals.</p>
 					<div class="main-banner-btn ">
-	<div class="service-btn">
-	    <a href="javascript:;" class="top-btn-1" title="Live Chat" target="_self" onclick="setButtonURL();"> CHAT NOW</a>
-	</div>
 	<div class="contact-btn">
-		<a href="#" data-bs-toggle="modal" data-bs-target="#exampleModal"> GET A QUOTE</a>
+		<a href="#" data-bs-toggle="modal" data-bs-target="#exampleModal"> REQUEST A TRANSLATION QUOTE</a>
 	</div>
 	<div class="service-btn">
-		<a href="/contact"> CONTACT US </a>
+	    <a href="javascript:;" class="top-btn-1" title="Live Chat" target="_self" onclick="setButtonURL();"> LIVE CHAT</a>
 	</div>
 </div>							<div class="trust-pilots-link">
 					    <ul>
@@ -120,19 +199,17 @@ event.charCode < 91) || (event.charCode > 96 && event.charCode < 123)" required>
 	<div class="container">
 		<div class="row">
            <div class="main-heading col-md-12 text-center">
-                <h2 data-aos="zoom-in-up" data-aos-duration="1000">Masterful Comic Book Translators for Hire</h2>
+                <h2 data-aos="zoom-in-up" data-aos-duration="1000">Comic Book Translation That Preserves Your Creative Voice</h2>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-				<p>Our comic book translators have worked with the giants in the comic book industry to translate your favorite comics into French, Spanish, and Arabic.</p>
+				<p>A comic tells its story through words and images working together. Sarcasm, a whispered warning, and a dramatic reveal all need to fit what is happening in the panel. Each also has to sound like something that character would say.</p>
 			</div>
 			<div class="col-md-6  ultimate-main-img my-auto">
 				<img src="/assets/images/comics-1.webp" class="img-fluid" alt="Bookora Publishing">
 			</div>
 			<div class="col-md-6 my-auto">
 				<div class="exceptional-content">
-					<h5  data-aos="fade-right" data-aos-duration="2000"> <img src="/assets/images/line-2.svg" class="img-fluid px-2" alt="Bookora Publishing">Expand Your Horizons</h5>
-					<h3>Your Comic Book, Translated in French</h3>
-					<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-					<p>Take your fabulous work beyond the English-speaking diaspora with Bookora Publishing’s exceptional French translation services. Our translators have specialized in rewriting your comic book into French while keeping the cultural nuances and sensitivities in mind.  <br><br>Our translators thoroughly read your comic before constructing a plan to translate it into French. They can perfectly capture the essence of your writing and transform it into French seamlessly. They also translate idioms, proverbs, and other common phrases to ensure that your translated comic retains the same impact and entertainment as the original one. Contact us now to get your book translated by experts.</p>
+					<p>Dialogue tells readers how characters relate to one another. Captions must support the action, and names and recurring expressions must stay consistent. The translator needs to account for all of this in each sentence.</p>
+					<p>Text can take up more space after translation. Concise wording helps keep it readable. When you brief Bookora Publishing, start with your story and who you’re writing for.</p>
 				</div>
 				<div class="exceptional-icon-inner">
 	<div class="exceptional-icon row">
@@ -198,9 +275,11 @@ counter("count1", 0, 10 , 3000);
 	<div class="container">
 		<div class="row">
 			<div class="cta-text text-center">
-				<h2>Have a Story That’s Worth Telling?</h2>
+				<h2>Explore Languages for Your Comic Translation Project</h2>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-				<p>We write your story in a way that renders the readers utterly spellbound.</p>
+				<p>Bookora Publishing welcomes inquiries about comic translation involving French, Spanish, and Arabic. Share your source language and requested target language so we can confirm the available language pair and project scope.</p>
+					<p>Tell us where your readers are based, too. A Spanish edition intended for readers in Spain may call for different vocabulary from an edition aimed at a particular Latin American market.</p>
+					<p>For Arabic projects, language choices, text direction, and page-layout requirements should be discussed together. For every language, the intended audience helps guide decisions about tone, terminology, and readability.</p>
 				<div class=" cta-btn pt-3">
 					<div class="contact-btn">
 						<a href="javascript:;" class="top-btn-1" title="Live Chat" target="_self" onclick="setButtonURL();"> Live Chat</a>
@@ -223,63 +302,32 @@ counter("count1", 0, 10 , 3000);
     <div class="container">
         <div class="row">
             <div class="main-heading col-md-12 text-center py-3 col-md-9 mx-auto">
-                <h2  data-aos="zoom-in-up" data-aos-duration="1000">WHAT YOU GET WITH OUR WRITING SERVICE</h2>
+                <h2  data-aos="zoom-in-up" data-aos-duration="1000">Translation Support for Comics, Graphic Novels, and Manga</h2>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-                <p>Bookora Publishing is the unparalleled leader in writing services because we prioritize the quality of work and client satisfaction.</p>
+                <p>Different formats bring different storytelling demands. Tell us what you’re creating so we can discuss the language expertise and scope your project requires.</p>
 			</div>
             <div class="col-md-4">
                 <div class="process-cart">
-                    <span>STEP</span>
-                    <h2>01</h2>
-                    <h4>Experience</h4>
+                    <h3>Comic Book Translation</h3>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>Our ghostwriters hold immense experience in working with esteemed authors and aspiring writers alike.</p>
+                    <p>A single issue can introduce a world, develop a conflict, and end on a cliffhanger within a few pages. Translation needs to respect that pace.</p>
+                    <p>The brief for a standalone comic or a series should describe how the characters speak. It should also identify recurring terms and catchphrases, along with references to events that happened earlier. Existing issues, character notes, and series glossaries can help establish continuity from the beginning.</p>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="process-cart">
-                    <span>STEP</span>
-                    <h2>02</h2>
-                    <h4>Availability</h4>
+                    <h3>Graphic Novel Translation</h3>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>We are always just a phone call away from you. Have any queries? Contact Now.</p>
+                    <p>Longer narratives give readers time to recognize each character’s voice and become familiar with the world around them.</p>
+                    <p>Graphic novel translation calls for consistency across chapters, changes in perspective, and emotional developments. Share the complete work where possible, along with any background material that explains invented terms, character histories, or important narrative choices.</p>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="process-cart">
-                    <span>STEP</span>
-                    <h2>03</h2>
-                    <h4>Unlimited Revisions</h4>
+                    <h3>Manga Translation Services</h3>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>You can ask us for revisions until you are completely satisfied. No questions asked.</p>
-                </div>
-            </div>
-
-            <div class="col-md-4">
-                <div class="process-cart">
-                    <span>STEP</span>
-                    <h2>04</h2>
-                    <h4>Research</h4>
-                    <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>We do not begin working on your project without undergoing thorough research.</p>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="process-cart">
-                    <span>STEP</span>
-                    <h2>05</h2>
-                    <h4>Ownership</h4>
-                    <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>You always remain the rightful owner of the book and can use your own byline.</p>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="process-cart">
-                    <span>STEP</span>
-                    <h2>06</h2>
-                    <h4>Trust</h4>
-                    <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>You can trust us with sensitive information as we are bound by a strict non-disclosure policy.</p>
+                    <p>Manga projects may involve decisions about honorifics, culturally specific expressions, sound effects, and text that appears within the artwork.</p>
+                    <p>For manga translation services, send a few sample pages and tell us the source and target languages. Let us know who the edition is for.</p>
                 </div>
             </div>
         </div>
@@ -291,9 +339,17 @@ counter("count1", 0, 10 , 3000);
 		<div class="row">
 			<div class="col-md-6 my-auto">
 				<div class="ultimate-content">
-					<h2>Translate Your Comic into Spanish</h2>
+					<h2>Comic Localization Services for Your Intended Readers</h2>
 					<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-					<p>Your journey towards international recognition is just a step away. Take your remarkable work beyond the English-speaking diaspora with our exceptional Spanish translation services.  <br><br>At Bookora Publishing, our translators hold advanced qualifications in both English and Spanish languages. In addition to that, they have years of experience in translating best-selling comic books of all genres into different flavors of the Spanish language. They effectively utilize that experience to capture the essence of the comic to ensure that nothing gets lost in translation. They also acknowledge the cultural nuances & sensitivities and translate proverbs, idioms, and other common phrases for maximum accuracy, complete relatability, and seamless readability for all your Spanish-speaking fans.</p>
+					<p>A word-for-word translation can miss what an expression means. Wordplay might be the whole point of a joke. A nickname can tell readers something about a relationship that would otherwise be lost in another language.</p>
+					<p>Comic localization services consider what those expressions mean in the story. The goal is to help readers understand them while keeping the setting, the story’s identity, and the effect you intended.</p>
+					<p>The localization brief can set out how to handle the following:</p>
+					<p><strong>Humor and wordplay:</strong> What makes the joke work, and how that effect might be recreated in translation.</p>
+					<p><strong>Idioms and slang:</strong> Choose expressions the character would use and that sound natural to the intended readers.</p>
+					<p><strong>Cultural references:</strong> Decide what to leave unchanged, what to adapt, and what to explain.</p>
+					<p><strong>Sound effects:</strong> Choose whether to keep the original effects in the artwork, translate them, or add explanatory notes.</p>
+					<p><strong>Names and honorifics:</strong> How you want names spelled, and which titles and forms of address to use.</p>
+					<p>Some creators prefer extensive adaptation; others want to preserve more of the original language and culture. Establishing that preference early gives the project a clear direction.</p>
             
 					<div class="main-banner-btn col-md-11">
 						<div class="service-btn">
@@ -313,65 +369,129 @@ counter("count1", 0, 10 , 3000);
 </section>
 <!-- Ultimate End -->
 <!-- Testimonial Start -->
+<!-- Project Includes Start -->
+<section class="comic-includes">
+    <div class="container">
+        <div class="row">
+            <div class="main-heading col-md-12 text-center py-3">
+                <h2 data-aos="zoom-in-up" data-aos-duration="1000">What Your Comic Translation Project Includes</h2>
+                <img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
+            </div>
+            <div class="col-lg-9 mx-auto comic-includes-text">
+                <p>The work may include dialogue and narration, as well as captions, chapter titles, character introductions, and any other text in the comic. If you also need the cover copy, promotional descriptions, or supplementary pages translated, identify those at the same time.</p>
+                <p>The project proposal should define:</p>
+                <ul>
+                    <li>Which text and pages are included.</li>
+                    <li>How recurring terminology and character names will be handled.</li>
+                    <li>The language-review and feedback stages.</li>
+                    <li>The number and scope of revisions.</li>
+                    <li>The final delivery formats.</li>
+                </ul>
+                <p>Tell us whether you need translated text only or also require lettering, typesetting, sound-effect treatment, or artwork adjustments. We’ll confirm which requirements can be accommodated before the work begins.</p>
+            </div>
+        </div>
+    </div>
+</section><!-- Project Includes End -->
+<!-- Why Choose Start -->
+<section class="processwe-bg comic-why">
+    <div class="container">
+        <div class="row">
+            <div class="main-heading col-md-12 text-center py-3 col-md-9 mx-auto">
+                <h2 data-aos="zoom-in-up" data-aos-duration="1000">Why Choose Bookora Publishing for Comic Translation?</h2>
+                <img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
+                <p>Your translation project should begin with a clear conversation about the story, the audience, and the result you need.</p>
+                <p>At Bookora Publishing, bring your creative priorities into that conversation—from a character’s distinctive speech to terminology that needs to remain consistent across a series.</p>
+            </div>
+            <div class="col-md-4">
+                <div class="process-cart">
+                    <h3>A Brief Built Around Your Story</h3>
+                    <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
+                    <p>Share the details that make your work recognizable. Character profiles and earlier editions provide useful background. Glossaries and style preferences also help establish what the translation needs to follow.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="process-cart">
+                    <h3>Know What Your Project Includes</h3>
+                    <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
+                    <p>Before agreeing to the work, discuss what you’ll receive and when. Confirm the feedback stages and any production work you need. Knowing what is included helps you plan the next stage of publication.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="process-cart">
+                    <h3>Attention to the Complete Reading Experience</h3>
+                    <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
+                    <p>A translated line needs to work with the illustration beside it. Your project discussion should consider meaning, voice, visual context, and space together.</p>
+                </div>
+            </div>
+            <div class="col-md-12 comic-why-btn">
+                <div class="service-btn">
+                    <a href="#" data-bs-toggle="modal" data-bs-target="#exampleModal"> TELL US ABOUT YOUR COMIC</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section><!-- Why Choose End -->
 <x-testimonials></x-testimonials><!-- Testimonial End -->
 <!-- How Does It Work Start -->
 <section class="howdoes-bg">
 	<div class="container">
 		<div class="row">
 			<div class="col-md-8 mx-auto howdoes-header text-center">
-				<h2 data-aos="zoom-in-up" data-aos-duration="1000">We Make Writing Simpler </h2>
+				<h2 data-aos="zoom-in-up" data-aos-duration="1000">How the Translation Project Proceeds</h2>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-				<p>Bookora Publishing offers writing services that accompany you at every stage of your journey, from ghostwriting, formatting, and cover designs, to marketing and publishing. Give us a call now to embark on your journey towards success.</p>
 			</div>
 			<div class="col-md-6 pt-5">
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num" data-aos="fade-right"  data-aos-duration="1000"><span>1</span></div>
 					<div class="col howdoes-disc-content">
-						<h3 data-aos="fade-right">Briefing</h3>
-						<p>Fill in a few important details about your book and let our project manager guide you from that moment forward.</p>
+						<h3 data-aos="fade-right">Tell Us About the Comic</h3>
+						<p>Give us a short overview of the comic and who it’s for. Tell us which language it’s written in and which language you need it translated into. Add the page count, the files you have, and the deadline you’re hoping to meet.</p>
+						<p>A few sample pages show how much text there is and how it works with the artwork. They also help identify any production work the project may need.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num"  data-aos="fade-right"  data-aos-duration="2000"><span>2</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>Selection and Research</h3>
-						<p>Our strategists select the perfect ghost-writer for your project. The selected writer then delves into extensive research and crafts an outline for your work.</p>
+						<h3>Confirm the Work to Be Done</h3>
+						<p>Agree on the text to translate and the localization approach. Set out what you’ll receive, when reviews will happen, and the revision terms.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num"  data-aos="fade-right"  data-aos-duration="3000"><span>3</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>First Chapter Approval</h3>
-						<p>The writer pens down the first chapter with the hope of captivating the readers to yearn for more. </p>
+						<h3>Read the Words Alongside the Artwork</h3>
+						<p>The artwork helps explain the dialogue and narration. A gesture or facial expression can affect how a line is understood. Changes of scene and relationships between characters also help establish its meaning and how it should read.</p>
+						<p>Reference material gives the translator something to check when the same choice comes up later in the comic.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num"  data-aos="fade-right"  data-aos-duration="4000"><span>4</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>Editing and Proofreading</h3>
-						<p>As the writer is crafting your masterpiece, our editors are invested in scrutinizing your book for a critical review.</p>
+						<h3>Review the Wording and Accuracy</h3>
+						<p>The agreed review looks at whether the translation is accurate and clear, and whether the dialogue reads well. Names and terminology are checked for consistency. If your project includes a page-layout review, that should also check how the text reads in the panels.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num"  data-aos="fade-right"  data-aos-duration="5000"><span>5</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>Formatting</h3>
-						<p>Once the manuscript is completed and approved by you, it is formatted to publishing standards. The book also gets a distinct look with an artistic cover, elegant font selection, and miscellaneous fine touches.</p>
+						<h3>Review the Draft at the Agreed Stages</h3>
+						<p>Read the translation at the stages we’ve agreed on and send your comments. Notes about the characters can help resolve questions. If a line is deliberately ambiguous, explaining that choice can also guide revisions.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num" data-aos="fade-right"  data-aos-duration="6000"><span>6</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>Publishing and Marketing</h3>
-						<p>After a few finishing touches, your book becomes ready to be published. A customized marketing plan is also developed.</p>
+						<h3>Receive Your Approved Files</h3>
+						<p>The final materials are delivered in the formats agreed for your project. Any additional production or publishing support should follow the scope established for your project.</p>
 					</div>
 				</div>
 			</div>
 			<div class="col-md-6 my-auto">
 				<div class="howdoes-contact text-center">
 					<div class="col-md-9 mx-auto py-3">
-						<h3>CONTACT US</h3>
-						<p>We are an internationally recognized ghostwriting, editing, and publishing agency.</p>
+						<h2>Talk to Us About Translating Your Comic</h2>
+						<p>Help new readers get to know your characters and the world they live in as they follow the story.</p>
+						<p>Share your comic, graphic novel, or manga project with Bookora Publishing. Tell us which language you need, who you’re creating for, and what you want the translated edition to achieve.</p>
 					</div>
 					<form action='/submitform' id="faram" method='POST'
                         onSubmit='javascript:document.charset="UTF-8"; return checkMandatory51982510000004090015()'
@@ -498,6 +618,77 @@ counter("count1", 0, 10 , 3000);
 		</div>
 	</div>
 </section><!-- How Does It Work End -->
+<!-- FAQ Start -->
+<section class="faq-bg">
+    <div class="container">
+        <div class="row">
+            <div class="main-heading col-md-12 text-center py-3">
+                <h2 data-aos="zoom-in-up" data-aos-duration="1000">Frequently Asked Questions</h2>
+                <img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
+            </div>
+            <div class="col-md-12">
+                <div class="accordion" id="comicFaq">
+                    <div class="accordion-item">
+                        <h3 class="accordion-header" id="faqHeading1">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqAnswer1" aria-expanded="false" aria-controls="faqAnswer1">Can you translate my comic into French, Spanish, or Arabic?</button>
+                        </h3>
+                        <div id="faqAnswer1" class="accordion-collapse collapse" aria-labelledby="faqHeading1" data-bs-parent="#comicFaq">
+                            <div class="accordion-body"><p>Get in touch about French, Spanish, or Arabic translation. Tell us which language your comic is written in and which language you need so we can check availability for that pair.</p></div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h3 class="accordion-header" id="faqHeading2">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqAnswer2" aria-expanded="false" aria-controls="faqAnswer2">Can I ask about manga translation services?</button>
+                        </h3>
+                        <div id="faqAnswer2" class="accordion-collapse collapse" aria-labelledby="faqHeading2" data-bs-parent="#comicFaq">
+                            <div class="accordion-body"><p>Send a few manga pages and tell us the source and target languages, along with your audience requirements. We’ll look at the project and confirm whether the translation and production support you need are available.</p></div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h3 class="accordion-header" id="faqHeading3">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqAnswer3" aria-expanded="false" aria-controls="faqAnswer3">What matters when choosing a graphic novel translator?</button>
+                        </h3>
+                        <div id="faqAnswer3" class="accordion-collapse collapse" aria-labelledby="faqHeading3" data-bs-parent="#comicFaq">
+                            <div class="accordion-body"><p>The brief for choosing a graphic novel translator should account for the languages involved, the genre, and who will read the book. The way the story is told matters, too. Ask about experience relevant to your work and whether any sample-review options are available.</p></div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h3 class="accordion-header" id="faqHeading4">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqAnswer4" aria-expanded="false" aria-controls="faqAnswer4">How do you approach humor, character voices, and cultural references?</button>
+                        </h3>
+                        <div id="faqAnswer4" class="accordion-collapse collapse" aria-labelledby="faqHeading4" data-bs-parent="#comicFaq">
+                            <div class="accordion-body"><p>These should be central considerations in the translation brief. Some expressions have close equivalents; others require a creative decision. Character notes and feedback help guide choices where several interpretations are possible.</p></div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h3 class="accordion-header" id="faqHeading5">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqAnswer5" aria-expanded="false" aria-controls="faqAnswer5">Are lettering and typesetting included?</button>
+                        </h3>
+                        <div id="faqAnswer5" class="accordion-collapse collapse" aria-labelledby="faqHeading5" data-bs-parent="#comicFaq">
+                            <div class="accordion-body"><p>Inclusion depends on the agreed scope. Tell us whether you want the translated text on its own, pages with the lettering in place, or files prepared for a specific publishing format. The quote should spell out which production tasks it covers.</p></div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h3 class="accordion-header" id="faqHeading6">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqAnswer6" aria-expanded="false" aria-controls="faqAnswer6">What should I send for the initial assessment?</button>
+                        </h3>
+                        <div id="faqAnswer6" class="accordion-collapse collapse" aria-labelledby="faqHeading6" data-bs-parent="#comicFaq">
+                            <div class="accordion-body"><p>Send the files you already have, with a few sample pages. A script or readable page files can help with the assessment; editable artwork may be useful too. Character notes and a terminology list may also help. The required file formats can be confirmed when we agree on the work.</p></div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h3 class="accordion-header" id="faqHeading7">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqAnswer7" aria-expanded="false" aria-controls="faqAnswer7">How should I arrange feedback and revisions?</button>
+                        </h3>
+                        <div id="faqAnswer7" class="accordion-collapse collapse" aria-labelledby="faqHeading7" data-bs-parent="#comicFaq">
+                            <div class="accordion-body"><p>Before work begins, settle the revision terms and the points at which you’ll review the translation. This helps clarify how creative decisions will be handled and what to expect for delivery.</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section><!-- FAQ End -->
 <!-- Footer Start -->
 
 

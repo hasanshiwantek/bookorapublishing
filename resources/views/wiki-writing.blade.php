@@ -1,12 +1,63 @@
 @extends('components.layout')
 
-@section('title') {{'Wiki Writing & Publishing Services | Bookora Publishing'}} @endsection
+@section('title') {{'Wikipedia Writing Services | Bookora Publishing Support'}} @endsection
+@section('description'){{'Get source research, neutral article drafts, and editing support from Bookora Publishing’s Wikipedia writing services. Talk to our team about your project.'}}@endsection
 
 @section('canonical')
 <link rel="canonical" href="https://bookorapublishing.com/wiki-writing" />
-<meta name="title" content="Wiki Writing & Publishing Services | Bookora Publishing">
-<meta name="description" content="Build a credible wiki with Bookora Publishing's professional wiki writing services. Get expertly researched, structured content tailored to your needs today.">
+<meta name="title" content="Wikipedia Writing Services | Bookora Publishing Support">
 <meta name="keywords" content="Wiki Writing">
+<style>
+    /* Wikipedia Writing page: layout support for the longer content */
+    .banner-content .main-banner-btn,
+    .ultimate-content .main-banner-btn {
+        padding: 0 !important;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 14px;
+    }
+    .banner-content .main-banner-btn a,
+    .ultimate-content .main-banner-btn a {
+        display: inline-block;
+        white-space: nowrap;
+        margin: 0;
+    }
+    .ultimate-content h3.sub-heading {
+        font-size: 24px;
+        font-weight: 700;
+        color: #17154c;
+        padding: 20px 0 8px;
+    }
+    .howdoes-contact h2 {
+        font-size: 35px;
+        font-weight: 700;
+        color: #17154c;
+        padding: 0 0 10px;
+    }
+    a.inline-link { color: #f89838; text-decoration: underline; }
+    a.inline-link:hover { color: #17154c; }
+    .processwe-bg .row > .col-md-4 { display: flex; }
+    .processwe-bg .process-cart { height: auto !important; width: 100%; }
+    .howdoes-disc p { height: auto !important; overflow: visible !important; }
+    /* CTA banner: keep text in the clear middle of the background, between the book images */
+    .cta-bg .cta-text h2,
+    .cta-bg .cta-text p {
+        max-width: 44vw;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .process-cart h3 { font-size: 25px; color: #000; font-weight: 700; }
+    @media (max-width: 991.98px) {
+        .ultimate-content h3.sub-heading { font-size: 21px; }
+        .howdoes-contact h2 { font-size: 28px; }
+        .cta-bg .cta-text h2,
+        .cta-bg .cta-text p { max-width: 52vw; }
+    }
+    @media (max-width: 576px) {
+        .cta-bg .cta-text h2,
+        .cta-bg .cta-text p { max-width: none; }
+    }
+</style>
 @endsection
 
 @section('content')
@@ -19,19 +70,16 @@
 			<div class="col-md-6 my-auto">
 				<div class="banner-content">
 					<h5  data-aos="fade-right" data-aos-duration="2000"> <img src="/assets/images/line-2.svg" class="img-fluid px-2" alt="Bookora Publishing">Wiki Writing</h5>
-					<h1>Best Wiki Writing Services  </h1>
+					<h1>Professional Wikipedia Writing Services</h1>
 					<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-					<p>Wikipedia acts as a free and effective platform for marketing and customer awareness. Our professional Wikipedia writers help businesses and individuals acquire a well-crafted wiki page to increase their fame and credibility.</p>
+					<p>For a Wikipedia article, the sources come first. An article needs a suitable subject, reliable published coverage, and a neutral account of what that coverage says. At Bookora Publishing, our Wikipedia writing services help you assess that material, shape a draft, and cite its claims. We look at your topic and the evidence for a new article or proposed updates. Our Wikipedia page writing services combine research with careful writing. Send over your sources and any existing page. We'll discuss the work and explain how Wikipedia's independent review affects the project.</p>
 
 					<div class="main-banner-btn ">
-	<div class="service-btn">
-	    <a href="javascript:;" class="top-btn-1" title="Live Chat" target="_self" onclick="setButtonURL();"> CHAT NOW</a>
-	</div>
 	<div class="contact-btn">
-		<a href="#" data-bs-toggle="modal" data-bs-target="#exampleModal"> GET A QUOTE</a>
+		<a href="#" data-bs-toggle="modal" data-bs-target="#exampleModal"> REQUEST QUOTE</a>
 	</div>
 	<div class="service-btn">
-		<a href="/contact"> CONTACT US </a>
+	    <a href="javascript:;" class="top-btn-1" title="Live Chat" target="_self" onclick="setButtonURL();"> LIVE CHAT</a>
 	</div>
 </div>							<div class="trust-pilots-link">
 					    <ul>
@@ -121,9 +169,9 @@ event.charCode < 91) || (event.charCode > 96 && event.charCode < 123)" required>
 	<div class="container">
 		<div class="row">
            <div class="main-heading col-md-12 text-center">
-                <h2 data-aos="zoom-in-up" data-aos-duration="1000">Achieve Credibility through Wikipedia</h2>
+                <h2 data-aos="zoom-in-up" data-aos-duration="1000">Wikipedia Writers for Hire Who Start With Research</h2>
                 <br>
-                <p>Millions of businesses and individuals utilize Wikipedia to gain fame and credibility in their respective sectors.</p>
+                <p>Finding Wikipedia writers for hire means asking how they approach the work. Who checks the sources? How will the draft distinguish facts from opinions? When do you get to review it? These questions help you understand what you're paying for. The writer's task is to explain the subject clearly, using published evidence and an encyclopedic tone. That takes judgment about what belongs in the article, how much attention each topic deserves, and which claims need attribution. At Bookora Publishing, the discussion begins with your material and the help you need. Read more <a href="/about" class="inline-link">about Bookora Publishing</a> before we talk through your project and the proposed deliverables. Ask how references will be supplied alongside the finished draft.</p>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
 			</div>
 			<div class="col-md-6 ultimate-main-img my-auto">
@@ -131,10 +179,8 @@ event.charCode < 91) || (event.charCode > 96 && event.charCode < 123)" required>
 			</div>
 			<div class="col-md-6 my-auto">
 				<div class="exceptional-content">
-					<h5  data-aos="fade-right" data-aos-duration="2000"> <img src="/assets/images/line-2.svg" class="img-fluid px-2" alt="Bookora Publishing">Utilize Wiki As A Marketing Tool</h5>
-					<h3>Your Ultimate Wiki Writing Resource</h3>
-					<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-					<p>Having an article on Wikipedia might just turn out to be the marketing strategy your website needs to gain popularity. However, it is not a piece of cake to write an article for Wikipedia that instantly gets accepted. Imagine you put in a lot of your valuable time and effort to write a Wiki page, just to save a few dollars, and it ends up getting rejected by Wikipedia. <br><br> Does that not sound terrible? Well, a massive number of people go through this more than you could anticipate. Hence, it is a brilliant idea to have a professional assist you in writing a wiki page that stands out. <br><br> Lucky for you, Bookora Publishing is the home of proficient wiki writers that are available to be hired anytime! Make use of our wiki writers for hire and get your wiki article written right away.</p>
+					<p>Research comes before a new article draft. We examine the coverage available and consider whether it supports a standalone page. Wikipedia generally looks for substantial discussion in reliable sources independent of the subject. A company website, a press release, or a brief name-check does not establish that by itself. The sources also need to support the details included in the text. A strong article cannot be built by expanding a few mentions into an impressive story. If the evidence is limited, that needs to be addressed at the outset. Professional Wikipedia writing services should help you understand those limitations before you commit to having a full draft written.</p>
+					<p>Our Wikipedia article writing services bring the research and writing tasks into a defined project. The proposal should explain what you'll receive, which material you need to provide, and where your feedback fits. A source assessment, a new draft, and a request to update an existing article involve different work. We discuss those differences when considering your brief. Ask about the writing schedule, revisions, fees, and any help responding to reviewers. You should also know whether submission assistance is included. Bookora can prepare the agreed material and support the work described in your proposal. Decisions about acceptance and published content remain with Wikipedia's editors. Our fees cover the agreed professional work; Wikipedia does not charge for article review.</p>
 				</div>
 				<div class="exceptional-icon-inner">
 	<div class="exceptional-icon row">
@@ -200,18 +246,18 @@ counter("count1", 0, 10 , 3000);
 	<div class="container">
 		<div class="row">
 			<div class="cta-text text-center">
-				<h2>Have a Story That’s Worth Telling?</h2>
+				<h2>Ready to Discuss a Wikipedia Page</h2>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-				<p>We write your story in a way that renders the readers utterly spellbound.</p>
+				<p>Planning to hire a Wikipedia writer? Send us your topic, links to independent coverage, and any existing article or draft. We'll discuss what the sources support and the help you need. Start with a conversation about the work, then decide whether to proceed.</p>
 				<div class=" cta-btn pt-3">
+					<div class="service-btn">
+						<a href="#" data-bs-toggle="modal" data-bs-target="#exampleModal"> GET STARTED</a>
+					</div>
 					<div class="contact-btn">
 						<a href="javascript:;" class="top-btn-1" title="Live Chat" target="_self" onclick="setButtonURL();"> Live Chat</a>
 					</div>
 					<div class="contact-btn">
 						<a href="tel:+16266860175"> Call us: (626) 686-0175 </a>
-					</div>
-					<div class="service-btn">
-						<a href="#" data-bs-toggle="modal" data-bs-target="#exampleModal"> GET STARTED</a>
 					</div>
 				</div>
 			</div>
@@ -225,35 +271,35 @@ counter("count1", 0, 10 , 3000);
     <div class="container">
         <div class="row">
             <div class="main-heading col-md-12 text-center py-3 col-md-9 mx-auto">
-                <h2  data-aos="zoom-in-up" data-aos-duration="1000">WHAT YOU GET WITH OUR WRITING SERVICE</h2>
+                <h2  data-aos="zoom-in-up" data-aos-duration="1000">What Our Wikipedia Page Writing Services Include</h2>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-                <p>Bookora Publishing is the unparalleled leader in writing services because we prioritize the quality of work and client satisfaction.</p>
+                <p>Our Wikipedia content writing services cover the work behind a carefully researched draft.</p>
 			</div>
             <div class="col-md-4">
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>01</h2>
-                    <h4>Experience</h4>
+                    <h3>Wikipedia Writing Expertise</h3>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>Our ghostwriters hold immense experience in working with esteemed authors and aspiring writers alike.</p>
+                    <p>The writer needs to weigh the sources before choosing what to include. Ask how we'd approach your topic, and look at examples of relevant work. Understanding that editorial approach can help you decide whether the service is right for you.</p>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>02</h2>
-                    <h4>Availability</h4>
+                    <h3>Communication and Project Updates</h3>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>We are always just a phone call away from you. Have any queries? Contact Now.</p>
+                    <p>You need to know where to send questions and how to comment on the draft. We discuss communication and review arrangements when defining the project. Bring any concerns about the material to that conversation so the working plan reflects the information and support you need.</p>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>03</h2>
-                    <h4>Unlimited Revisions</h4>
+                    <h3>Draft Revisions</h3>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>You can ask us for revisions until you are completely satisfied. No questions asked.</p>
+                    <p>As you read the draft, note factual errors, missing references, and anything unclear. We'll address your comments within the revisions agreed for the project. Those changes still need to meet Wikipedia's requirements, and acceptance isn't guaranteed. Ask us to explain the revision terms before we begin.</p>
                 </div>
             </div>
 
@@ -261,27 +307,27 @@ counter("count1", 0, 10 , 3000);
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>04</h2>
-                    <h4>Research</h4>
+                    <h3>Independent Source Research</h3>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>We do not begin working on your project without undergoing thorough research.</p>
+                    <p>We look at what each publication says about the subject and which statements it can support. A passing mention isn't enough to make a reference useful. We use that evidence to guide the draft and flag gaps, helping you understand what can reasonably be included in the article.</p>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>05</h2>
-                    <h4>Ownership</h4>
+                    <h3>Understanding Article Control</h3>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>You always remain the rightful owner of the book and can use your own byline.</p>
+                    <p>You can check facts and suggest corrections during draft review. Once material is on Wikipedia, its subject does not own or control the article. Other editors can change it. We explain that distinction so reviewing a draft is not confused with deciding what Wikipedia must publish.</p>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>06</h2>
-                    <h4>Trust</h4>
+                    <h3>Confidentiality and Required Disclosure</h3>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>You can trust us with sensitive information as we are bound by a strict non-disclosure policy.</p>
+                    <p>Discuss how private project files will be handled before sharing sensitive material. Paid Wikipedia contributions require disclosure of the employer, client, and relevant affiliations. Those public requirements still apply when project information is confidential. We discuss the distinction as part of planning the work with you.</p>
                 </div>
             </div>
         </div>
@@ -294,10 +340,11 @@ counter("count1", 0, 10 , 3000);
 			<div class="col-md-6 my-auto">
 				<div class="ultimate-content">
 					<!-- <h5><img src="/assets/images/line-2.svg" class="img-fluid px-2" alt="Bookora Publishing">Our troupe of diversified songwriters encompasses virtually every genre of music. </h5> -->
-					<h2>A Team of Specialized Wiki Writers</h2>
+					<h2>Wikipedia Page Creation Services for People and Organizations</h2>
 					<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-					<p>Bookora Publishing’s team of uniquely experienced Wikipedia writers take into account the guidelines provided by Wikipedia. They perform thorough research to provide accurate references and ensure that your wiki page gets approved seamlessly.  <br>
-                    <br>However, it is essential to leave Wikipedia writing to the experts because of the website’s strict guidelines and credibility checks. Our writers can create your Wikipedia page with proper citations and matchless quality. Are you willing to get your wiki page published? Contact us now. </p>
+					<p>Our Wikipedia page creation services begin by considering whether a new article is appropriate. The proposed subject might be a person, an organization, or another topic with sufficient independent coverage. We check for an existing article or draft and review the sources before proposing the writing work. The resulting outline should follow the evidence: background, developments, and other material relevant to an encyclopedic account. A business milestone belongs in the draft because reliable coverage makes it relevant, rather than simply because it matters to the business. If the available material does not support a standalone article, we explain the gap. Paying for writing does not create notability or secure publication.</p>
+					<p>Wikipedia biography writing services require particular care with facts about people. When we cover someone's career, creative work, or public activity, published coverage guides what goes into the article. With living people, the sources need close attention, particularly when a claim could be disputed or harmful. Private notes and personal recollections cannot replace the evidence required for an article. During draft review, you can point out mistakes and provide better sources for consideration. If you want to tell a fuller personal story on your own terms, our <a href="/biography-writing" class="inline-link">biography writing services</a> concern a separate kind of project. A conventional biography has a different purpose and does not establish eligibility for Wikipedia.</p>
+					<p>For an existing article, Wikipedia page editing services can help prepare supported corrections and proposed updates. Show us the passage you want changed, explain the problem, and share published evidence. An outdated role, an incorrect date, or a missing citation may call for a focused request rather than a wholesale rewrite. We consider the article's existing coverage and help set out the proposed change clearly. Where a conflict of interest exists, changes should be proposed through the article's talk page for independent consideration. The aim is an accurate, balanced account. We cannot promise removal of reliable criticism, prevent other editors from contributing, or reserve the page for a client's preferred description. Any continuing support should be specified in your project agreement.</p>
 					<div class="main-banner-btn col-md-11">
 						<div class="service-btn">
 							<a href="#" data-bs-toggle="modal" data-bs-target="#exampleModal"> GET STARTED</a>
@@ -316,65 +363,65 @@ counter("count1", 0, 10 , 3000);
 </section>
 <!-- Ultimate End -->
 <!-- Testimonial Start -->
-<x-testimonials></x-testimonials><!-- Testimonial End -->
+<x-testimonials heading="What Clients Say About Working With Bookora" :intro="new \Illuminate\Support\HtmlString('Browse our <a href=\'/testimonials\' class=\'inline-link\'>client testimonials</a> to see how customers describe working with Bookora Publishing. Each review reflects its own project; ask our team about experience relevant to your Wikipedia writing requirements.')"></x-testimonials><!-- Testimonial End -->
 <!-- How Does It Work Start -->
 <section class="howdoes-bg">
 	<div class="container">
 		<div class="row">
 			<div class="col-md-8 mx-auto howdoes-header text-center">
-				<h2 data-aos="zoom-in-up" data-aos-duration="1000">We Make Writing Simpler </h2>
+				<h2 data-aos="zoom-in-up" data-aos-duration="1000">How Our Wikipedia Writing Process Works</h2>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-				<p>Bookora Publishing offers writing services that accompany you at every stage of your journey, from ghostwriting, formatting, and cover designs, to marketing and publishing. Give us a call now to embark on your journey towards success.</p>
+				<p>Our Wikipedia writing services follow the needs of the subject and the sources available. We discuss the work with you before drafting and identify the points where your input is needed. The steps below explain that approach. The proposal tells you what you'll receive, which revisions are covered, and whether submission or review help is included.</p>
 			</div>
 			<div class="col-md-6 pt-5">
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num" data-aos="fade-right"  data-aos-duration="1000"><span>1</span></div>
 					<div class="col howdoes-disc-content">
-						<h3 data-aos="fade-right">Briefing</h3>
-						<p>Fill in a few important details about your book and let our project manager guide you from that moment forward.</p>
+						<h3 data-aos="fade-right">Project Brief and Existing Page Check</h3>
+						<p>Share your topic and sources, any existing Wikipedia article or draft, and feedback from earlier submissions. Tell us your connection to the subject. We'll discuss what you need, check for duplicates, and identify what to assess before considering a new draft.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num"  data-aos="fade-right"  data-aos-duration="2000"><span>2</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>Selection and Research</h3>
-						<p>Our strategists select the perfect ghost-writer for your project. The selected writer then delves into extensive research and crafts an outline for your work.</p>
+						<h3>Notability and Source Review</h3>
+						<p>Our review considers the depth of coverage, its reliability, and its independence. This helps establish whether there is a basis for drafting. You receive an explanation of gaps that affect the project. If evidence is insufficient, we discuss that before moving into article writing.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num"  data-aos="fade-right"  data-aos-duration="3000"><span>3</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>First Chapter Approval</h3>
-						<p>The writer pens down the first chapter with the hope of captivating the readers to yearn for more. </p>
+						<h3>Outline and Draft Review</h3>
+						<p>Your writer develops an outline and draft from the published sources. Check facts and suggest corrections or more references when you review. The draft must be neutral and supported by evidence throughout. Wikipedia may decline it even after you approve the wording.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num"  data-aos="fade-right"  data-aos-duration="4000"><span>4</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>Editing and Proofreading</h3>
-						<p>As the writer is crafting your masterpiece, our editors are invested in scrutinizing your book for a critical review.</p>
+						<h3>Neutrality and Citation Review</h3>
+						<p>We check the draft against its sources to see whether significant viewpoints are represented properly. We also look for promotional wording, unsupported claims, and missing attribution. Biographies receive extra checks for sourcing and privacy. Let us know which details need verification or further explanation.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num"  data-aos="fade-right"  data-aos-duration="5000"><span>5</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>Formatting</h3>
-						<p>Once the manuscript is completed and approved by you, it is formatted to publishing standards. The book also gets a distinct look with an artistic cover, elegant font selection, and miscellaneous fine touches.</p>
+						<h3>Wikipedia Formatting and Disclosure</h3>
+						<p>We add headings, inline citations, and suitable wiki markup when formatting the agreed material. Paid-contribution disclosures and conflict-of-interest considerations also need to be addressed. You should understand what information must be public before submission. Formatting helps organize the material; it does not establish the subject's notability.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num" data-aos="fade-right"  data-aos-duration="6000"><span>6</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>Publishing and Marketing</h3>
-						<p>After a few finishing touches, your book becomes ready to be published. A customized marketing plan is also developed.</p>
+						<h3>Submission and Review Support</h3>
+						<p>New paid or conflicted drafts should go through Articles for Creation; proposed changes to affected existing articles use talk-page requests. We discuss any agreed assistance with submission and reviewer feedback. Wikipedia determines review timing and outcomes, so our writing schedule cannot serve as a publication deadline.</p>
 					</div>
 				</div>
 			</div>
 			<div class="col-md-6 my-auto">
 				<div class="howdoes-contact text-center">
 					<div class="col-md-9 mx-auto py-3">
-						<h3>CONTACT US</h3>
-						<p>We are an internationally recognized ghostwriting, editing, and publishing agency.</p>
+						<h2>Tell Us About Your Wikipedia Project</h2>
+						<p>Tell us your topic and share independent source links, along with any existing article or draft. <a href="/contact" class="inline-link">Contact our team</a> to discuss your Wikipedia project, the work involved, and a quote.</p>
 					</div>
 					<form action='/submitform' id="faram" method='POST'
                         onSubmit='javascript:document.charset="UTF-8"; return checkMandatory51982510000004090015()'

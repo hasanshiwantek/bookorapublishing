@@ -1,12 +1,63 @@
 @extends('components.layout')
 
-@section('title') {{'Comic Book Writing | Bookora Publishing'}} @endsection
+@section('title') {{'Comic Book Writing Services for Authors | Bookora Publishing'}} @endsection
+@section('description'){{'Explore comic book writing services for story development, dialogue, and panel scripts. Discuss your idea with Bookora Publishing and request a quote.'}}@endsection
 
 @section('canonical')
 <link rel="canonical" href="https://bookorapublishing.com/comic-book-writing" />
-<meta name="title" content="Comic Book Writing | Bookora Publishing">
-<meta name="description" content="Get your comic story to life with Bookora Publishing. Get professional comic book writing, character development and storytelling support. Start today!">
+<meta name="title" content="Comic Book Writing Services for Authors | Bookora Publishing">
 <meta name="keywords" content="Comic Book Writing">
+<style>
+    /* Comic Book Writing page: layout support for the longer content */
+    .banner-content .main-banner-btn,
+    .ultimate-content .main-banner-btn {
+        padding: 0 !important;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 14px;
+    }
+    .banner-content .main-banner-btn a,
+    .ultimate-content .main-banner-btn a {
+        display: inline-block;
+        white-space: nowrap;
+        margin: 0;
+    }
+    .ultimate-content h3.sub-heading {
+        font-size: 24px;
+        font-weight: 700;
+        color: #17154c;
+        padding: 20px 0 8px;
+    }
+    .howdoes-contact h2 {
+        font-size: 35px;
+        font-weight: 700;
+        color: #17154c;
+        padding: 0 0 10px;
+    }
+    a.inline-link { color: #f89838; text-decoration: underline; }
+    a.inline-link:hover { color: #17154c; }
+    .processwe-bg .row > .col-md-4 { display: flex; }
+    .processwe-bg .process-cart { height: auto !important; width: 100%; }
+    .howdoes-disc p { height: auto !important; overflow: visible !important; }
+    /* CTA banner: keep text in the clear middle of the background, between the book images */
+    .cta-bg .cta-text h2,
+    .cta-bg .cta-text p {
+        max-width: 44vw;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .cta-bg .cta-btn { justify-content: center; gap: 24px; }
+    @media (max-width: 991.98px) {
+        .ultimate-content h3.sub-heading { font-size: 21px; }
+        .howdoes-contact h2 { font-size: 28px; }
+        .cta-bg .cta-text h2,
+        .cta-bg .cta-text p { max-width: 52vw; }
+    }
+    @media (max-width: 576px) {
+        .cta-bg .cta-text h2,
+        .cta-bg .cta-text p { max-width: none; }
+    }
+</style>
 @endsection
 
 @section('content')
@@ -19,19 +70,16 @@
 			<div class="col-md-6 my-auto">
 				<div class="banner-content">
 					<h5  data-aos="fade-right" data-aos-duration="2000"> <img src="/assets/images/line-2.svg" class="img-fluid px-2" alt="Bookora Publishing">Comic Book Writing</h5>
-					<h1>The Hub of Expert Comic Book Ghostwriters </h1>
+					<h1>Comic Book Writing From First Idea to Finished Script</h1>
 					<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-					<p>Interested in Comic Book Writing? Bookora Publishing can transform your illustrations, flipbooks, scribbled notes, and even unfinished ideas into comic book scripts with detailed instructions for artists.</p>
+					<p>Start with the idea you have: a character, a scene, or the outline of a whole series. Bookora Publishing helps turn that material into a comic script your artist can work from. Our comic book writing covers the story behind the images and the words readers will see. Tell us your premise, who you want to reach, and roughly how long the project will be. You can start with rough notes.</p>
 
 					<div class="main-banner-btn ">
-	<div class="service-btn">
-	    <a href="javascript:;" class="top-btn-1" title="Live Chat" target="_self" onclick="setButtonURL();"> CHAT NOW</a>
-	</div>
 	<div class="contact-btn">
-		<a href="#" data-bs-toggle="modal" data-bs-target="#exampleModal"> GET A QUOTE</a>
+		<a href="#" data-bs-toggle="modal" data-bs-target="#exampleModal"> REQUEST A QUOTE</a>
 	</div>
 	<div class="service-btn">
-		<a href="/contact"> CONTACT US </a>
+	    <a href="javascript:;" class="top-btn-1" title="Live Chat" target="_self" onclick="setButtonURL();"> LIVE CHAT</a>
 	</div>
 </div>							<div class="trust-pilots-link">
 					    <ul>
@@ -121,9 +169,9 @@ event.charCode < 91) || (event.charCode > 96 && event.charCode < 123)" required>
 	<div class="container">
 		<div class="row">
            <div class="main-heading col-md-12 text-center">
-                <h2 data-aos="zoom-in-up" data-aos-duration="1000">Become a Bestselling Comic Book Writer</h2>
+                <h2 data-aos="zoom-in-up" data-aos-duration="1000">Comic Book Script Writing Built Around Visual Storytelling</h2>
                 <br>
-                <p>Art is shapeless and boundless. It can take the form of a classical novel, or a sci-fi superhero comic.</p>
+                <p>Writing for comics means deciding what belongs in the artwork and what needs to be said. A panel might show a character hesitating at a door; a caption or a line of dialogue can change how the reader understands that moment. We help build scenes that make sense visually, with enough direction for the artist to follow the action. That might mean letting an expression carry the emotion, or giving an important exchange enough space across a short scene. The script also needs room for the art to do its part.</p>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
 			</div>
 			<div class="col-md-6 ultimate-main-img my-auto">
@@ -131,10 +179,8 @@ event.charCode < 91) || (event.charCode > 96 && event.charCode < 123)" required>
 			</div>
 			<div class="col-md-6 my-auto">
 				<div class="exceptional-content">
-					<h5  data-aos="fade-right" data-aos-duration="2000"> <img src="/assets/images/line-2.svg" class="img-fluid px-2" alt="Bookora Publishing">Write A Game-Changing Comic Book</h5>
-					<h3>We excel in writing blockbuster comic book scripts</h3>
-					<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-					<p>Bookora Publishing is quite diverse in the services we offer. Our Comic Book Script Writers have years of experience in the comic-book industry. <br> <br> They have spent their childhood reading, collecting, and adoring comics and are fulfilling their passion by writing priceless comic book scripts that have been featured in renowned forums, magazines, and news websites.</p>
+					<p>Your project may need a story outline before it needs dialogue. We discuss the work first, then set out the writing deliverables in your proposal. Comic book scripts can include character notes, numbered pages and panels, action descriptions, dialogue, captions, and sound-effect cues. The format should fit the project and the artist’s working needs. Drawn layouts, finished illustration, coloring, and lettering belong to separate stages unless they’re expressly included.</p>
+					<p>New comic book authors can bring a premise or character idea. Illustrators and publishers may already have artwork, a draft, or an established story to continue. Let us know what exists and where you need writing support. The amount of development, planned length, research, and review work all affect cost and timing. We’ll discuss these before quoting, along with the format you want to produce and the materials you expect to receive.</p>
 				</div>
 				<div class="exceptional-icon-inner">
 	<div class="exceptional-icon row">
@@ -200,18 +246,15 @@ counter("count1", 0, 10 , 3000);
 	<div class="container">
 		<div class="row">
 			<div class="cta-text text-center">
-				<h2>Have a Story That’s Worth Telling?</h2>
+				<h2>Have a Comic Book Idea You Want to Develop</h2>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-				<p>We write your story in a way that renders the readers utterly spellbound.</p>
+				<p>Share your premise and the format you have in mind. Tell us who the comic is for and whether you have a rough draft or artwork. We can then discuss the writing support your project needs.</p>
 				<div class=" cta-btn pt-3">
-					<div class="contact-btn">
-						<a href="javascript:;" class="top-btn-1" title="Live Chat" target="_self" onclick="setButtonURL();"> Live Chat</a>
-					</div>
-					<div class="contact-btn">
-						<a href="tel:+16266860175"> Call us: (626) 686-0175 </a>
-					</div>
 					<div class="service-btn">
 						<a href="#" data-bs-toggle="modal" data-bs-target="#exampleModal"> GET STARTED</a>
+					</div>
+					<div class="contact-btn">
+						<a href="javascript:;" class="top-btn-1" title="Live Chat" target="_self" onclick="setButtonURL();"> Live Chat</a>
 					</div>
 				</div>
 			</div>
@@ -225,35 +268,35 @@ counter("count1", 0, 10 , 3000);
     <div class="container">
         <div class="row">
             <div class="main-heading col-md-12 text-center py-3 col-md-9 mx-auto">
-                <h2  data-aos="zoom-in-up" data-aos-duration="1000">WHAT YOU GET WITH OUR WRITING SERVICE</h2>
+                <h2  data-aos="zoom-in-up" data-aos-duration="1000">What Our Comic Book Writing Services Include</h2>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-                <p>Bookora Publishing is the unparalleled leader in writing services because we prioritize the quality of work and client satisfaction.</p>
+                <p>The work depends on what your story already has and what it still needs. We define that work with you, from early development through the details an artist needs in the script.</p>
 			</div>
             <div class="col-md-4">
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>01</h2>
-                    <h4>Experience</h4>
+                    <h4>Story Development</h4>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>Our ghostwriters hold immense experience in working with esteemed authors and aspiring writers alike.</p>
+                    <p>A premise needs somewhere to go. Comic book story writing develops the conflict and what is at stake for the characters. We help connect those choices into scenes, with an arc that suits a single issue or a longer story.</p>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>02</h2>
-                    <h4>Availability</h4>
+                    <h4>Characters With Distinct Voices</h4>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>We are always just a phone call away from you. Have any queries? Contact Now.</p>
+                    <p>What does each character want, and what gets in the way? A character’s wants and obstacles affect both their actions and their dialogue. The team can refer to character notes to check relationships and keep recurring details consistent.</p>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>03</h2>
-                    <h4>Unlimited Revisions</h4>
+                    <h4>Pages and Panel Descriptions</h4>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>You can ask us for revisions until you are completely satisfied. No questions asked.</p>
+                    <p>The artist needs to know what a panel shows and how it connects to the next. Page and panel descriptions establish the action and scene changes. We consider pacing and page turns where they matter, using the script format agreed for your project.</p>
                 </div>
             </div>
 
@@ -261,27 +304,27 @@ counter("count1", 0, 10 , 3000);
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>04</h2>
-                    <h4>Research</h4>
+                    <h4>Dialogue and Lettering Notes</h4>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>We do not begin working on your project without undergoing thorough research.</p>
+                    <p>Dialogue has to share the page with the drawing. We write spoken lines, captions, and sound-effect cues with that space in mind. Speaker labels and reading-order notes can help the artist and letterer follow the intended sequence.</p>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>05</h2>
-                    <h4>Ownership</h4>
+                    <h4>Feedback and Script Revisions</h4>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>You always remain the rightful owner of the book and can use your own byline.</p>
+                    <p>You’ll review the work at the stages set out in your proposal. Give specific feedback on what needs changing. The revision terms explain what is included and how an entirely new plot direction or a change in project length will be handled.</p>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>06</h2>
-                    <h4>Trust</h4>
+                    <h4>Clear Scope and Creative Terms</h4>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>You can trust us with sensitive information as we are bound by a strict non-disclosure policy.</p>
+                    <p>Know what you are commissioning before work starts. The agreement sets out what we’ll deliver and how we’ll stay in touch. It also covers credit and use of the work.</p>
                 </div>
             </div>
         </div>
@@ -294,24 +337,21 @@ counter("count1", 0, 10 , 3000);
 			<div class="col-md-6 my-auto">
 				<div class="ultimate-content">
 					<!-- <h5><img src="/assets/images/line-2.svg" class="img-fluid px-2" alt="Bookora Publishing">Our troupe of diversified songwriters encompasses virtually every genre of music. </h5> -->
-					<h2>A Team of Professional Comic Book Writers
-
-</h2>
+					<h2>Choose a Comic Book Writer for Hire for Your Story</h2>
 					<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-					<p>A comic book demands a unique writing skill set. It is based on a distinct structure and composition of elements. Our comic book writers have years of experience working with rising artists to esteemed comic book designers.
-
-<br><br>The writers at Bookora Publishing have worked with famed comic publishers to provide them with scripts that have gone on to become blockbuster movies and TV shows, and animated series to name a few. <br><br>
-We can turn your brainstormed ideas into a beautifully crafted comic book script with easy-to-follow instructions to help artists unleash their creativity and flourish the script with pictures and bubbles without any hassle.
-
-
-
- </p>
+					<p>When comparing comic book writers, consider the story you have in mind. Let us know its genre, who will read it, and the tone you want. We’ll also discuss the format you’re planning so we can suggest a writing approach. You’ll work with a comic book writer on the material you supply and the development it needs. For comic book ghostwriting, we agree on credit and confidentiality terms before the project begins. Ask whether a relevant script sample is available to review.</p>
+					<h3 class="sub-heading">Original Comic Stories</h3>
+					<p>An idea does not have to arrive as a finished plot. You might have a hero, an ending, or a few scenes that need a connection. We can discuss story development from that starting point. Genre affects the choices: a mystery needs its clues placed carefully, while an action story needs scenes the reader can follow. If you need broader <a href="/fiction-writing" class="inline-link">fiction writing support</a>, we can help you define that work separately.</p>
+					<h3 class="sub-heading">Adaptations and Ongoing Stories</h3>
+					<p>For an adaptation, tell us about the source material and your authority to use it. A later issue or a longer graphic-novel project brings different questions: what has already happened, what can change, and what must stay consistent? Existing scripts, character guides, or series notes help answer those questions. We’ll discuss availability and scope for your format before recommending how to proceed.</p>
+					<h3 class="sub-heading">A Script Your Artist Can Work From</h3>
+					<p>At handoff, your artist should be able to find the page and panel sequence, understand the action, and identify the text that appears in the comic. We set out the script’s contents and delivery format in the proposal. Art direction in a written panel description is one part of the process. Drawn layouts, illustration, coloring, lettering, and publication files need their own defined scope and responsibilities. If you already have an artist, share their script preferences early so the written handoff fits the way they prefer to work.</p>
 					<div class="main-banner-btn col-md-11">
 						<div class="service-btn">
 							<a href="#" data-bs-toggle="modal" data-bs-target="#exampleModal"> GET STARTED</a>
 						</div>
 						<div class="ultimate-btn">
-							<a href="javascript:;" class="top-btn-1" title="Live Chat" target="_self" onclick="setButtonURL();"> FREE CONSULTING</a>
+							<a href="javascript:;" class="top-btn-1" title="Live Chat" target="_self" onclick="setButtonURL();"> LIVE CHAT</a>
 						</div>
 					</div>
 				</div>
@@ -324,65 +364,65 @@ We can turn your brainstormed ideas into a beautifully crafted comic book script
 </section>
 <!-- Ultimate End -->
 <!-- Testimonial Start -->
-<x-testimonials></x-testimonials><!-- Testimonial End -->
+<x-testimonials heading="What Clients Say About Working With Us" :intro="new \Illuminate\Support\HtmlString('Read our <a href=\'/testimonials\' class=\'inline-link\'>client testimonials</a> for an account of working with Bookora Publishing. During your initial inquiry, ask about examples relevant to comic scripts.')"></x-testimonials><!-- Testimonial End -->
 <!-- How Does It Work Start -->
 <section class="howdoes-bg">
 	<div class="container">
 		<div class="row">
 			<div class="col-md-8 mx-auto howdoes-header text-center">
-				<h2 data-aos="zoom-in-up" data-aos-duration="1000">We Make Writing Simpler </h2>
+				<h2 data-aos="zoom-in-up" data-aos-duration="1000">How We Develop Your Comic Book Script</h2>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-				<p>Bookora Publishing offers writing services that accompany you at every stage of your journey, from ghostwriting, formatting, and cover designs, to marketing and publishing. Give us a call now to embark on your journey towards success.</p>
+				<p>Each stage has a purpose and a point for your feedback. We discuss the workflow before drafting so you can see what you need to provide and what comes back to you.</p>
 			</div>
 			<div class="col-md-6 pt-5">
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num" data-aos="fade-right"  data-aos-duration="1000"><span>1</span></div>
 					<div class="col howdoes-disc-content">
-						<h3 data-aos="fade-right">Briefing</h3>
-						<p>Fill in a few important details about your book and let our project manager guide you from that moment forward.</p>
+						<h3 data-aos="fade-right">Project Brief and Material Review</h3>
+						<p>Send the premise and any material already developed, including drafts, artwork, or character notes. Tell us the genre, target readers, intended format, and approximate page or issue count. Your budget and desired deadline help frame the discussion. We establish whether this is a new story, an authorized adaptation, or a revision, then define the writing work the project requires.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num"  data-aos="fade-right"  data-aos-duration="2000"><span>2</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>Selection and Research</h3>
-						<p>Our strategists select the perfect ghost-writer for your project. The selected writer then delves into extensive research and crafts an outline for your work.</p>
+						<h3>Writer Selection and Story Outline</h3>
+						<p>We discuss writer fit against the needs of the project and the relevant work available to review. The outline establishes the central conflict, character goals, progression, and ending or issue arc. Research and background development are identified here. Bring up unresolved story questions here, so the outline can address them before they reach the script pages. You review the direction and return your comments before the writer moves into detailed scripting.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num"  data-aos="fade-right"  data-aos-duration="3000"><span>3</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>First Chapter Approval</h3>
-						<p>The writer pens down the first chapter with the hope of captivating the readers to yearn for more. </p>
+						<h3>Sample Pages and Creative Direction</h3>
+						<p>If your proposal includes a sample stage, an early scene or a few script pages lets you review tone and character voices. Check how panel descriptions, dialogue, and captions work together. We also confirm the script format expected by you or your artist.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num"  data-aos="fade-right"  data-aos-duration="4000"><span>4</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>Editing and Proofreading</h3>
-						<p>As the writer is crafting your masterpiece, our editors are invested in scrutinizing your book for a critical review.</p>
+						<h3>Writing the Complete Comic Script</h3>
+						<p>Once you’ve approved the direction, comic book script writing continues for the agreed length. The writer works through the pages and panels, adding action descriptions and the text each scene needs. You’ll receive progress updates at the review points set for your project. A new plot direction or a change in page count can affect the work involved. If you request either during drafting, we’ll discuss what that means for the scope, price, and schedule.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num"  data-aos="fade-right"  data-aos-duration="5000"><span>5</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>Formatting</h3>
-						<p>Once the manuscript is completed and approved by you, it is formatted to publishing standards. The book also gets a distinct look with an artistic cover, elegant font selection, and miscellaneous fine touches.</p>
+						<h3>Reviewing and Revising the Script</h3>
+						<p>During the edit, we check whether the story holds together and whether the artist can follow each scene. That includes checking character continuity, dialogue, and pacing. We proofread the written text if that work is included in your scope. You then read the script and send your comments within the revision rounds agreed for the project. You can ask about <a href="/book-editing" class="inline-link">book editing support</a> if you also need an editorial service with its own scope.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num" data-aos="fade-right"  data-aos-duration="6000"><span>6</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>Publishing and Marketing</h3>
-						<p>After a few finishing touches, your book becomes ready to be published. A customized marketing plan is also developed.</p>
+						<h3>Approving and Receiving Your Script</h3>
+						<p>Once you approve the final version, we send the files and supporting materials named in your proposal. Depending on that agreement, you may receive the script, outline, or character notes in the format we’ve confirmed with you. We clarify who takes over illustration, lettering, and design. If you want <a href="/book-publishing" class="inline-link">book publishing support</a> after the script is complete, we can discuss that as a separate next step.</p>
 					</div>
 				</div>
 			</div>
 			<div class="col-md-6 my-auto">
 				<div class="howdoes-contact text-center">
 					<div class="col-md-9 mx-auto py-3">
-						<h3>CONTACT US</h3>
-						<p>We are an internationally recognized ghostwriting, editing, and publishing agency.</p>
+						<h2>Discuss Your Comic Book Project</h2>
+						<p>Tell us where you are with your comic book writing project. Share the working premise, genre, intended readers, and approximate script length, along with any draft or artwork you already have. We’ll discuss what support you need and the information required for a relevant quote.</p>
 					</div>
 					<form action='/submitform' id="faram" method='POST'
                         onSubmit='javascript:document.charset="UTF-8"; return checkMandatory51982510000004090015()'

@@ -1,12 +1,63 @@
 @extends('components.layout')
 
-@section('title') {{'Arabic Translation Services | Bookora Publishing'}} @endsection
+@section('title') {{'Bookora Publishing’s Arabic Translation Services for Books'}} @endsection
+@section('description'){{'Want your book to reach Arabic readers? Bookora Publishing offers Arabic translation services. Share your manuscript and request a project quote today.'}}@endsection
 
 @section('canonical')
 <link rel="canonical" href="https://bookorapublishing.com/arabic-translation" />
-<meta name="title" content="Arabic Translation Services | Bookora Publishing">
-<meta name="description" content="Make your book accessible to Arabic readers with expert Arabic translation services from Bookora Publishing. Expand your readership with accurate, culturally relevant translations.">
+<meta name="title" content="Bookora Publishing’s Arabic Translation Services for Books">
 <meta name="keywords" content="english to arabic translation services, arabic translation services, Arabic Translation,">
+<style>
+    /* Arabic Translation page: layout support for the longer content */
+    .banner-content .main-banner-btn,
+    .ultimate-content .main-banner-btn {
+        padding: 0 !important;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 14px;
+    }
+    .banner-content .main-banner-btn a,
+    .ultimate-content .main-banner-btn a {
+        display: inline-block;
+        white-space: nowrap;
+        margin: 0;
+    }
+    .ultimate-content h3.sub-heading {
+        font-size: 24px;
+        font-weight: 700;
+        color: #17154c;
+        padding: 20px 0 8px;
+    }
+    .howdoes-contact h2 {
+        font-size: 35px;
+        font-weight: 700;
+        color: #17154c;
+        padding: 0 0 10px;
+    }
+    a.inline-link { color: #f89838; text-decoration: underline; }
+    a.inline-link:hover { color: #17154c; }
+    .processwe-bg .row > .col-md-4 { display: flex; }
+    .processwe-bg .process-cart { height: auto !important; width: 100%; }
+    .howdoes-disc p { height: auto !important; overflow: visible !important; }
+    /* CTA banner: keep text in the clear middle of the background, between the book images */
+    .cta-bg .cta-text h2,
+    .cta-bg .cta-text p {
+        max-width: 44vw;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .process-cart h3 { font-size: 25px; color: #000; font-weight: 700; }
+    @media (max-width: 991.98px) {
+        .ultimate-content h3.sub-heading { font-size: 21px; }
+        .howdoes-contact h2 { font-size: 28px; }
+        .cta-bg .cta-text h2,
+        .cta-bg .cta-text p { max-width: 52vw; }
+    }
+    @media (max-width: 576px) {
+        .cta-bg .cta-text h2,
+        .cta-bg .cta-text p { max-width: none; }
+    }
+</style>
 @endsection
 
 @section('content')
@@ -19,18 +70,15 @@
 			<div class="col-md-6  my-auto">
 				<div class="banner-content">
 					<h5  data-aos="fade-right" data-aos-duration="2000"> <img src="/assets/images/line-2.svg" class="img-fluid px-2" alt="Bookora Publishing">Arabic Translation</h5>
-					<h1>Featured Arabic Book Translators for Hire</h1>
+					<h1>Arabic Translation Services</h1>
 					<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-					<p>Have your book translated into Arabic, the language of poets, mystics, and scholars.</p>
+					<p>Your book has a voice of its own. When it reaches Arabic readers, the humor, emotion, and ideas should still feel like yours. Bookora Publishing’s Arabic translation services help authors and publishers bring English manuscripts to Arabic readers. We consider your genre, audience, and plans for the edition as we shape the translation. Select Request Quote to tell us about your book and the readers you want to reach.</p>
 					<div class="main-banner-btn ">
-	<div class="service-btn">
-	    <a href="javascript:;" class="top-btn-1" title="Live Chat" target="_self" onclick="setButtonURL();"> CHAT NOW</a>
-	</div>
 	<div class="contact-btn">
-		<a href="#" data-bs-toggle="modal" data-bs-target="#exampleModal"> GET A QUOTE</a>
+		<a href="#" data-bs-toggle="modal" data-bs-target="#exampleModal"> REQUEST QUOTE</a>
 	</div>
 	<div class="service-btn">
-		<a href="/contact"> CONTACT US </a>
+	    <a href="javascript:;" class="top-btn-1" title="Live Chat" target="_self" onclick="setButtonURL();"> LIVE CHAT</a>
 	</div>
 </div>		<div class="trust-pilots-link">
 					    <ul>
@@ -120,19 +168,19 @@ event.charCode < 91) || (event.charCode > 96 && event.charCode < 123)" required>
 	<div class="container">
 		<div class="row">
            <div class="main-heading col-md-12 text-center">
-                <h2 data-aos="zoom-in-up" data-aos-duration="1000">We Excel in Translating Your Work into All Varieties of Arabic</h2>
+                <h2 data-aos="zoom-in-up" data-aos-duration="1000">English to Arabic Translation Services for Books</h2>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-				<p>Whether your audience resides in North Africa or the Middle East, our translators can relay your story perfectly with your Arabic-speaking fanbase.</p>
+				<p>Start by telling us who will read the book. A novel for readers across several Arabic-speaking countries may call for Modern Standard Arabic in the narration. A story set in Cairo might also raise a question about how characters speak to each other. We’ll discuss whether regional expressions fit your readers and how much of that local flavor you want to carry into the edition.</p>
 			</div>
 			<div class="col-md-6  ultimate-main-img my-auto">
 				<img src="/assets/images/arabic-1.webp" class="img-fluid" alt="Bookora Publishing">
 			</div>
 			<div class="col-md-6 my-auto">
 				<div class="exceptional-content">
-					<h5  data-aos="fade-right" data-aos-duration="2000"> <img src="/assets/images/line-2.svg" class="img-fluid px-2" alt="Bookora Publishing">Expand Your Horizons</h5>
-					<h3>Masterful Arabic Translation Services</h3>
-					<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-					<p>Bookora Publishing offers professional Arabic Translation services that help writers broaden their reader-base by tens of millions. We understand that lingual translation goes above and beyond just swapping words senselessly. <br><br> That is why our translators thoroughly read your book to perfectly capture the essence of your work while acknowledging the cultural nuances and sensitivities to ascertain that your translated book does not feel untoward and incomprehensible at all. <br><br>That is why our translators thoroughly read your book to perfectly capture the essence of your work while acknowledging the cultural nuances and sensitivities to ascertain that your translated book does not feel untoward and incomprehensible at all.</p>
+					<p>The level of formality matters too. In a practical guide, it can make sense to address readers directly. A historical work may call for a more formal tone. A memoir may change pace and tone as the author moves between childhood memories and adult reflection. Share a few passages that capture the sound of your book. They give us a starting point for decisions that will carry across chapters. For a children’s book, tell us whether it’s meant for independent reading or for an adult to read aloud.</p>
+					<p>When choosing an Arabic translation company, share the word count, subject, and format you plan to publish. Tell us if the manuscript contains illustrations with captions, tables, or excerpts that require special treatment. A straightforward manuscript and a heavily illustrated book can call for different preparation and review. We use those details to discuss the work involved and what you want back.</p>
+					<p>Send the completed source file once your text is settled. If you use a style sheet, glossary, or preferred spelling for names, include it with your brief. Let us know if you plan to release the translation as a paperback, an ebook, or both. That helps us discuss whether you need translated text for a designer or a separate review of the Arabic layout.</p>
+					<p>If you’re still revising the source text, our <a href="/book-editing" class="inline-link">book editing services</a> can help you prepare the manuscript before translation. A settled draft gives everyone a single version to work from and makes review easier. Tell us about any changes you expect to make and flag the passages or terms you’d like to talk through before work begins.</p>
 				</div>
 				<div class="exceptional-icon-inner">
 	<div class="exceptional-icon row">
@@ -198,9 +246,9 @@ counter("count1", 0, 10 , 3000);
 	<div class="container">
 		<div class="row">
 			<div class="cta-text text-center">
-				<h2>Have a Story That’s Worth Telling?</h2>
+				<h2>Ready to Translate Your Book into Arabic?</h2>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-				<p>We write your story in a way that renders the readers utterly spellbound.</p>
+				<p>Planning a book translation into Arabic? Share the source language, word count, intended readers, and deadline. Use Live Chat, call us, or select Get Started to discuss your manuscript and request a quote.</p>
 				<div class=" cta-btn pt-3">
 					<div class="contact-btn">
 						<a href="javascript:;" class="top-btn-1" title="Live Chat" target="_self" onclick="setButtonURL();"> Live Chat</a>
@@ -223,35 +271,35 @@ counter("count1", 0, 10 , 3000);
     <div class="container">
         <div class="row">
             <div class="main-heading col-md-12 text-center py-3 col-md-9 mx-auto">
-                <h2  data-aos="zoom-in-up" data-aos-duration="1000">WHAT YOU GET WITH OUR WRITING SERVICE</h2>
+                <h2  data-aos="zoom-in-up" data-aos-duration="1000">What Our Professional Arabic Translation Services Cover</h2>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-                <p>Bookora Publishing is the unparalleled leader in writing services because we prioritize the quality of work and client satisfaction.</p>
+                <p>A clear brief helps you and your translator make choices about voice, terms, and how much context readers need. Here’s what to discuss as you plan the translation and prepare for review.</p>
 			</div>
             <div class="col-md-4">
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>01</h2>
-                    <h4>Experience</h4>
+                    <h3>Experience</h3>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>Our ghostwriters hold immense experience in working with esteemed authors and aspiring writers alike.</p>
+                    <p>A professional Arabic translator needs to know your genre and both languages. A picture book may depend on rhythm and short sentences. A business book may need precise terms that recur in every chapter. Those details help us match a translator to your manuscript.</p>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>02</h2>
-                    <h4>Availability</h4>
+                    <h3>Availability</h3>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>We are always just a phone call away from you. Have any queries? Contact Now.</p>
+                    <p>Tell us how you’d like to handle questions about meaning or tone. If you’re working with an editor or publisher, name the person who can make decisions. A clear point of contact helps the translator resolve ambiguous passages and carry approved choices into later chapters.</p>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>03</h2>
-                    <h4>Unlimited Revisions</h4>
+                    <h3>Translation Revisions</h3>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>You can ask us for revisions until you are completely satisfied. No questions asked.</p>
+                    <p>We’ll discuss which revisions are included and when to send feedback. You can point us to a passage where the tone or meaning needs another look. If you revise the English text after translation starts, share the changed sections so we can discuss the effect on scope.</p>
                 </div>
             </div>
 
@@ -259,27 +307,27 @@ counter("count1", 0, 10 , 3000);
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>04</h2>
-                    <h4>Research</h4>
+                    <h3>Research</h3>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>We do not begin working on your project without undergoing thorough research.</p>
+                    <p>A place name, historical reference, or bit of wordplay can need extra context. We’ll ask what the detail means in the book and consider how it will read in Arabic. Your notes can help when a reference has a specific meaning for the characters or setting.</p>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>05</h2>
-                    <h4>Ownership</h4>
+                    <h3>Translation Rights and Credit</h3>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>You always remain the rightful owner of the book and can use your own byline.</p>
+                    <p>We’ll go through the agreement with you to clarify who holds the translation rights and how you can use the Arabic text. Translator credit is part of that discussion. If a publisher is involved, share any instructions for the copyright page or credits. That gives us time to discuss the files and information your publishing team expects to receive.</p>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>06</h2>
-                    <h4>Trust</h4>
+                    <h3>Trust</h3>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>You can trust us with sensitive information as we are bound by a strict non-disclosure policy.</p>
+                    <p>We treat unpublished manuscripts and project materials as confidential under our non-disclosure policy. Tell us about any specific handling requirements when you request a quote. We can discuss who needs access to drafts or supporting files and how you want those materials shared during review.</p>
                 </div>
             </div>
         </div>
@@ -291,9 +339,13 @@ counter("count1", 0, 10 , 3000);
 		<div class="row">
 			<div class="col-md-6 my-auto">
 				<div class="ultimate-content">
-					<h2>We Ensure That Nothing Gets <strong>‘Lost in Translation’</strong></h2>
+					<h2>Arabic Book Translation That Keeps Your Voice</h2>
 					<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-					<p>Translating a book from one language to another is often disastrous as the words get deprived of emotions. Oftentimes, translators fail to capture the implied meaning of a phrase and turn it into a bland sentence that seems completely out of place. <br><br>At Bookora Publishing, our translators hold advanced qualifications in both English and French languages. In addition to that, they have years of experience in translating bestsellers of all genres into different varieties of Arabic including Standard, Maghreb, and Egyptian. They effectively utilize that experience to capture the essence of the book to ensure that nothing gets lost in translation. They also acknowledge the cultural nuances & sensitivities and translate proverbs, idioms, and other common phrases for maximum accuracy, complete relatability, and seamless readability for all your Arabic-speaking fans. <br><br>We possess the power to unlock an entirely new fanbase for you. Contact Bookora Publishing now to get your book translated into Arabic by our experts and begin your journey towards international success.</p>
+					<p>In Arabic literary translation, the way a sentence moves can matter as much as the information it carries. A quick line of dialogue may need to stay quick to land a joke. A narrator who leaves something unsaid may need the same room for the reader to infer it. We look at each choice in the context of the scene and the voice you’ve built across the book.</p>
+					<p>Idioms deserve the same attention. A phrase a character repeats could signal affection in one chapter and annoyance in another. The translator considers what the phrase does on each occasion and how an Arabic reader is likely to hear it. If its wording matters to a later scene, point that out in your notes so we can preserve the connection.</p>
+					<p>For nonfiction, recurring terms help readers connect ideas as they progress through the book. A guide might introduce a concept in an early chapter, use it in a diagram, and return to it in a checklist. Share your glossary or tell us which terms require special care. We can agree on how to handle headings, references, and labels so the edition reads consistently.</p>
+					<p>You may also need Arabic document translation services for materials that accompany the book. A retailer description needs to convey what the book is about within the space available. Jacket copy may have to fit a fixed panel, and an author bio may need versions of different lengths. Tell us which materials you want to include so we can confirm the files and scope for your project.</p>
+					<p>Where the manuscript and supporting materials share names, titles, or series terms, list those items in the brief. This helps us align how they appear in the book and in the places readers discover it. Have an earlier volume in Arabic? Send it along so we can check the spellings and terms already used in the series. When you request a quote, tell us whether your publisher needs a specific file format or a separate document for each item.</p>
             
 					<div class="main-banner-btn col-md-11">
 						<div class="service-btn">
@@ -313,65 +365,65 @@ counter("count1", 0, 10 , 3000);
 </section>
 <!-- Ultimate End -->
 <!-- Testimonial Start -->
-<x-testimonials></x-testimonials><!-- Testimonial End -->
+<x-testimonials heading="Bookora Publishing Client Reviews" :intro="new \Illuminate\Support\HtmlString('Read our <a href=\'/testimonials\' class=\'inline-link\'>client testimonials</a> for accounts from authors who worked with Bookora Publishing. They describe how we kept in touch and what support they received during their projects.')"></x-testimonials><!-- Testimonial End -->
 <!-- How Does It Work Start -->
 <section class="howdoes-bg">
 	<div class="container">
 		<div class="row">
 			<div class="col-md-8 mx-auto howdoes-header text-center">
-				<h2 data-aos="zoom-in-up" data-aos-duration="1000">We Make Writing Simpler </h2>
+				<h2 data-aos="zoom-in-up" data-aos-duration="1000">From Manuscript to Arabic Translation</h2>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-				<p>Bookora Publishing offers writing services that accompany you at every stage of your journey, from ghostwriting, formatting, and cover designs, to marketing and publishing. Give us a call now to embark on your journey towards success.</p>
+				<p>Send your manuscript with a note about who it’s for and when you need the translation back. Before we start, we’ll agree on what to translate and how you’ll review it. The word count, subject, and any layout needs help us prepare a quote and plan the handoff with you.</p>
 			</div>
 			<div class="col-md-6 pt-5">
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num" data-aos="fade-right"  data-aos-duration="1000"><span>1</span></div>
 					<div class="col howdoes-disc-content">
-						<h3 data-aos="fade-right">Briefing</h3>
-						<p>Fill in a few important details about your book and let our project manager guide you from that moment forward.</p>
+						<h3 data-aos="fade-right">Share Your Manuscript</h3>
+						<p>Send the source file or let us know when it will be ready. Tell us the source language, genre, word count, intended readers, and deadline. Include any style notes or special requirements for passages, captions, or other materials you want us to review.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num"  data-aos="fade-right"  data-aos-duration="2000"><span>2</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>Selection and Research</h3>
-						<p>Our strategists select the perfect ghost-writer for your project. The selected writer then delves into extensive research and crafts an outline for your work.</p>
+						<h3>Choose the Style and Key Terms</h3>
+						<p>We’ll talk through which variety of Arabic suits your readers and how formal the writing should sound. Tell us how you prefer to spell names and share any terms your publisher already uses. We can agree on how to record those choices so they guide the translation from chapter to chapter.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num"  data-aos="fade-right"  data-aos-duration="3000"><span>3</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>First Chapter Approval</h3>
-						<p>The writer pens down the first chapter with the hope of captivating the readers to yearn for more. </p>
+						<h3>Translate the Manuscript</h3>
+						<p>The translator works through the agreed text and flags questions that need your input. A line might refer to an earlier scene, or a term might carry a meaning specific to your subject. We’ll share the relevant context so you can make an informed choice.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num"  data-aos="fade-right"  data-aos-duration="4000"><span>4</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>Editing and Proofreading</h3>
-						<p>As the writer is crafting your masterpiece, our editors are invested in scrutinizing your book for a critical review.</p>
+						<h3>Review and Revise</h3>
+						<p>We’ll explain when you can review the translation and how to send feedback. If a passage needs a change, point to the source and explain the effect you want. The agreed language review and revision rounds help resolve those choices before delivery.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num"  data-aos="fade-right"  data-aos-duration="5000"><span>5</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>Formatting</h3>
-						<p>Once the manuscript is completed and approved by you, it is formatted to publishing standards. The book also gets a distinct look with an artistic cover, elegant font selection, and miscellaneous fine touches.</p>
+						<h3>Check the Layout</h3>
+						<p>When formatting is in scope, plan for right-to-left text and check how punctuation, numbers, and words in another script appear on the page. If you need layout support, ask which <a href="/book-formatting" class="inline-link">book formatting services</a> can be included for your planned print or ebook edition.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num" data-aos="fade-right"  data-aos-duration="6000"><span>6</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>Publishing and Marketing</h3>
-						<p>After a few finishing touches, your book becomes ready to be published. A customized marketing plan is also developed.</p>
+						<h3>Deliver the Translation Files</h3>
+						<p>We’ll confirm the files you’ll receive and what your publisher or designer needs next. If you’re planning a release, ask how our Arabic publishing translation services can support the edition. Our <a href="/book-publishing" class="inline-link">book publishing services</a> team can discuss any additional help you want.</p>
 					</div>
 				</div>
 			</div>
 			<div class="col-md-6 my-auto">
 				<div class="howdoes-contact text-center">
 					<div class="col-md-9 mx-auto py-3">
-						<h3>CONTACT US</h3>
-						<p>We are an internationally recognized ghostwriting, editing, and publishing agency.</p>
+						<h2>Get a Quote for Arabic Translation</h2>
+						<p>Share your source language, word count, intended readers, and deadline. Select Send Message for a quote on our Arabic translation services.</p>
 					</div>
 					<form action='/submitform' id="faram" method='POST'
                         onSubmit='javascript:document.charset="UTF-8"; return checkMandatory51982510000004090015()'

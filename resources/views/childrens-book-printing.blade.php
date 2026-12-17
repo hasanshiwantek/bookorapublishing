@@ -1,6 +1,6 @@
 @extends('components.layout')
 
-@section('title') {{'Children's Book Printing | Kids Book Printing | Bookora Publishing'}} @endsection
+@section('title') {{'Children\'s Book Printing | Kids Book Printing | Bookora Publishing'}} @endsection
 
 @section('canonical')
 <link rel="canonical" href="https://bookorapublishing.com/childrens-book-printing" />

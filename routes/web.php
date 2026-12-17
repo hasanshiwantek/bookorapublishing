@@ -20,7 +20,19 @@ use App\Http\Controllers\StripeWebhookController;
 */
 
 Route::get('/', function () {
-    return view('index');
+    // Book store covers shown on the homepage. If the database is unavailable,
+    // the homepage still loads, just without the covers.
+    try {
+        $books = \App\Models\Book::where('publish_status', 'published')
+            ->latest('published_date')
+            ->take(12)
+            ->get();
+    } catch (\Throwable $e) {
+        report($e);
+        $books = collect();
+    }
+
+    return view('index', compact('books'));
 });
 
 Route::get('/blog', [BlogController::class, 'index'])

@@ -1,12 +1,55 @@
 @extends('components.layout')
 
-@section('title') {{'Book Marketing Services | Bookora Publishing'}} @endsection
+@section('title') {{'Book Marketing Services for Authors | Bookora Publishing'}} @endsection
+@section('description'){{'Bookora Publishing’s book marketing services cover new and existing books. Ask about outreach, social campaigns, and author websites. Request a quote.'}}@endsection
 
 @section('canonical')
 <link rel="canonical" href="https://bookorapublishing.com/book-marketing" />
-<meta name="title" content="Book Marketing Services | Bookora Publishing">
-<meta name="description" content="Discover professional book marketing services from Bookora Publishing. We create strategic marketing solutions to boost your book’s reach and visibility.">
+<meta name="title" content="Book Marketing Services for Authors | Bookora Publishing">
 <meta name="keywords" content="book marketing, book marketing services">
+<style>
+    /* Book Marketing page: layout support for the longer content */
+    .banner-content .main-banner-btn,
+    .ultimate-content .main-banner-btn {
+        padding: 0 !important;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 14px;
+    }
+    .banner-content .main-banner-btn a,
+    .ultimate-content .main-banner-btn a {
+        display: inline-block;
+        white-space: nowrap;
+        margin: 0;
+    }
+    .howdoes-contact h2 {
+        font-size: 35px;
+        font-weight: 700;
+        color: #17154c;
+        padding: 0 0 10px;
+    }
+    a.inline-link { color: #f89838; text-decoration: underline; }
+    a.inline-link:hover { color: #17154c; }
+    .processwe-bg .row > .col-md-4 { display: flex; }
+    .processwe-bg .process-cart { height: auto !important; width: 100%; }
+    .howdoes-disc p { height: auto !important; overflow: visible !important; }
+    /* CTA banner: keep text in the clear middle of the background, between the book images */
+    .cta-bg .cta-text h2,
+    .cta-bg .cta-text p {
+        max-width: 44vw;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    @media (max-width: 991.98px) {
+        .howdoes-contact h2 { font-size: 28px; }
+        .cta-bg .cta-text h2,
+        .cta-bg .cta-text p { max-width: 52vw; }
+    }
+    @media (max-width: 576px) {
+        .cta-bg .cta-text h2,
+        .cta-bg .cta-text p { max-width: none; }
+    }
+</style>
 @endsection
 
 @section('content')
@@ -19,9 +62,9 @@
 			<div class="col-md-6 my-auto">
 				<div class="banner-content">
 					<h5  data-aos="fade-right" data-aos-duration="2000"> <img src="/assets/images/line-2.svg" class="img-fluid px-2" alt="Bookora Publishing">Book Marketing</h5>
-					<h1>Experienced Book Marketers to launch your book like a pro</h1>
+					<h1>Book Marketing Services for Authors</h1>
 					<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-					<p>Select the book marketers that create robust launching strategies to help your book achieve the prominence it deserves.</p>
+					<p>You have a release date on the calendar. What needs to happen before readers can buy the book? Or maybe the book has been out for months, and the people you wrote it for still haven’t found it. Bookora Publishing offers book marketing services for both stages. A campaign has to reach readers of your genre and fit the time and budget you have. Release week might call for social posts timed to the launch. For a book that’s already on sale, we can look for a fresh reason to bring it to readers’ attention. When you request a quote, note whether the book is still to come or already on sale.</p>
 
 					<div class="main-banner-btn ">
 	<div class="service-btn">
@@ -121,9 +164,9 @@ event.charCode < 91) || (event.charCode > 96 && event.charCode < 123)" required>
 	<div class="container">
 		<div class="row">
            <div class="main-heading col-md-12 text-center">
-                <h2 data-aos="zoom-in-up" data-aos-duration="1000">A Team of Exceptional Book Marketers</h2>
+                <h2 data-aos="zoom-in-up" data-aos-duration="1000">How a Book Marketing Agency Chooses Where to Start</h2>
                 <br>
-                <p>Our marketers have successfully launched several books into the mainstream who have consequently featured in various books and magazines.</p>
+                <p>For the first book in a series, look for readers who already know the genre. What would make them pick up this book? If you’ve published several titles, you have another option. Show readers how the next title connects to the one they know. A nonfiction author could look at podcasts that already cover the subject. Their listeners may be looking for the kind of help the book offers.</p>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
 			</div>
 			<div class="col-md-6 ultimate-main-img my-auto">
@@ -131,10 +174,8 @@ event.charCode < 91) || (event.charCode > 96 && event.charCode < 123)" required>
 			</div>
 			<div class="col-md-6 my-auto">
 				<div class="exceptional-content">
-					<h5  data-aos="fade-right" data-aos-duration="2000"> <img src="/assets/images/line-2.svg" class="img-fluid px-2" alt="Bookora Publishing">Launch Your Book Like A Pro</h5>
-					<h3>Comprehensive Book Marketing Services</h3>
-					<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-					<p>Our Book Marketers construct comprehensive marketing campaigns that include book reviews, interview sessions, press release writing, social media campaigns, author’s website design and development, and more. <br><br> Our marketers have been successful in the field of writing because they have developed a specialized approach that’s praised for its effectiveness. In addition to that, we incorporate various tools and technologies in the field of marketing to give you quality work that’s unrivaled in the whole industry.</p>
+					<p>A few lines about the book and its intended readers will help us get oriented. For a forthcoming title, we’ll need the release date. For one already on sale, send the listing. Let us know whether the cover art, author bio, or website is ready to use. Point us to any places you know readers discuss books like yours. That tells us which channels to consider and what we’d need from you for each one.</p>
+					<p>Compare the work each book marketing company would take on. A few social posts take a different brief from press-release writing and interview outreach. A useful quote tells you who supplies images, who approves the copy, and what the team will do once it’s approved. If a proposed channel involves paid placements, ask how the spending would be handled. That way, you can compare the work you’d be paying for.</p>
 				</div>
 				<div class="exceptional-icon-inner">
 	<div class="exceptional-icon row">
@@ -200,9 +241,9 @@ counter("count1", 0, 10 , 3000);
 	<div class="container">
 		<div class="row">
 			<div class="cta-text text-center">
-				<h2>Have a Story That’s Worth Telling?</h2>
+				<h2>Tell Us What You Want to Promote</h2>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-				<p>We write your story in a way that renders the readers utterly spellbound.</p>
+				<p>You might be weighing up a plan from a book marketing consultant or coming to promotion for the first time. Either way, tell us the genre, when the book comes out or whether it’s already live, and one thing you want the campaign to accomplish.</p>
 				<div class=" cta-btn pt-3">
 					<div class="contact-btn">
 						<a href="javascript:;" class="top-btn-1" title="Live Chat" target="_self" onclick="setButtonURL();"> Live Chat</a>
@@ -225,9 +266,9 @@ counter("count1", 0, 10 , 3000);
     <div class="container">
         <div class="row">
             <div class="main-heading col-md-12 text-center py-3 col-md-9 mx-auto">
-                <h2  data-aos="zoom-in-up" data-aos-duration="1000">WHAT YOU GET WITH OUR WRITING SERVICE</h2>
+                <h2  data-aos="zoom-in-up" data-aos-duration="1000">What Our Professional Book Marketing Services Include</h2>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-                <p>Bookora Publishing is the unparalleled leader in writing services because we prioritize the quality of work and client satisfaction.</p>
+                <p>Before agreeing to a campaign, find out how the team will use your material, when you’ll see the work, and who will handle the parts that need your approval.</p>
 			</div>
             <div class="col-md-4">
                 <div class="process-cart">
@@ -235,7 +276,7 @@ counter("count1", 0, 10 , 3000);
                     <h2>01</h2>
                     <h4>Experience</h4>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>Our ghostwriters hold immense experience in working with esteemed authors and aspiring writers alike.</p>
+                    <p>Ask our book marketing experts how they’d approach a book like yours. A campaign for a debut novel might start with a short excerpt that gives readers a taste of the story. For nonfiction, the author’s expertise might be the stronger introduction.</p>
                 </div>
             </div>
             <div class="col-md-4">
@@ -244,7 +285,7 @@ counter("count1", 0, 10 , 3000);
                     <h2>02</h2>
                     <h4>Availability</h4>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>We are always just a phone call away from you. Have any queries? Contact Now.</p>
+                    <p>A release date can shift after posts have been drafted. Ask who should receive updates like that and where to send them. The person working on the campaign needs the current details, especially when dates appear in several pieces of copy.</p>
                 </div>
             </div>
             <div class="col-md-4">
@@ -253,7 +294,7 @@ counter("count1", 0, 10 , 3000);
                     <h2>03</h2>
                     <h4>Unlimited Revisions</h4>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>You can ask us for revisions until you are completely satisfied. No questions asked.</p>
+                    <p>When you review campaign materials, mark the line that needs work and explain what feels wrong. A post may give away too much of the plot or sound unlike you. Review the revision terms for those materials when you agree on the scope.</p>
                 </div>
             </div>
 
@@ -263,7 +304,7 @@ counter("count1", 0, 10 , 3000);
                     <h2>04</h2>
                     <h4>Research</h4>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>We do not begin working on your project without undergoing thorough research.</p>
+                    <p>We look at the subject, the genre, and what might lead someone to try the book. That helps us choose where to put the effort. A channel is useful when it gives you a way to reach the readers you have in mind.</p>
                 </div>
             </div>
             <div class="col-md-4">
@@ -272,7 +313,7 @@ counter("count1", 0, 10 , 3000);
                     <h2>05</h2>
                     <h4>Ownership</h4>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>You always remain the rightful owner of the book and can use your own byline.</p>
+                    <p>Review the agreement for the rights you’ll have in campaign materials and who will have access to any accounts used. When you agree on the scope, mention any plans to reuse the copy or artwork later. Check whether the licenses for those materials cover that use.</p>
                 </div>
             </div>
             <div class="col-md-4">
@@ -281,7 +322,7 @@ counter("count1", 0, 10 , 3000);
                     <h2>06</h2>
                     <h4>Trust</h4>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>You can trust us with sensitive information as we are bound by a strict non-disclosure policy.</p>
+                    <p>Begin with the details you’re ready to share. An unpublished excerpt can help us understand the book, and a release date you’re keeping private can help us think about timing. Before you send either, ask how we’ll handle it.</p>
                 </div>
             </div>
         </div>
@@ -294,9 +335,14 @@ counter("count1", 0, 10 , 3000);
 			<div class="col-md-6 my-auto">
 				<div class="ultimate-content">
 					<!-- <h5><img src="/assets/images/line-2.svg" class="img-fluid px-2" alt="Bookora Publishing">Our troupe of diversified songwriters encompasses virtually every genre of music. </h5> -->
-					<h2>Book Marketing That Makes Your Book Stand Out</h2>
+					<h2>Book Promotion Services for New and Existing Titles</h2>
 					<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-					<p>Launching a successful book marketing campaign requires excellent teamwork, comprehensive planning, and timely execution. The marketers at Bookora Publishing have the required expertise and professionalism to plan your book’s launching strategies and execute marketing campaigns with perfection. <br><br>We have worked with several bestselling authors and aspiring writers alike to ensure that their book reaches the prominence it deserves. Contact us now to ensure that your book becomes a scintillating success.</p>
+					<p>Plan around the book’s release. If you’re preparing for launch, start with the release date and what readers will be able to do before then. If there’s a preorder link, campaign copy can direct people to it. If the listing goes live on release day, the plan needs to account for that. Authors still arranging the release can discuss <a href="/book-publishing" class="inline-link">book publishing</a> alongside promotion so the dates and links line up.</p>
+					<p>An existing title gives you a different starting point. You may have reader feedback that shows which part of the book resonates, or a new title that gives you a reason to introduce an earlier one. A book promotion company can help you choose which existing materials to use. For instance, ask how the team would build on feedback you’ve already collected. Find that work in the quote and see what else the budget would need to cover.</p>
+					<p>Give interested readers somewhere to go. Our online book marketing services can include a social campaign or help with an author website. For a novel, a few lines of the story can give readers a feel for the writing. A post about a guide to growing herbs might start with a question the book answers, like what will grow on a shaded windowsill. Put the link where readers can find it once they’re ready to take a closer look. That might be the retailer listing or a page with a synopsis, author bio, and links to buy the book.</p>
+					<p>If your website needs work, our <a href="/author-website-design" class="inline-link">author website design</a> service is something we can discuss as part of the planning conversation. You might also want a <a href="/book-trailer" class="inline-link">book trailer</a> if a short video would help introduce the story. Decide where the trailer would run and what you’d like people to do after they watch it. Check which assets and channels your quote covers. Ask about separate charges for extra production or paid placement.</p>
+					<p>Give each recipient something they can use. A press release gives a journalist the facts of a launch and a reason the book might matter to their readers. The useful angle may be the author’s connection to the subject or the question the book explores. Give the host a short bio and a couple of subjects you could discuss on air. Keep the cover image and a brief description available if anyone asks for them. If the plan includes book review support, confirm what the team needs from you and how it will approach reviewers.</p>
+					<p>A quote can cover writing the pitch, finding people whose audiences might care about the book, and contacting them. The journalist decides whether there’s a story, and the host decides whether there’s an interview. Reviewers make their own decisions about reading the book, reviewing it, and what they say. Use the quote to check which outreach and follow-up tasks are part of the work.</p>
 					
 					<div class="main-banner-btn col-md-11">
 						<div class="service-btn">
@@ -316,65 +362,65 @@ counter("count1", 0, 10 , 3000);
 </section>
 <!-- Ultimate End -->
 <!-- Testimonial Start -->
-<x-testimonials></x-testimonials><!-- Testimonial End -->
+<x-testimonials heading="What Our Clients Say" :intro="new \Illuminate\Support\HtmlString('Read our <a href=\'/testimonials\' class=\'inline-link\'>client testimonials</a> for authors’ accounts of working with Bookora Publishing, including how they shared feedback and how the team kept them updated.')"></x-testimonials><!-- Testimonial End -->
 <!-- How Does It Work Start -->
 <section class="howdoes-bg">
 	<div class="container">
 		<div class="row">
 			<div class="col-md-8 mx-auto howdoes-header text-center">
-				<h2 data-aos="zoom-in-up" data-aos-duration="1000">We Make Writing Simpler </h2>
+				<h2 data-aos="zoom-in-up" data-aos-duration="1000">How We Plan and Run Your Campaign</h2>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-				<p>Bookora Publishing offers writing services that accompany you at every stage of your journey, from ghostwriting, formatting, and cover designs, to marketing and publishing. Give us a call now to embark on your journey towards success.</p>
+				<p>Before hiring a book marketing firm, get clear on which work the team will take on and which decisions come back to you. Before we start, we discuss the goal, schedule, and materials. We also agree on what you’ll review and which updates are part of your campaign.</p>
 			</div>
 			<div class="col-md-6 pt-5">
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num" data-aos="fade-right"  data-aos-duration="1000"><span>1</span></div>
 					<div class="col howdoes-disc-content">
-						<h3 data-aos="fade-right">Briefing</h3>
-						<p>Fill in a few important details about your book and let our project manager guide you from that moment forward.</p>
+						<h3 data-aos="fade-right">Campaign Brief</h3>
+						<p>A brief can be short. Start with what you want the campaign to accomplish, then add the title, genre, and a few lines about the book. Include the release date or the live listing. Let us know what you’ve tried before and which materials, links, or accounts you already have.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num"  data-aos="fade-right"  data-aos-duration="2000"><span>2</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>Selection and Research</h3>
-						<p>Our strategists select the perfect ghost-writer for your project. The selected writer then delves into extensive research and crafts an outline for your work.</p>
+						<h3>Reader and Channel Research</h3>
+						<p>We look for readers who’d be drawn to the book and where they hear about new titles. Mention any audience you already reach or community that knows your work. That can help us narrow down the places worth trying.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num"  data-aos="fade-right"  data-aos-duration="3000"><span>3</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>First Chapter Approval</h3>
-						<p>The writer pens down the first chapter with the hope of captivating the readers to yearn for more. </p>
+						<h3>Campaign Plan</h3>
+						<p>Review the proposed scope with us. With a launch on the calendar, work back from the day readers can buy the book. For a title already on sale, the key date might follow from whatever gives you a reason to promote it again. Check the schedule, who handles each task, and which costs are separate.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num"  data-aos="fade-right"  data-aos-duration="4000"><span>4</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>Editing and Proofreading</h3>
-						<p>As the writer is crafting your masterpiece, our editors are invested in scrutinizing your book for a critical review.</p>
+						<h3>Materials and Approval</h3>
+						<p>We send you the materials we’ve agreed to prepare. Use the release plan and the book to check what’s on the page. Try the links, check the dates, and flag any details that are off. Read the post or release for voice, too. Mark anything that doesn’t sound like you before you approve it.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num"  data-aos="fade-right"  data-aos-duration="5000"><span>5</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>Formatting</h3>
-						<p>Once the manuscript is completed and approved by you, it is formatted to publishing standards. The book also gets a distinct look with an artistic cover, elegant font selection, and miscellaneous fine touches.</p>
+						<h3>Campaign Launch</h3>
+						<p>Once you sign off, we follow the campaign plan. The first item might be a scheduled post or a round of outreach. A change to your release date or retailer link can affect work that’s already lined up, so send us the new details when you have them.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num" data-aos="fade-right"  data-aos-duration="6000"><span>6</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>Publishing and Marketing</h3>
-						<p>After a few finishing touches, your book becomes ready to be published. A customized marketing plan is also developed.</p>
+						<h3>Progress Review</h3>
+						<p>Agree on when you’ll hear from us and what the updates cover. That could include which posts went live, who received outreach, or engagement figures when they’re available. The review gives you a chance to decide what you’d repeat and what you’d try differently next time.</p>
 					</div>
 				</div>
 			</div>
 			<div class="col-md-6 my-auto">
 				<div class="howdoes-contact text-center">
 					<div class="col-md-9 mx-auto py-3">
-						<h3>CONTACT US</h3>
-						<p>We are an internationally recognized ghostwriting, editing, and publishing agency.</p>
+						<h2>Request a Book Marketing Quote</h2>
+						<p>Start with the title and genre, then add the planned release date or the link readers can use now. Give us one goal you want to work toward. We’ll discuss the scope.</p>
 					</div>
 					<form action='/submitform' id="faram" method='POST'
                         onSubmit='javascript:document.charset="UTF-8"; return checkMandatory51982510000004090015()'

@@ -349,8 +349,7 @@
         const backgroundVideo = document.querySelector('.video-bg');
 
         if (!mainVideo || !backgroundVideo) {
-            console.error('Video elements not found');
-            return;
+            return; // old vertical layout not on the page
         }
 
         mainVideo.addEventListener('play', function () {
@@ -394,6 +393,108 @@
         });
     });
     </script>
+
+<!-- Styles + script for the NEW horizontal auto-scrolling video testimonials -->
+<style>
+    .hs-testimonials { padding: 40px 0 10px; }
+    .hs-viewport {
+        overflow: hidden;
+        position: relative;
+        -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 24px, #000 calc(100% - 24px), transparent 100%);
+                mask-image: linear-gradient(90deg, transparent 0, #000 24px, #000 calc(100% - 24px), transparent 100%);
+    }
+    .hs-track {
+        display: flex;
+        gap: 24px;
+        width: max-content;
+        padding: 10px 24px 20px 0; /* right padding = gap, so the loop has no jump */
+        animation: hs-move-right var(--hs-duration, 60s) linear infinite;
+    }
+    /* Pause while hovering, or while a video is playing */
+    .hs-viewport:hover .hs-track,
+    .hs-viewport.is-playing .hs-track { animation-play-state: paused; }
+    /* Left-to-right: start shifted left by one full set of cards, move to 0 */
+    @keyframes hs-move-right {
+        from { transform: translateX(-50%); }
+        to   { transform: translateX(0); }
+    }
+    /* Two cards fill the row (width set by the script); one card on phones */
+    .hs-card {
+        flex: 0 0 var(--hs-card-w, 48%);
+        background: #fff;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 0 15px #00000017;
+        border: 1px solid #7070704d;
+        display: flex;
+        flex-direction: row;
+    }
+    .hs-media { background: #222; flex: 0 0 45%; aspect-ratio: 4 / 5; }
+    .hs-media video { display: block; width: 100%; height: 100%; object-fit: contain; background: #222; }
+    .hs-body { flex: 1 1 auto; padding: 26px 26px 26px; text-align: left; display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+    .hs-quote img { max-width: 34px; margin-bottom: 12px; }
+    .hs-title { font-size: 19px; line-height: 1.3; font-weight: 800; color: #011f52; margin: 0; }
+    .hs-rule { width: 100%; height: 2px; background: #f89838; margin: 14px 0 12px; }
+    .hs-copy {
+        font-size: 14px; line-height: 1.7; color: #011f52; margin: 0;
+        display: -webkit-box; -webkit-line-clamp: 7; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    @media (max-width: 991.98px) {
+        .hs-title { font-size: 17px; }
+        .hs-body { padding: 20px; }
+    }
+    @media (max-width: 767.98px) {
+        .hs-card { flex-direction: column; }
+        .hs-media { flex-basis: auto; }
+    }
+    /* Visitors who turn off animations can scroll the row by hand instead */
+    @media (prefers-reduced-motion: reduce) {
+        .hs-track { animation: none; }
+        .hs-viewport { overflow-x: auto; }
+    }
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    var viewport = document.querySelector('.hs-viewport');
+    var track = document.querySelector('.hs-track');
+    if (!viewport || !track) return;
+
+    // Duplicate the cards once so the loop is seamless
+    Array.prototype.slice.call(track.children).forEach(function (card) {
+        var clone = card.cloneNode(true);
+        clone.setAttribute('aria-hidden', 'true');
+        track.appendChild(clone);
+    });
+
+    // Card width: 2 cards fill the row on tablet/desktop, 1 card on phones
+    function sizeCards() {
+        var gap = 24;
+        var perView = window.innerWidth < 768 ? 1 : 2;
+        var w = (viewport.clientWidth - gap * (perView - 1)) / perView;
+        track.style.setProperty('--hs-card-w', w + 'px');
+        // Speed: about 45px per second whatever the number of cards
+        var setWidth = (w + gap) * (track.children.length / 2);
+        track.style.setProperty('--hs-duration', Math.max(30, Math.round(setWidth / 45)) + 's');
+    }
+    sizeCards();
+    window.addEventListener('resize', sizeCards);
+
+    // Only one video plays at a time; the row stops moving while one plays
+    var videos = track.querySelectorAll('.hs-video');
+    function updatePlaying() {
+        var anyPlaying = Array.prototype.some.call(videos, function (v) { return !v.paused && !v.ended; });
+        viewport.classList.toggle('is-playing', anyPlaying);
+    }
+    videos.forEach(function (video) {
+        video.addEventListener('play', function () {
+            videos.forEach(function (other) { if (other !== video && !other.paused) other.pause(); });
+            updatePlaying();
+        });
+        video.addEventListener('pause', updatePlaying);
+        video.addEventListener('ended', updatePlaying);
+    });
+});
+</script>
 @endsection
 
 @section('content')
@@ -470,6 +571,15 @@
                 <img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
                 <p>We have been delivering top-notch services to our clients, which has established us as one of the most trusted book writing, publishing and marketing company in the eyes of every author out there!</p>
             </div>
+            {{--
+                ===== OLD LAYOUT: vertical video testimonials (one large row per video) =====
+                To switch back to this layout:
+                  1. Delete the Blade comment opener on the line just below this note,
+                     and the matching comment closer on the line right after the closing main tag.
+                  2. Comment out the NEW HORIZONTAL LAYOUT block that follows it
+                     (wrap it in a Blade comment, or an HTML comment).
+            --}}
+            {{--
             <main class="testimonial-wrapper">
 
                 <!-- First section: video + content -->
@@ -838,6 +948,116 @@
                 </section>
 
             </main>
+            --}}
+
+            <!-- ===== NEW LAYOUT: horizontal auto-scrolling video testimonials =====
+                 To go back to the old vertical layout, comment out this whole block
+                 (down to "END NEW LAYOUT") and uncomment the OLD LAYOUT block above. -->
+            <div class="col-12 hs-testimonials">
+                <div class="hs-viewport">
+                    <div class="hs-track">
+                        <div class="hs-card">
+                            <div class="hs-media">
+                                <video class="hs-video" controls controlsList="nodownload" preload="none" playsinline poster="/assets/images/thumbnails/testimonial-3.png">
+                                    <source src="/assets/testimonials/testimonial-3.mp4" type="video/mp4">
+                                    Your browser does not support HTML5 video.
+                                </video>
+                            </div>
+                            <div class="hs-body">
+                                <div class="hs-quote"><img src="/assets/images/commas.png" alt=""></div>
+                                <h3 class="hs-title">How Bookora Publishing Turned My Manuscript Into a Best-Seller</h3>
+                                <div class="hs-rule"></div>
+                                <p class="hs-copy">Working with Bookora Publishing was a transformative experience. From refining the manuscript to launch, their dedicated editorial and marketing team supported me at every step—turning my book into a true reader favorite. I couldn’t have asked for a more professional, caring, and results-driven partner.</p>
+                            </div>
+                        </div>
+                        <div class="hs-card">
+                            <div class="hs-media">
+                                <video class="hs-video" controls controlsList="nodownload" preload="none" playsinline poster="/assets/images/thumbnails/testimonial-4.png">
+                                    <source src="/assets/testimonials/testimonial-4.mp4" type="video/mp4">
+                                    Your browser does not support HTML5 video.
+                                </video>
+                            </div>
+                            <div class="hs-body">
+                                <div class="hs-quote"><img src="/assets/images/commas.png" alt=""></div>
+                                <h3 class="hs-title">A heartfelt thank you to Bookora Publishing</h3>
+                                <div class="hs-rule"></div>
+                                <p class="hs-copy">for making my dream of becoming a published author a reality.</p>
+                            </div>
+                        </div>
+                        <div class="hs-card">
+                            <div class="hs-media">
+                                <video class="hs-video" controls controlsList="nodownload" preload="none" playsinline poster="/assets/images/thumbnails/testimonial-2.png">
+                                    <source src="/assets/testimonials/testimonial-2.mp4" type="video/mp4">
+                                    Your browser does not support HTML5 video.
+                                </video>
+                            </div>
+                            <div class="hs-body">
+                                <div class="hs-quote"><img src="/assets/images/commas.png" alt=""></div>
+                                <h3 class="hs-title">I would like to thank bookora publishing</h3>
+                                <div class="hs-rule"></div>
+                                <p class="hs-copy">I would like to thank bookora publishing, especially Ronnie Adams. They have made it possible</p>
+                            </div>
+                        </div>
+                        <div class="hs-card">
+                            <div class="hs-media">
+                                <video class="hs-video" controls controlsList="nodownload" preload="none" playsinline poster="/assets/images/thumbnails/testimonial-1-2.png">
+                                    <source src="/assets/testimonials/testimonial-1-2.mp4" type="video/mp4">
+                                    Your browser does not support HTML5 video.
+                                </video>
+                            </div>
+                            <div class="hs-body">
+                                <div class="hs-quote"><img src="/assets/images/commas.png" alt=""></div>
+                                <h3 class="hs-title">How Bookora Publishing Turned My Manuscript Into a Best-Seller</h3>
+                                <div class="hs-rule"></div>
+                                <p class="hs-copy">Working with Bookora Publishing was a transformative experience. From refining the manuscript to launch, their dedicated editorial and marketing team supported me at every step—turning my book into a true reader favorite. I couldn’t have asked for a more professional, caring, and results-driven partner.</p>
+                            </div>
+                        </div>
+                        <div class="hs-card">
+                            <div class="hs-media">
+                                <video class="hs-video" controls controlsList="nodownload" preload="none" playsinline poster="/assets/images/thumbnails/testimonial-5.png">
+                                    <source src="/assets/testimonials/testimonial-5.mp4" type="video/mp4">
+                                    Your browser does not support HTML5 video.
+                                </video>
+                            </div>
+                            <div class="hs-body">
+                                <div class="hs-quote"><img src="/assets/images/commas.png" alt=""></div>
+                                <h3 class="hs-title">I would like to thank bookora publishing</h3>
+                                <div class="hs-rule"></div>
+                                <p class="hs-copy">I would like to thank bookora publishing, especially Ronnie Adams. They have made it possible</p>
+                            </div>
+                        </div>
+                        <div class="hs-card">
+                            <div class="hs-media">
+                                <video class="hs-video" controls controlsList="nodownload" preload="none" playsinline poster="/assets/images/thumbnails/testimonial-6.png">
+                                    <source src="/assets/testimonials/spanish.mp4" type="video/mp4">
+                                    Your browser does not support HTML5 video.
+                                </video>
+                            </div>
+                            <div class="hs-body">
+                                <div class="hs-quote"><img src="/assets/images/commas.png" alt=""></div>
+                                <h3 class="hs-title">Cómo Bookora Publishing convirtió mi manuscrito en un éxito de ventas</h3>
+                                <div class="hs-rule"></div>
+                                <p class="hs-copy">"Hola, soy Mariluz Orjuela y este es nuestro libro Luke the Keeshond On the Farm. Quiero agradecer a Book Ora y especialmente a Ronnie Adams por su apoyo, consejos y paciencia durante todo el proceso.</p>
+                            </div>
+                        </div>
+                        <div class="hs-card">
+                            <div class="hs-media">
+                                <video class="hs-video" controls controlsList="nodownload" preload="none" playsinline poster="/assets/images/thumbnails/testimonial-6-1.png">
+                                    <source src="/assets/testimonials/englis.mp4" type="video/mp4">
+                                    Your browser does not support HTML5 video.
+                                </video>
+                            </div>
+                            <div class="hs-body">
+                                <div class="hs-quote"><img src="/assets/images/commas.png" alt=""></div>
+                                <h3 class="hs-title">I would like to thank bookora publishing</h3>
+                                <div class="hs-rule"></div>
+                                <p class="hs-copy">I am Mary Luz Orjuela and this is my new book, Luke the Keeshond On the Farm. I want to thank Book Ora and especially Ronnie Adams for all their support, their guidance and patience during the whole publishing process.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- ===== END NEW LAYOUT ===== -->
         </div>
     </div>
 </section>

@@ -1,12 +1,56 @@
 @extends('components.layout')
 
-@section('title') {{'Horror Writing Services | Horror Writers | Bookora Publishing'}} @endsection
+@section('title') {{'Horror Writing Services for Authors at Bookora Publishing'}} @endsection
+@section('description'){{'Get help developing your horror book’s plot, characters, and manuscript with our horror writing services. Request a quote today.'}}@endsection
 
 @section('canonical')
 <link rel="canonical" href="https://bookorapublishing.com/horror-writing" />
-<meta name="title" content="Horror Writing Services | Horror Writers | Bookora Publishing">
-<meta name="description" content="Turn your ideas into gripping horror stories with Bookora Publishing. Our horror writers create suspenseful plots filled with fear, mystery, and thrilling moments.">
+<meta name="title" content="Horror Writing Services for Authors at Bookora Publishing">
 <meta name="keywords" content="horror writing, horror writers">
+<style>
+    /* Horror Writing page: layout support for the longer content */
+    .banner-content .main-banner-btn,
+    .ultimate-content .main-banner-btn {
+        padding: 0 !important;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 14px;
+    }
+    .banner-content .main-banner-btn a,
+    .ultimate-content .main-banner-btn a {
+        display: inline-block;
+        white-space: nowrap;
+        margin: 0;
+    }
+    .howdoes-contact h2 {
+        font-size: 35px;
+        font-weight: 700;
+        color: #17154c;
+        padding: 0 0 10px;
+    }
+    a.inline-link { color: #f89838; text-decoration: underline; }
+    a.inline-link:hover { color: #17154c; }
+    .processwe-bg .row > .col-md-4 { display: flex; }
+    .processwe-bg .process-cart { height: auto !important; width: 100%; }
+    .howdoes-disc p { height: auto !important; overflow: visible !important; }
+    /* CTA banner: keep text in the clear middle of the background, between the book images */
+    .cta-bg .cta-text h2,
+    .cta-bg .cta-text p {
+        max-width: 44vw;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .cta-bg .cta-btn { justify-content: center; gap: 24px; }
+    @media (max-width: 991.98px) {
+        .howdoes-contact h2 { font-size: 28px; }
+        .cta-bg .cta-text h2,
+        .cta-bg .cta-text p { max-width: 52vw; }
+    }
+    @media (max-width: 576px) {
+        .cta-bg .cta-text h2,
+        .cta-bg .cta-text p { max-width: none; }
+    }
+</style>
 @endsection
 
 @section('content')
@@ -19,9 +63,11 @@
 			<div class="col-md-6 my-auto">
 				<div class="banner-content">
 					<h5  data-aos="fade-right" data-aos-duration="2000"> <img src="/assets/images/line-2.svg" class="img-fluid px-2" alt="Bookora Publishing">Horror Writing</h5>
-					<h1>Experienced Horror Writers for hire </h1>
+					<h1>Horror Writing Services That Bring Your Darkest Ideas to Life</h1>
 					<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-					<p>Our Horror Ghostwriters write stories that make the readers’ blood run cold.</p>
+					<p>You have a disturbing idea. Perhaps it starts with a locked room, a missing child, or someone who remembers the impossible. Turning that premise into a complete book takes characters readers care about and tension that keeps building.</p>
+					<p>Bring Bookora Publishing the notes you’ve collected, an outline, or a draft you haven’t finished. Our horror writing services give you help with the writing itself: developing the story, finding its voice, and making its most disturbing moments work on the page.</p>
+					<p>Share your concept with us and discuss what your book needs next.</p>
 
 					<div class="main-banner-btn ">
 	<div class="service-btn">
@@ -121,9 +167,7 @@ event.charCode < 91) || (event.charCode > 96 && event.charCode < 123)" required>
 	<div class="container">
 		<div class="row">
            <div class="main-heading col-md-12 text-center">
-                <h2 data-aos="zoom-in-up" data-aos-duration="1000">Horror Writing with An Emphasis on Quality</h2>
-                <br>
-                <p>Our horror ghostwriters write horror stories with substance, and not only to spook the reader aimlessly with meaningless jump scares.</p>
+                <h2 data-aos="zoom-in-up" data-aos-duration="1000">Horror Writers for Hire Who Understand What Creates Fear</h2>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
 			</div>
 			<div class="col-md-6 ultimate-main-img my-auto">
@@ -131,10 +175,11 @@ event.charCode < 91) || (event.charCode > 96 && event.charCode < 123)" required>
 			</div>
 			<div class="col-md-6 my-auto">
 				<div class="exceptional-content">
-					<h5  data-aos="fade-right" data-aos-duration="2000"> <img src="/assets/images/line-2.svg" class="img-fluid px-2" alt="Bookora Publishing">Create Spine-Chilling Narratives</h5>
-					<h3>A Team of Vastly Experienced Horror Writers</h3>
+					<h3>Create Spine-Chilling Narratives</h3>
 					<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-					<p>Bookora Publishing features horror ghostwriters that have decades of combined experience in writing chilling stories that arouse the sheer feeling of horror in the readers’ minds. They have perfected the art of combining your ideas with their writing style to create horror reads that are seen as the benchmark for proper horror book writing <br><br>Our writers can transform your horror stories into bestselling books. Contact us now and showcase your talent in Horror writing with Bookora Publishing.</p>
+					<p>Fear begins with something the reader stands to lose. A family’s trust. A familiar place. Our professional horror writers help you find that emotional center before building the threat around it. Why would a character stay when leaving seems safer? We work through what they want and what keeps them there. The answers give unsettling details a purpose, while each frightening encounter leaves consequences for later chapters.</p>
+					<p>Who are you writing for, and which kind of horror do you have in mind? Our horror book writing services start there, then address the narrative voice and any ending you’re considering. Through our <a href="/ghostwriting-services" class="inline-link">ghostwriting services</a>, your input helps guide decisions about plot, character development, and pacing. An outline brings those decisions together so you can see where the tension rises, where information emerges, and how the central conflict develops before the manuscript moves forward.</p>
+					<p>You might arrive with a single image that won’t leave your mind or several chapters that have lost their direction. We can discuss the starting material and identify the support your project needs. Throughout the collaboration, your feedback helps us understand what feels right for your story. Your choices carry through the manuscript. Scenes need to follow from one another, and the earlier chapters need to lay the groundwork for the ending. You can use these reviews to flag inconsistencies, clarify motivations, or revisit a scene that feels rushed.</p>
 				</div>
 				<div class="exceptional-icon-inner">
 	<div class="exceptional-icon row">
@@ -200,15 +245,12 @@ counter("count1", 0, 10 , 3000);
 	<div class="container">
 		<div class="row">
 			<div class="cta-text text-center">
-				<h2>Have a Story That’s Worth Telling?</h2>
+				<h2>Have a Horror Story You Want to Tell</h2>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-				<p>We write your story in a way that renders the readers utterly spellbound.</p>
+				<p>A strange encounter or unfinished scene could be the beginning of your book. Talk to our horror ghostwriters for hire about your premise, preferred tone, and goals. We’ll discuss the work involved and help you identify a starting point for your manuscript.</p>
 				<div class=" cta-btn pt-3">
 					<div class="contact-btn">
 						<a href="javascript:;" class="top-btn-1" title="Live Chat" target="_self" onclick="setButtonURL();"> Live Chat</a>
-					</div>
-					<div class="contact-btn">
-						<a href="tel:+16266860175"> Call us: (626) 686-0175</a>
 					</div>
 					<div class="service-btn">
 						<a href="#" data-bs-toggle="modal" data-bs-target="#exampleModal"> GET STARTED</a>
@@ -225,9 +267,9 @@ counter("count1", 0, 10 , 3000);
     <div class="container">
         <div class="row">
             <div class="main-heading col-md-12 text-center py-3 col-md-9 mx-auto">
-                <h2  data-aos="zoom-in-up" data-aos-duration="1000">WHAT YOU GET WITH OUR WRITING SERVICE</h2>
+                <h2  data-aos="zoom-in-up" data-aos-duration="1000">What You Get With Our Horror Ghostwriting Services</h2>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-                <p>Bookora Publishing is the unparalleled leader in writing services because we prioritize the quality of work and client satisfaction.</p>
+                <p>Our horror writing services bring structure to a creative collaboration. We focus on understanding your story, developing the manuscript, and giving you clear opportunities to review its direction.</p>
 			</div>
             <div class="col-md-4">
                 <div class="process-cart">
@@ -235,7 +277,7 @@ counter("count1", 0, 10 , 3000);
                     <h2>01</h2>
                     <h4>Experience</h4>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>Our ghostwriters hold immense experience in working with esteemed authors and aspiring writers alike.</p>
+                    <p>Your story needs attention to the mechanics of fear: what readers know, what characters believe, and when those positions change. We apply that thinking to character choices, scene construction, and reveals, helping the manuscript build tension through events that belong to your story.</p>
                 </div>
             </div>
             <div class="col-md-4">
@@ -244,7 +286,7 @@ counter("count1", 0, 10 , 3000);
                     <h2>02</h2>
                     <h4>Availability</h4>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>We are always just a phone call away from you. Have any queries? Contact Now.</p>
+                    <p>Questions often emerge once you see your idea on the page. We discuss communication channels and review milestones at the start, so you know how to share feedback. If the writing drifts from your expectations, those conversations let us address it.</p>
                 </div>
             </div>
             <div class="col-md-4">
@@ -253,7 +295,7 @@ counter("count1", 0, 10 , 3000);
                     <h2>03</h2>
                     <h4>Unlimited Revisions</h4>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>You can ask us for revisions until you are completely satisfied. No questions asked.</p>
+                    <p>Does a passage sound wrong or move too quickly? Mark it and tell us what you’d prefer. Your comments guide revisions to the voice, pace, and direction of the manuscript. We discuss revision terms and project boundaries with you before work begins, so expectations are clear.</p>
                 </div>
             </div>
 
@@ -263,7 +305,7 @@ counter("count1", 0, 10 , 3000);
                     <h2>04</h2>
                     <h4>Research</h4>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>We do not begin working on your project without undergoing thorough research.</p>
+                    <p>Convincing details give the impossible somewhere believable to take hold. Depending on your story, research may cover a setting, local folklore, historical context, or a character’s occupation. We use relevant details to support the narrative while checking that the story remains internally consistent.</p>
                 </div>
             </div>
             <div class="col-md-4">
@@ -272,7 +314,7 @@ counter("count1", 0, 10 , 3000);
                     <h2>05</h2>
                     <h4>Ownership</h4>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>You always remain the rightful owner of the book and can use your own byline.</p>
+                    <p>You should understand how authorship, credit, and manuscript rights work before commissioning a book. We explain the ownership provisions in your agreement, including the terms for using your own byline. Review those details with us before the writing starts so you can proceed confidently.</p>
                 </div>
             </div>
             <div class="col-md-4">
@@ -281,7 +323,7 @@ counter("count1", 0, 10 , 3000);
                     <h2>06</h2>
                     <h4>Trust</h4>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>You can trust us with sensitive information as we are bound by a strict non-disclosure policy.</p>
+                    <p>Unpublished ideas deserve careful handling. We discuss confidentiality and the applicable non-disclosure terms before you share sensitive project material. Knowing how your information will be handled gives you a clearer basis for discussing characters, plot twists, personal influences, and plans for the book.</p>
                 </div>
             </div>
         </div>
@@ -294,9 +336,13 @@ counter("count1", 0, 10 , 3000);
 			<div class="col-md-6 my-auto">
 				<div class="ultimate-content">
 					<!-- <h5><img src="/assets/images/line-2.svg" class="img-fluid px-2" alt="Bookora Publishing">Our troupe of diversified songwriters encompasses virtually every genre of music. </h5> -->
-					<h2>Horror Writing 101</h2>
+					<h2>Custom Horror Book Writing Built Around Your Kind of Fear</h2>
 					<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-					<p>Horror writing possesses a few distinct qualities that differ from other forms of writing. It relies on extraordinary delivery and a consistent writing style. A masterful horror writer keeps the readers unsettled and on edge, and carefully narrates the story to maintain a sense of ambiguity and uncertainty.  <br><br>Bookora Publishing houses horror fiction writers that are experts in penning down perfectly-written horror reads. We can transform your story into a spine-chilling book that is sure to become a scintillating success. <br><br>Contact us now with your horror stories and let us do the rest of the legwork.</p>
+					<p>A terrifying scene earns its place through what it changes. A noise upstairs becomes more disturbing when the character recognizes the footsteps. Put someone behind that locked door, and opening it might save them. Our horror book writers connect each threat to what a character stands to lose. Atmosphere and foreshadowing matter, as do pacing and the timing of reveals. Quiet passages leave room for doubt; confrontations test a character’s beliefs. An ending needs to follow from those decisions and fit the central threat. Each frightening moment should move the story forward, with consequences for the characters. For example, an early detail might seem harmless until a later scene changes its meaning. Planning that connection helps the reader look back and recognize the clues, while preserving uncertainty about what will happen in the moment.</p>
+					<p>Different lengths call for different approaches. With our horror story writing services, the conflict stays narrow and the cast is chosen to suit it. We pay attention to the details readers will remember afterward. A novella leaves more room for complications, without stretching the story to novel length. With our horror novel writing services, we can explore a longer character arc, connected subplots, and a threat that changes as the reader learns more. We’ll discuss which format gives your premise enough space to develop.</p>
+					<p>Your preferred kind of horror also shapes the approach. Psychological horror may center on an unreliable perception or a relationship becoming dangerous. Gothic horror can make a setting feel like a trap, with its history closing in on the characters. The forces in cosmic horror remain beyond their understanding; folk horror turns toward community, belief, and the need to belong. A creature story needs attention to how its threat behaves and where its limits lie. Share the direction you have in mind so we can discuss the right fit for your project.</p>
+					<p>Creative boundaries belong in that conversation. Tell us whether you prefer suggested violence or graphic detail, a restrained voice or an intense pace. We’ll discuss point of view, intended readership, and themes you want handled carefully. Our <a href="/fiction-writing" class="inline-link">fiction writing</a> approach uses your brief and feedback to guide those choices. You can also explain which elements of an existing draft must remain, giving the collaboration a clear creative foundation.</p>
+					<p>The project’s length, starting material, research needs, and revision scope all affect the work involved. Editing, formatting, cover design, publishing, and marketing should also be defined in the agreed scope. Send us your requirements to discuss a quote and schedule that reflect your manuscript and the support you want.</p>
 					<div class="main-banner-btn col-md-11">
 						<div class="service-btn">
 							<a href="#" data-bs-toggle="modal" data-bs-target="#exampleModal"> GET STARTED</a>
@@ -315,65 +361,65 @@ counter("count1", 0, 10 , 3000);
 </section>
 <!-- Ultimate End -->
 <!-- Testimonial Start -->
-<x-testimonials></x-testimonials><!-- Testimonial End -->
+<x-testimonials heading="What Our Clients Say About Us" :intro="new \Illuminate\Support\HtmlString('Read our <a href=\'/testimonials\' class=\'inline-link\'>client testimonials</a> for perspectives on communication, manuscript development, editing, and the experience of working with Bookora Publishing.')"></x-testimonials><!-- Testimonial End -->
 <!-- How Does It Work Start -->
 <section class="howdoes-bg">
 	<div class="container">
 		<div class="row">
 			<div class="col-md-8 mx-auto howdoes-header text-center">
-				<h2 data-aos="zoom-in-up" data-aos-duration="1000">We Make Writing Simpler </h2>
+				<h2 data-aos="zoom-in-up" data-aos-duration="1000">From Your Horror Idea to a Finished Manuscript</h2>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-				<p>Bookora Publishing offers writing services that accompany you at every stage of your journey, from ghostwriting, formatting, and cover designs, to marketing and publishing. Give us a call now to embark on your journey towards success.</p>
+				<p>With our horror writing services, you agree on the scope and review stages before writing starts. Here’s how we work with you, from the first idea to a completed manuscript.</p>
 			</div>
 			<div class="col-md-6 pt-5">
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num" data-aos="fade-right"  data-aos-duration="1000"><span>1</span></div>
 					<div class="col howdoes-disc-content">
 						<h3>Order Details</h3>
-						<p>Book your spot on our website by providing the relevant draft of your book that you need to get edited. You also need to provide any instructions and guidelines where necessary.</p>
+						<p>Start with your premise and anything you’ve written, whether notes or chapters. Tell us who the book is for, its length and format, and your creative limits. Before proceeding, we confirm the support needed, scope, quote, and schedule.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num" data-aos="fade-right"  data-aos-duration="2000"><span>2</span></div>
 					<div class="col howdoes-disc-content">
 						<h3>Research & Outline Draft</h3>
-						<p>Our professional book editors will carry out further research on the topic of your book and add more points wherever required. Afterward, they will draft an outline describing the editing that would be made to your book.</p>
+						<p>The outline lets you review the book before we write it in full. Research informs the details; the plan ties the threat to character goals, major turns, and the ending. Your feedback helps settle the direction before drafting begins.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num" data-aos="fade-right"  data-aos-duration="3000"><span>3</span></div>
 					<div class="col howdoes-disc-content">
 						<h3>First Chapter Approval</h3>
-						<p>After completing the editing of the first chapter, we ask our clients for their approval. If approved, we carry out the editing of the next chapters in a similar manner. If unapproved, we incorporate whatever guidelines we’re provided with and redo them until our clients are fully satisfied.</p>
+						<p>Read the opening chapter with your story in mind. Does the voice fit? Consider how the atmosphere feels, whose perspective you’re following, and whether events move at the right speed. Tell us which parts to keep and where you’d like changes. After we settle those adjustments, we continue drafting. You’ll review the work and share feedback at the points agreed for your project.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num" data-aos="fade-right"  data-aos-duration="4000"><span>4</span></div>
 					<div class="col howdoes-disc-content">
 						<h3>Editing & Proofreading</h3>
-						<p>We perform further editing and keep our professional proofreaders to ensure the book is free from any grammatical or spelling errors. If there are any errors, they are instantly eliminated without affecting the theme of the book.</p>
+						<p>Our <a href="/book-editing" class="inline-link">book editing</a> examines the draft’s structure and continuity, including how scenes connect and tension builds. We also check whether the language conveys the story clearly. Proofreading addresses spelling, punctuation, and grammar. Your project scope determines which editorial support is included.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num" data-aos="fade-right"  data-aos-duration="5000"><span>5</span></div>
 					<div class="col howdoes-disc-content">
 						<h3>Formatting, Typesetting & Designing</h3>
-						<p>Once the writing and editing part is finished, the beauty of the book is enhanced by proper formatting, typesetting, and designing. Since many people judge a book by its cover, we make sure it’s perfect.</p>
+						<p>The manuscript arrives in the format specified for your project. Your chosen edition may call for formatting, typesetting, or <a href="/book-cover-design" class="inline-link">cover design</a> as well. We go through those requirements separately, so you can see which production work your scope covers and where you might need additional support.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num" data-aos="fade-right"  data-aos-duration="6000"><span>6</span></div>
 					<div class="col howdoes-disc-content">
 						<h3>Publishing & Promotion</h3>
-						<p>As soon as your book is complete, we step onto the last part, the publishing, on various outlets and platforms. Planned promotion and marketing of your book are done by us as well.</p>
+						<p>After manuscript approval, you can consider whether publishing and promotion support would suit your goals. Knowing what the proposed services involve helps you decide how to proceed.</p>
 					</div>
 				</div>
 			</div>
 			<div class="col-md-6 my-auto">
 				<div class="howdoes-contact text-center">
 					<div class="col-md-9 mx-auto py-3">
-						<h3>CONTACT US</h3>
-						<p>We are an internationally recognized ghostwriting, editing, and publishing agency.</p>
+						<h2>Contact Us About Your Horror Book</h2>
+						<p>Share your idea and format with Bookora Publishing. Ask about our horror writing services and request a detailed project quote.</p>
 					</div>
 					<form action="/submitform" method="post">
 						@csrf

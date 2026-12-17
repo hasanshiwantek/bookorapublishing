@@ -1,12 +1,63 @@
 @extends('components.layout')
 
-@section('title') {{'Sci-Fi Writing Services | Bookora Publishing'}} @endsection
+@section('title') {{'Sci Fi Writing Services | Bookora Publishing Ghostwriters'}} @endsection
+@section('description'){{'Sci fi writing services for novels and stories. Work with Bookora Publishing to develop your world, characters, and plot. Request a personalized quote.'}}@endsection
 
 @section('canonical')
 <link rel="canonical" href="https://bookorapublishing.com/sci-fi-writing" />
-<meta name="title" content="Sci-Fi Writing Services | Bookora Publishing">
-<meta name="description" content="Get professional sci-fi writing services from Bookora Publishing. We create imaginative, engaging, and captivating science fiction stories for your ideas.">
+<meta name="title" content="Sci Fi Writing Services | Bookora Publishing Ghostwriters">
 <meta name="keywords" content="SCI FI Writing">
+<style>
+    /* Sci Fi Writing page: layout support for the longer content */
+    .banner-content .main-banner-btn,
+    .ultimate-content .main-banner-btn {
+        padding: 0 !important;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 14px;
+    }
+    .banner-content .main-banner-btn a,
+    .ultimate-content .main-banner-btn a {
+        display: inline-block;
+        white-space: nowrap;
+        margin: 0;
+    }
+    .ultimate-content h3.sub-heading {
+        font-size: 24px;
+        font-weight: 700;
+        color: #17154c;
+        padding: 20px 0 8px;
+    }
+    .howdoes-contact h2 {
+        font-size: 35px;
+        font-weight: 700;
+        color: #17154c;
+        padding: 0 0 10px;
+    }
+    a.inline-link { color: #f89838; text-decoration: underline; }
+    a.inline-link:hover { color: #17154c; }
+    .processwe-bg .row > .col-md-4 { display: flex; }
+    .processwe-bg .process-cart { height: auto !important; width: 100%; }
+    .howdoes-disc p { height: auto !important; overflow: visible !important; }
+    /* CTA banner: keep text in the clear middle of the background, between the book images */
+    .cta-bg .cta-text h2,
+    .cta-bg .cta-text p {
+        max-width: 44vw;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .process-cart h3 { font-size: 25px; color: #000; font-weight: 700; }
+    @media (max-width: 991.98px) {
+        .ultimate-content h3.sub-heading { font-size: 21px; }
+        .howdoes-contact h2 { font-size: 28px; }
+        .cta-bg .cta-text h2,
+        .cta-bg .cta-text p { max-width: 52vw; }
+    }
+    @media (max-width: 576px) {
+        .cta-bg .cta-text h2,
+        .cta-bg .cta-text p { max-width: none; }
+    }
+</style>
 @endsection
 
 @section('content')
@@ -19,9 +70,10 @@
 			<div class="col-md-6 my-auto">
 				<div class="banner-content">
 					<h5  data-aos="fade-right" data-aos-duration="2000"> <img src="/assets/images/line-2.svg" class="img-fluid px-2" alt="Bookora Publishing">Sci-fi Writing</h5>
-					<h1>Proficient Science Fiction Writing Resources </h1>
+					<h1>Sci Fi Writing Services</h1>
 					<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-					<p>Bookora Publishing houses ghostwriters that create riveting sci-fi universes with your priceless imagination.  </p>
+					<p>Perhaps you've imagined a civilization living beneath the surface of Mars or a future in which people can trade their memories. You've worked out parts of the story, but turning those ideas into a book is another matter.</p>
+					<p>At Bookora Publishing, our sci fi writing services give you the writing support to develop that concept into a complete manuscript. Bring us a few pages, a detailed outline, or even an idea you've been thinking about for years.</p>
 
 					<div class="main-banner-btn ">
 	<div class="service-btn">
@@ -121,9 +173,9 @@ event.charCode < 91) || (event.charCode > 96 && event.charCode < 123)" required>
 	<div class="container">
 		<div class="row">
            <div class="main-heading col-md-12 text-center">
-                <h2 data-aos="zoom-in-up" data-aos-duration="1000">Stalwarts in Sci-Fi Ghost-Writing</h2>
+                <h2 data-aos="zoom-in-up" data-aos-duration="1000">Sci Fi Ghostwriting Services That Bring Your World to Life</h2>
                 <br>
-                <p>Our sci-fi writers create whole sci-fi universes or even multiverses that are based on your ideas.</p>
+                <p>An interesting premise might be enough to get someone to pick up a science fiction book, but the characters give them a reason to finish it. Our sci fi ghostwriters work on both aspects of storytelling. If your book takes place on a distant planet, we want to know who lives there, what they want, and what stands in their way. A science fiction ghostwriter also needs to understand the sort of book you intend to write. A lighthearted adventure calls for a different narrative voice than a novel about humanity's extinction. Through our <a href="/ghostwriting-services" class="inline-link">ghostwriting services</a>, we develop the premise, plot, and characters around your creative direction.</p>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
 			</div>
 			<div class="col-md-6 ultimate-main-img my-auto">
@@ -131,10 +183,8 @@ event.charCode < 91) || (event.charCode > 96 && event.charCode < 123)" required>
 			</div>
 			<div class="col-md-6 my-auto">
 				<div class="exceptional-content">
-					<h5  data-aos="fade-right" data-aos-duration="2000"> <img src="/assets/images/line-2.svg" class="img-fluid px-2" alt="Bookora Publishing">Let Your Imagination Soar</h5>
-					<h3>Sci-Fi Writing with Ultimate Attention-to-Detail</h3>
-					<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-					<p>Bookora Publishing has achieved excellence in ghostwriting because of our unwavering professionalism and matchless attention to detail of our invaluable writers. <br><br> We have uniquely specialized sci-fi writers who possess ample scientific knowledge, writing expertise, and boundless imagination. We have experts who can transform your ideas into a perfectly crafted book. Contact us now to start your journey. </p>
+					<p>Worldbuilding involves making decisions that will affect the story several chapters later. Suppose people in your fictional society can access one another's memories. What would that mean for privacy, criminal investigations, or even marriage? Working through such questions helps us establish the rules of your fictional world. Our science fiction writing services also involve researching subjects relevant to your premise, whether that's space travel, genetic engineering, robotics, or life on another planet. Not every fictional invention needs a scientific explanation. However, when your story draws on existing science, we pay attention to the distinction between what researchers currently understand and what you've chosen to imagine.</p>
+					<p>Some authors come to us with extensive notes about their fictional universe but very little written story. Others have several chapters and aren't sure where to take the plot next. We can work with either starting point. Before writing, we'll discuss how much of the existing material you want to retain and where you'd welcome new ideas. The amount of research, intended book length, complexity of the storyline, and condition of your draft all influence the cost and writing schedule. Once we've discussed your project, we can put together a quote and establish the stages at which you'll review the work. You'll know what's included before writing begins.</p>
 				</div>
 				<div class="exceptional-icon-inner">
 	<div class="exceptional-icon row">
@@ -200,9 +250,9 @@ counter("count1", 0, 10 , 3000);
 	<div class="container">
 		<div class="row">
 			<div class="cta-text text-center">
-				<h2>Have a Story That’s Worth Telling?</h2>
+				<h2>Have a Science Fiction Story Worth Telling?</h2>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-				<p>We write your story in a way that renders the readers utterly spellbound.</p>
+				<p>If you've been searching for sci fi writers for hire, tell us a little about your book. Whether it's a story set centuries from now or an alternate version of the present, we'd like to hear what you have in mind.</p>
 				<div class=" cta-btn pt-3">
 					<div class="contact-btn">
 						<a href="javascript:;" class="top-btn-1" title="Live Chat" target="_self" onclick="setButtonURL();"> Live Chat</a>
@@ -225,35 +275,35 @@ counter("count1", 0, 10 , 3000);
     <div class="container">
         <div class="row">
             <div class="main-heading col-md-12 text-center py-3 col-md-9 mx-auto">
-                <h2  data-aos="zoom-in-up" data-aos-duration="1000">WHAT YOU GET WITH OUR WRITING SERVICE</h2>
+                <h2  data-aos="zoom-in-up" data-aos-duration="1000">What You Get With Our Sci Fi Writing Services</h2>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-                <p>Bookora Publishing is the unparalleled leader in writing services because we prioritize the quality of work and client satisfaction.</p>
+                <p>Writing a book with someone else requires a fair amount of trust. Here's what matters to us when working with authors on their science fiction projects.</p>
 			</div>
             <div class="col-md-4">
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>01</h2>
-                    <h4>Experience</h4>
+                    <h3>Experience</h3>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>Our ghostwriters hold immense experience in working with esteemed authors and aspiring writers alike.</p>
+                    <p>Science fiction brings its own storytelling challenges. The trick is to introduce an unfamiliar setting without burying readers in explanation. We pay attention to how information is revealed throughout the book so readers can discover your world while following the story.</p>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>02</h2>
-                    <h4>Availability</h4>
+                    <h3>Availability</h3>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>We are always just a phone call away from you. Have any queries? Contact Now.</p>
+                    <p>You might reconsider a character's background halfway through the project or remember something important that wasn't in your original notes. You'll have opportunities to discuss these ideas with us during the writing process and ask questions about the developing manuscript.</p>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>03</h2>
-                    <h4>Unlimited Revisions</h4>
+                    <h3>Unlimited Revisions</h3>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>You can ask us for revisions until you are completely satisfied. No questions asked.</p>
+                    <p>Reading the first draft often helps authors recognize what they really want from a particular scene. We welcome your comments and make further adjustments within the agreed revision terms, whether that involves dialogue, descriptions, or an aspect of the storyline.</p>
                 </div>
             </div>
 
@@ -261,27 +311,27 @@ counter("count1", 0, 10 , 3000);
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>04</h2>
-                    <h4>Research</h4>
+                    <h3>Research</h3>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>We do not begin working on your project without undergoing thorough research.</p>
+                    <p>If your characters live aboard a spacecraft, details about gravity and living conditions may influence everyday scenes. We research relevant subjects and keep track of the fictional rules we've established. Deliberate departures from known science remain part of your creative vision.</p>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>05</h2>
-                    <h4>Ownership</h4>
+                    <h3>Ownership</h3>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>You always remain the rightful owner of the book and can use your own byline.</p>
+                    <p>It's your book and your name belongs on it. Our ghostwriting arrangements are intended to let you publish under your own byline. The ownership of the finished manuscript and associated rights will be established in your project agreement before writing begins.</p>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>06</h2>
-                    <h4>Trust</h4>
+                    <h3>Trust</h3>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>You can trust us with sensitive information as we are bound by a strict non-disclosure policy.</p>
+                    <p>An unpublished idea can represent years of private work. We recognize that you may have concerns about sharing character notes, plot twists, or original concepts. We'll clarify the confidentiality arrangements for your project before you hand over your creative material.</p>
                 </div>
             </div>
         </div>
@@ -294,9 +344,11 @@ counter("count1", 0, 10 , 3000);
 			<div class="col-md-6 my-auto">
 				<div class="ultimate-content">
 					<!-- <h5><img src="/assets/images/line-2.svg" class="img-fluid px-2" alt="Bookora Publishing">Our troupe of diversified songwriters encompasses virtually every genre of music. </h5> -->
-					<h2>A Uniquely Specialized Team of Sci-fi Writers</h2>
+					<h2>Science Fiction Writers for Hire Who Understand Your Genre</h2>
 					<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-					<p>Our sci-fi ghostwriters have decades of collective experience in creating great Science Fiction reads. They listen to your ideas and utilize them as the base upon which they create a mesmerizing sci-fi universe that is also rooted in established scientific theories. <br><br>The amalgamation of our creative input and your priceless ideas have the potential to teleport the readers into a world with advanced alien civilizations, life-changing inventions, temporal manipulations, dystopian or utopian futures, etc. The world of science fiction is boundless and the only limit is your imagination. <br><br>Focus on brainstorming novel ideas and leave the writing to our experts. Contact us now to have your ideas transformed into a great sci-fi read.</p>
+					<p>Science fiction covers considerably more ground than stories about aliens and spaceships. Hard science fiction often draws heavily on established scientific principles, while soft science fiction explores human behavior and social change in speculative settings. Space opera allows room for conflict on an enormous scale. Cyberpunk might examine the lives of ordinary people in technologically advanced societies. Then there are first-contact stories, time travel narratives, and books exploring dystopian or utopian futures. With our science fiction book writing services, the subgenre helps determine how we approach your manuscript. If your idea crosses into mystery, romance, or adventure, our broader <a href="/fiction-writing" class="inline-link">fiction writing services</a> provide a starting point for discussing how those elements might work together.</p>
+					<p>A novel needs enough substance to carry readers through hundreds of pages. That doesn't necessarily mean introducing more planets, inventions, or unfamiliar creatures. Imagine a character who discovers a machine capable of predicting someone's death. The discovery is interesting, but the difficult decisions that follow could sustain an entire storyline. Would the character warn people? Could a prediction be prevented? What happens when someone refuses to believe it? Through our sci fi novel writing services, we explore how speculative ideas affect characters personally. We also consider chapter pacing, rising stakes, character development, and the consequences of earlier events. Our <a href="/novel-writing" class="inline-link">novel writing services</a> help bring these individual elements together while maintaining consistency across a longer manuscript.</p>
+					<p>Finding a writer whose interests and storytelling style suit your project is important. A freelance writer with the right background can be an excellent choice, particularly if you've already developed a good working relationship. At Bookora Publishing, we discuss your requirements before matching your project with suitable sci fi ghostwriters. Working with a coordinated team also allows the writing and editing stages to follow a shared plan. Our sci fi book writing services accommodate authors who want help developing their initial concept as well as those seeking assistance with an unfinished draft. We'll establish how involved you want to be and when you'd prefer to review the chapters. Contact us to discuss the kind of book you want to write.</p>
 					<div class="main-banner-btn col-md-11">
 						<div class="service-btn">
 							<a href="#" data-bs-toggle="modal" data-bs-target="#exampleModal"> GET STARTED</a>
@@ -315,65 +367,65 @@ counter("count1", 0, 10 , 3000);
 </section>
 <!-- Ultimate End -->
 <!-- Testimonial Start -->
-<x-testimonials></x-testimonials><!-- Testimonial End -->
+<x-testimonials heading="What Our Clients Say About Us" :intro="new \Illuminate\Support\HtmlString('Read our <a href=\'/testimonials\' class=\'inline-link\'>client testimonials</a> to learn how other authors have found working with Bookora Publishing throughout their writing and publishing projects.')"></x-testimonials><!-- Testimonial End -->
 <!-- How Does It Work Start -->
 <section class="howdoes-bg">
 	<div class="container">
 		<div class="row">
 			<div class="col-md-8 mx-auto howdoes-header text-center">
-				<h2 data-aos="zoom-in-up" data-aos-duration="1000">We Make Writing Simpler </h2>
+				<h2 data-aos="zoom-in-up" data-aos-duration="1000">We Make Writing Your Science Fiction Book Simpler</h2>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-				<p>Bookora Publishing offers writing services that accompany you at every stage of your journey, from ghostwriting, formatting, and cover designs, to marketing and publishing. Give us a call now to embark on your journey towards success.</p>
+				<p>You don't need to have the entire fictional universe worked out before approaching us. That's something we can develop together. Our writing process takes your book through the planning, research, drafting, and editing stages, with further publishing assistance available if you need it.</p>
 			</div>
 			<div class="col-md-6 pt-5">
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num" data-aos="fade-right"  data-aos-duration="1000"><span>1</span></div>
 					<div class="col howdoes-disc-content">
 						<h3 data-aos="fade-right">Briefing</h3>
-						<p>Fill in a few important details about your book and let our project manager guide you from that moment forward.</p>
+						<p>Start by sending us any chapters or research notes you have. Tell us what kind of science fiction you're writing, who it's for and how you want it to sound. We'll talk through the premise and book length before settling on a deadline, deliverables and quote.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num"  data-aos="fade-right"  data-aos-duration="2000"><span>2</span></div>
 					<div class="col howdoes-disc-content">
 						<h3>Selection and Research</h3>
-						<p>Our strategists select the perfect ghost-writer for your project. The selected writer then delves into extensive research and crafts an outline for your work.</p>
+						<p>We choose a science fiction ghostwriter whose skills fit your book. Research starts with the subjects relevant to your story. As we outline the book, we'll establish where it takes place, what drives the characters and which rules the later chapters must follow.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num"  data-aos="fade-right"  data-aos-duration="3000"><span>3</span></div>
 					<div class="col howdoes-disc-content">
 						<h3>First Chapter Approval</h3>
-						<p>The writer pens down the first chapter with the hope of captivating the readers to yearn for more. </p>
+						<p>You'll get to read the first chapter before we write the rest. Does the story sound the way you imagined it? Let us know if the pace feels off or if you'd introduce the setting differently. We'll discuss changes to the opening before moving on.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num"  data-aos="fade-right"  data-aos-duration="4000"><span>4</span></div>
 					<div class="col howdoes-disc-content">
 						<h3>Editing and Proofreading</h3>
-						<p>As the writer is crafting your masterpiece, our editors are invested in scrutinizing your book for a critical review.</p>
+						<p>With the full draft in hand, we check whether the plot holds up from one chapter to the next and whether invented terms are used consistently. Our <a href="/book-editing" class="inline-link">book editing services</a> also deal with awkward sentences, dialogue, grammar and readability. If your package includes proofreading, we do it after the major edits.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num"  data-aos="fade-right"  data-aos-duration="5000"><span>5</span></div>
 					<div class="col howdoes-disc-content">
 						<h3>Formatting</h3>
-						<p>Once the manuscript is completed and approved by you, it is formatted to publishing standards. The book also gets a distinct look with an artistic cover, elegant font selection, and miscellaneous fine touches.</p>
+						<p>Once you approve the manuscript, we can prepare it for print or digital publication. That means arranging the chapters, styling the headings and choosing readable type. Need artwork for the front of your novel? We offer <a href="/book-cover-design" class="inline-link">book cover design</a> separately.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num" data-aos="fade-right"  data-aos-duration="6000"><span>6</span></div>
 					<div class="col howdoes-disc-content">
 						<h3>Publishing and Marketing</h3>
-						<p>After a few finishing touches, your book becomes ready to be published. A customized marketing plan is also developed.</p>
+						<p>Once the writing and agreed editorial work are finished, we deliver your manuscript. You can take it forward independently or discuss publication with our team. Authors who need additional support with book distribution or promotion can explore the relevant services separately.</p>
 					</div>
 				</div>
 			</div>
 			<div class="col-md-6 my-auto">
 				<div class="howdoes-contact text-center">
 					<div class="col-md-9 mx-auto py-3">
-						<h3>CONTACT US</h3>
-						<p>We are an internationally recognized ghostwriting, editing, and publishing agency.</p>
+						<h2>Contact Us</h2>
+						<p>Tell us about the science fiction book you're planning or the draft you've already started. Contact Bookora Publishing for a personalized quote on our sci fi writing services.</p>
 					</div>
 					<form action='/submitform' id="faram" method='POST'
                         onSubmit='javascript:document.charset="UTF-8"; return checkMandatory51982510000004090015()'

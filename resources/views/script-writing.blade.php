@@ -1,12 +1,64 @@
 @extends('components.layout')
 
-@section('title') {{'Script Writing | Script Writing Services | Bookora Publishing'}} @endsection
+@section('title') {{'Script Writing Services for Film | Bookora Publishing'}} @endsection
+@section('description'){{'Bookora Publishing offers script writing services for film, from developing your idea to editing and formatting an existing draft. Request a project quote.'}}@endsection
 
 @section('canonical')
 <link rel="canonical" href="https://bookorapublishing.com/script-writing" />
-<meta name="title" content="Script Writing | Script Writing Services | Bookora Publishing">
-<meta name="description" content="Bring your ideas to life with Bookora Publishing’s script writing services. Get engaging, professional scripts crafted for film, TV, video, and more.">
+<meta name="title" content="Script Writing Services for Film | Bookora Publishing">
 <meta name="keywords" content="script writing, script writing services">
+<style>
+    /* Script Writing page: layout support for the longer content */
+    .banner-content .main-banner-btn,
+    .ultimate-content .main-banner-btn {
+        padding: 0 !important;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 14px;
+    }
+    .banner-content .main-banner-btn a,
+    .ultimate-content .main-banner-btn a {
+        display: inline-block;
+        white-space: nowrap;
+        margin: 0;
+    }
+    .exceptional-content h2 {
+        font-size: 40px;
+        font-weight: 700;
+        color: #17154c;
+        text-transform: uppercase;
+        line-height: 50px;
+    }
+    .howdoes-contact h2 {
+        font-size: 35px;
+        font-weight: 700;
+        color: #17154c;
+        padding: 0 0 10px;
+    }
+    a.inline-link { color: #f89838; text-decoration: underline; }
+    a.inline-link:hover { color: #17154c; }
+    .processwe-bg .row > .col-md-4 { display: flex; }
+    .processwe-bg .process-cart { height: auto !important; width: 100%; }
+    .howdoes-disc p { height: auto !important; overflow: visible !important; }
+    /* CTA banner: keep text in the clear middle of the background, between the book images */
+    .cta-bg .cta-text h2,
+    .cta-bg .cta-text p {
+        max-width: 44vw;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    @media (max-width: 991.98px) {
+        .exceptional-content h2 { font-size: 28px; line-height: 36px; }
+        .howdoes-contact h2 { font-size: 28px; }
+        .cta-bg .cta-text h2,
+        .cta-bg .cta-text p { max-width: 52vw; }
+    }
+    @media (max-width: 576px) {
+        .exceptional-content h2 { font-size: 22px; line-height: 30px; }
+        .cta-bg .cta-text h2,
+        .cta-bg .cta-text p { max-width: none; }
+    }
+</style>
 @endsection
 
 @section('content')
@@ -19,9 +71,9 @@
 			<div class="col-md-6 my-auto">
 				<div class="banner-content">
 					<h5  data-aos="fade-right" data-aos-duration="2000"> <img src="/assets/images/line-2.svg" class="img-fluid px-2" alt="Bookora Publishing">Scriptwriting</h5>
-					<h1>Award Winning Script Writers at your Service</h1>
+					<h1>Professional Script Writing Services</h1>
 					<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-					<p>Bookora Publishing has worked with numerous professionals in Hollywood and beyond to create immaculate movie scripts. Our screenwriters possess the priceless knowledge and skills to transform your ideas into blockbusters.</p>
+					<p>You have a film idea you can picture clearly, but you’re still figuring out what happens between the opening scene and the ending. Or you’ve written a draft and can tell something needs work, even if you can’t pinpoint where. Bookora Publishing offers script writing services for both stages. We can write the screenplay from your idea. If you already have pages, ask us about an edit, a proofread, or a formatting check. Request a quote for whichever work you need.</p>
 
 					<div class="main-banner-btn ">
 	<div class="service-btn">
@@ -121,9 +173,9 @@ event.charCode < 91) || (event.charCode > 96 && event.charCode < 123)" required>
 	<div class="container">
 		<div class="row">
            <div class="main-heading col-md-12 text-center">
-                <h2 data-aos="zoom-in-up" data-aos-duration="1000">Prestigious Scriptwriters for Hire</h2>
+                <h2 data-aos="zoom-in-up" data-aos-duration="1000">Turn Your Film Idea Into a Screenplay</h2>
                 <br>
-                <p>Our movie script ghost-writers have helped several clients win prestigious awards in Hollywood and beyond.</p>
+                <p>A premise or rough outline gives us enough to talk through a new script. Already writing scenes? Show us the page you stumbled over during a read-through, or the moment someone needed you to explain afterward. Mark anything on those pages you want to keep.</p>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
 			</div>
 			<div class="col-md-6 ultimate-main-img my-auto">
@@ -131,10 +183,9 @@ event.charCode < 91) || (event.charCode > 96 && event.charCode < 123)" required>
 			</div>
 			<div class="col-md-6 my-auto">
 				<div class="exceptional-content">
-					<h5  data-aos="fade-right" data-aos-duration="2000"> <img src="/assets/images/line-2.svg" class="img-fluid px-2" alt="Bookora Publishing">A Team of Expert Scriptwriters</h5>
-					<h3>We Write For The Big Screen</h3>
+					<h2>Work With a Professional Screenwriter</h2>
 					<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-					<p>Bookora Publishing takes pride in having invaluable scriptwriters in our team. <br><br> We assist people with noteworthy movie ideas by penning down their ideas in a proper screenwriting format, as per the industry standards.  Bookora Publishing takes pride in having invaluable scriptwriters in our team. </p>
+					<p>If you’re looking for a screenwriter for hire, start with the part of the film you keep coming back to. It might be the choice your main character makes halfway through, or an ending you can see clearly even though you haven’t worked out how to get there. We’ll want to know what drew you to that character and what they stand to lose. Bring the scenes you’ve written and any notes on genre or tone. If there’s a moment you feel strongly about, the writer can use it as an anchor for the scenes around it. <br><br> An outline might say that a daughter finally confronts her father. On the page, she might wait until he’s halfway out the door, say the one thing she meant to keep to herself, then stop to see if he turns around. The writer has to decide what makes her speak at that moment and how much she’ll let him hear. Even the length of the silence can change how the scene lands. If you’re also working in prose, our <a href="/ghostwriting-services" class="inline-link">ghostwriting services</a> page covers how we develop manuscripts from notes and outlines. <br><br> With a draft, we can get straight to the pages that are giving you trouble. Maybe two characters sound alike. Maybe readers follow the first act and then lose track of what the main character wants. Or you might be happy with the story and just need a close read before you send it out. Point us to the pages you want help with and the parts you’d rather keep. We can then work out how much of the script the edit needs to cover.</p>
 				</div>
 				<div class="exceptional-icon-inner">
 	<div class="exceptional-icon row">
@@ -200,9 +251,9 @@ counter("count1", 0, 10 , 3000);
 	<div class="container">
 		<div class="row">
 			<div class="cta-text text-center">
-				<h2>Have a Story That’s Worth Telling?</h2>
+				<h2>Tell Us About Your Film</h2>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-				<p>We write your story in a way that renders the readers utterly spellbound.</p>
+				<p>Use the project message to give us the film’s premise and say what’s on paper so far. A problem scene is worth naming here. So is a date you need the script by.</p>
 				<div class=" cta-btn pt-3">
 					<div class="contact-btn">
 						<a href="javascript:;" class="top-btn-1" title="Live Chat" target="_self" onclick="setButtonURL();"> Live Chat</a>
@@ -225,9 +276,9 @@ counter("count1", 0, 10 , 3000);
     <div class="container">
         <div class="row">
             <div class="main-heading col-md-12 text-center py-3 col-md-9 mx-auto">
-                <h2  data-aos="zoom-in-up" data-aos-duration="1000">WHAT YOU GET WITH OUR WRITING SERVICE</h2>
+                <h2  data-aos="zoom-in-up" data-aos-duration="1000">What You Get With Our Script Writing Services</h2>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-                <p>Bookora Publishing is the unparalleled leader in writing services because we prioritize the quality of work and client satisfaction.</p>
+                <p>Before you choose a script writing company, find out what you’ll see along the way. Find out how to give notes and what files you’ll receive.</p>
 			</div>
             <div class="col-md-4">
                 <div class="process-cart">
@@ -235,7 +286,7 @@ counter("count1", 0, 10 , 3000);
                     <h2>01</h2>
                     <h4>Experience</h4>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>Our ghostwriters hold immense experience in working with esteemed authors and aspiring writers alike.</p>
+                    <p>A line of dialogue can get in the way of an action that already tells the audience what happened. We look for moments like that. We also look for the reverse, when a character makes a big decision and the audience needs to see what led to it.</p>
                 </div>
             </div>
             <div class="col-md-4">
@@ -244,7 +295,7 @@ counter("count1", 0, 10 , 3000);
                     <h2>02</h2>
                     <h4>Availability</h4>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>We are always just a phone call away from you. Have any queries? Contact Now.</p>
+                    <p>Questions come up between drafts. You might read the same scene a day later and realize why a line bothers you. Before we begin, ask who to contact when that happens, how to send your notes, and when to expect the next update.</p>
                 </div>
             </div>
             <div class="col-md-4">
@@ -253,7 +304,7 @@ counter("count1", 0, 10 , 3000);
                     <h2>03</h2>
                     <h4>Unlimited Revisions</h4>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>You can ask us for revisions until you are completely satisfied. No questions asked.</p>
+                    <p>If a scene feels wrong, describe the moment where it lost you. Maybe a character gives in too easily or says something they’d normally keep to themselves. A specific note gives the writer a place to start. Check the revision terms for your project before work begins.</p>
                 </div>
             </div>
 
@@ -263,7 +314,7 @@ counter("count1", 0, 10 , 3000);
                     <h2>04</h2>
                     <h4>Research</h4>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>We do not begin working on your project without undergoing thorough research.</p>
+                    <p>Who gets to stay in the room during a hospital scene? The answer can change what a character hears and what they do next. We look into details like that when they affect the story, including how people spoke in the period or what they could do in that setting. Your firsthand knowledge can help us get those choices right.</p>
                 </div>
             </div>
             <div class="col-md-4">
@@ -272,7 +323,7 @@ counter("count1", 0, 10 , 3000);
                     <h2>05</h2>
                     <h4>Ownership</h4>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>You always remain the rightful owner of the book and can use your own byline.</p>
+                    <p>If you’re bringing in another writer or sending the script to a producer, you’ll want to know who owns the work and how writing credit is handled. Ask us to go over both points in your project agreement before you begin.</p>
                 </div>
             </div>
             <div class="col-md-4">
@@ -281,7 +332,7 @@ counter("count1", 0, 10 , 3000);
                     <h2>06</h2>
                     <h4>Trust</h4>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>You can trust us with sensitive information as we are bound by a strict non-disclosure policy.</p>
+                    <p>A short description is enough for an initial conversation. You may be working with personal events or an idea you’ve never shared. If you need a confidentiality agreement, bring it up before you send the screenplay or any private background material.</p>
                 </div>
             </div>
         </div>
@@ -294,9 +345,9 @@ counter("count1", 0, 10 , 3000);
 			<div class="col-md-6 my-auto">
 				<div class="ultimate-content">
 					<!-- <h5><img src="/assets/images/line-2.svg" class="img-fluid px-2" alt="Bookora Publishing">Our troupe of diversified songwriters encompasses virtually every genre of music. </h5> -->
-					<h2>Scriptwriting 101</h2>
+					<h2>Script Development and Screenplay Editing</h2>
 					<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-					<p>Many people are bestowed with unimaginable creativity and possess the potential to write a breath-taking movie script. However, the lack of industry knowledge and proper art of scriptwriting keeps them from realizing their potential. <br><br>Bookora Publishing offers scriptwriting services to assist those with wonderful ideas by transforming their thoughts into a properly formatted movie script.  <br><br> Have you already written a workable movie script but want to give it a professional overhaul? Our scriptwriters can format, edit, and proofread your script to make it presentable to the producers. <br><br>Contact us now and get your ideas written into the script by our brilliant scriptwriters.</p>
+					<p>Develop a script from a premise or outline. Say your story follows a mechanic who finds a missing person’s car. That gives us an event. What he does after he finds it gives us a story to follow. What makes him look inside? Why would he keep what he finds to himself? Who notices that he’s hiding something? The answers can give us the next few scenes, with each decision making the next one harder. <br><br> An outline can show us where a decision happens too fast or where one scene doesn’t quite lead to the next. With a few notes, we can start by talking through the main conflict and the scenes you already want in the film. You can also explore our <a href="/screen-writing" class="inline-link">screenwriting services</a> for more on developing a story for the screen. <br><br> We also offer video script writing services. When requesting a quote, include your target runtime. <br><br> Edit the story and dialogue in an existing draft. Sometimes the scene you like most is doing a job another scene already does. A reveal can also come before the audience knows what’s at stake. We read the full draft to see what each scene adds. Sometimes the reveal belongs a few pages later. Sometimes a scene needs more time, or a beat can go because an earlier scene already made the point. <br><br> When two characters sound alike, ask what each wants from the other in that scene. A character who needs a favor might dodge a direct question because an honest answer would end the conversation. The way each person handles that moment can distinguish their voices and show the relationship. We’ll discuss how far to take the edit and which scenes you want to keep intact. <br><br> Once the story and dialogue are settled, we proofread and format the script. On a close read, we might find that a character’s name has picked up an extra letter halfway through, or that a line sits under the wrong speaker’s name. It’s also the time to catch smaller errors, like a typo that stops someone mid-line at a read-through. <br><br> Formatting gives the reader a way to follow the page at a glance. The scene heading gives the location and time. Action lines carry what can be seen or heard. Character cues show who speaks. If the text is settled, you can ask us about formatting alone. For a read-through or a handoff to a collaborator, put any file requirements in the quote request.</p>
 					<div class="main-banner-btn col-md-11">
 						<div class="service-btn">
 							<a href="#" data-bs-toggle="modal" data-bs-target="#exampleModal"> GET STARTED</a>
@@ -315,65 +366,67 @@ counter("count1", 0, 10 , 3000);
 </section>
 <!-- Ultimate End -->
 <!-- Testimonial Start -->
-<x-testimonials></x-testimonials><!-- Testimonial End -->
+<x-testimonials
+    heading="What Our Clients Say"
+    :intro="new \Illuminate\Support\HtmlString('The <a href=\'/testimonials\' class=\'inline-link\'>client testimonials</a> cover Bookora’s writing, editing, and publishing work. They give you a sense of what it was like to stay in touch with the team and give feedback during a project.')"></x-testimonials><!-- Testimonial End -->
 <!-- How Does It Work Start -->
 <section class="howdoes-bg">
 	<div class="container">
 		<div class="row">
 			<div class="col-md-8 mx-auto howdoes-header text-center">
-				<h2 data-aos="zoom-in-up" data-aos-duration="1000">We Make Writing Simpler </h2>
+				<h2 data-aos="zoom-in-up" data-aos-duration="1000">How We Write and Revise Your Screenplay</h2>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-				<p>Bookora Publishing offers writing services that accompany you at every stage of your journey, from ghostwriting, formatting, and cover designs, to marketing and publishing. Give us a call now to embark on your journey towards success.</p>
+				<p>A new script starts with story decisions. A revision starts with the pages you want to change. You might also be at the point where a proofread and a format check are all that’s left. The length of the script, the work involved, and your deadline help shape the quote and timeline.</p>
 			</div>
 			<div class="col-md-6 pt-5">
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num" data-aos="fade-right"  data-aos-duration="1000"><span>1</span></div>
 					<div class="col howdoes-disc-content">
-						<h3 data-aos="fade-right">Briefing</h3>
-						<p>Fill in a few important details about your book and let our project manager guide you from that moment forward.</p>
+						<h3 data-aos="fade-right">Project Brief</h3>
+						<p>Send a short summary with whatever you have written so far. Add the intended format and length if you know them. Flag any scene or character that needs to stay, and give us the date if you’re working to a deadline.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num"  data-aos="fade-right"  data-aos-duration="2000"><span>2</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>Selection and Research</h3>
-						<p>Our strategists select the perfect ghost-writer for your project. The selected writer then delves into extensive research and crafts an outline for your work.</p>
+						<h3>Story Direction</h3>
+						<p>This is where we agree on what the work should do. On a new script, we talk through what the main character wants, what stands in their way, and how you want the film to feel. On a draft, the conversation can begin with the pages where you’ve spotted a problem.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num"  data-aos="fade-right"  data-aos-duration="3000"><span>3</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>First Chapter Approval</h3>
-						<p>The writer pens down the first chapter with the hope of captivating the readers to yearn for more. </p>
+						<h3>Draft or Edit</h3>
+						<p>Once we’ve agreed on the direction, the writer can start putting scenes and dialogue on the page. On an editing job, we’ll use your draft and work through the changes we discussed. You can point out any lines or moments you’d like us to preserve.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num"  data-aos="fade-right"  data-aos-duration="4000"><span>4</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>Editing and Proofreading</h3>
-						<p>As the writer is crafting your masterpiece, our editors are invested in scrutinizing your book for a critical review.</p>
+						<h3>Client Review</h3>
+						<p>Read the new pages with the original brief nearby. Flag what feels right so we know what to keep. Where something feels off, point to the page and explain what pulled you out of the scene. A line that trips you up aloud is as useful to flag as a choice you can’t see the character making.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num"  data-aos="fade-right"  data-aos-duration="5000"><span>5</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>Formatting</h3>
-						<p>Once the manuscript is completed and approved by you, it is formatted to publishing standards. The book also gets a distinct look with an artistic cover, elegant font selection, and miscellaneous fine touches.</p>
+						<h3>Proofread and Format</h3>
+						<p>If you’ve asked for a proofread and formatting pass, we look for errors left over from revisions and check the layout. Scene headings and character cues get a consistency check, too. Pass along any formatting instructions from the people who’ll be reading it.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num" data-aos="fade-right"  data-aos-duration="6000"><span>6</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>Publishing and Marketing</h3>
-						<p>After a few finishing touches, your book becomes ready to be published. A customized marketing plan is also developed.</p>
+						<h3>Final Delivery</h3>
+						<p>At handoff, check that the final version covers the work you agreed on. If another writer or a production team will pick up the script, find out what file format they need and share it before work begins. We can then confirm what you’ll receive.</p>
 					</div>
 				</div>
 			</div>
 			<div class="col-md-6 my-auto">
 				<div class="howdoes-contact text-center">
 					<div class="col-md-9 mx-auto py-3">
-						<h3>CONTACT US</h3>
-						<p>We are an internationally recognized ghostwriting, editing, and publishing agency.</p>
+						<h2>Request a Scriptwriting Quote</h2>
+						<p>Tell us what the film is about and whether you’re starting with an idea or working from a draft. Add the work you want quoted and any deadline you need us to consider.</p>
 					</div>
 					<form action='/submitform' id="faram" method='POST'
                         onSubmit='javascript:document.charset="UTF-8"; return checkMandatory51982510000004090015()'

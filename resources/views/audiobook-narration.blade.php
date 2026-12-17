@@ -1,12 +1,63 @@
 @extends('components.layout')
 
-@section('title') {{'Professional Audiobook Narration | Bookora Publishing'}} @endsection
+@section('title') {{'Audiobook Narration Services at Bookora Publishing'}} @endsection
+@section('description'){{'Bookora Publishing offers audiobook narration services. Discuss voice selection, recording, and editing for your book, then request a project quote.'}}@endsection
 
 @section('canonical')
 <link rel="canonical" href="https://bookorapublishing.com/audiobook-narration" />
-<meta name="title" content="Professional Audiobook Narration | Bookora Publishing">
-<meta name="description" content="Explore professional audiobook narration from Bookora Publishing for engaging solo, duet, multicast, and full-cast narration tailored to your book.">
+<meta name="title" content="Audiobook Narration Services at Bookora Publishing">
 <meta name="keywords" content="Audiobook production services, Audiobook conversion services, Audiobook Narration">
+<style>
+    /* Audiobook Narration page: layout support for the longer content */
+    .banner-content .main-banner-btn,
+    .ultimate-content .main-banner-btn {
+        padding: 0 !important;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 14px;
+    }
+    .banner-content .main-banner-btn a,
+    .ultimate-content .main-banner-btn a {
+        display: inline-block;
+        white-space: nowrap;
+        margin: 0;
+    }
+    .ultimate-content h3.sub-heading {
+        font-size: 24px;
+        font-weight: 700;
+        color: #17154c;
+        padding: 20px 0 8px;
+    }
+    .howdoes-contact h2 {
+        font-size: 35px;
+        font-weight: 700;
+        color: #17154c;
+        padding: 0 0 10px;
+    }
+    a.inline-link { color: #f89838; text-decoration: underline; }
+    a.inline-link:hover { color: #17154c; }
+    .processwe-bg .row > .col-md-4 { display: flex; }
+    .processwe-bg .process-cart { height: auto !important; width: 100%; }
+    .howdoes-disc p { height: auto !important; overflow: visible !important; }
+    /* CTA banner: keep text in the clear middle of the background, between the book images */
+    .cta-bg .cta-text h2,
+    .cta-bg .cta-text p {
+        max-width: 44vw;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .cta-bg .cta-btn { justify-content: center; gap: 24px; }
+    @media (max-width: 991.98px) {
+        .ultimate-content h3.sub-heading { font-size: 21px; }
+        .howdoes-contact h2 { font-size: 28px; }
+        .cta-bg .cta-text h2,
+        .cta-bg .cta-text p { max-width: 52vw; }
+    }
+    @media (max-width: 576px) {
+        .cta-bg .cta-text h2,
+        .cta-bg .cta-text p { max-width: none; }
+    }
+</style>
 @endsection
 
 @section('content')
@@ -19,19 +70,16 @@
 			<div class="col-md-6 my-auto">
 				<div class="banner-content">
 					<h5  data-aos="fade-right" data-aos-duration="2000"> <img src="/assets/images/line-2.svg" class="img-fluid px-2" alt="Bookora Publishing">Audiobook Narration</h5>
-					<h1>Exceptional Audiobook Narration Services</h1>
+					<h1>Audiobook Narration Services That Bring Your Book to Life</h1>
 					<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-					<p>Bookora Publishing sports a massively talented team of audiobook narrators that render the listeners spellbound with the apt tone, delivery, and diction.</p>
+					<p>Your book needs a voice that listeners connect with. Bookora Publishing’s audiobook narration services carry its tone, personality, and purpose into the recording. Whether you’ve written a novel, memoir, or practical guide, we help you find a professional audiobook narrator who suits your work. Share your manuscript and tell us how you want it to sound. From there, we’ll explore voices and narration styles, then plan production around your book and audience.</p>
 
 					<div class="main-banner-btn ">
-	<div class="service-btn">
-	    <a href="javascript:;" class="top-btn-1" title="Live Chat" target="_self" onclick="setButtonURL();"> CHAT NOW</a>
-	</div>
 	<div class="contact-btn">
-		<a href="#" data-bs-toggle="modal" data-bs-target="#exampleModal"> GET A QUOTE</a>
+		<a href="#" data-bs-toggle="modal" data-bs-target="#exampleModal"> REQUEST A QUOTE</a>
 	</div>
 	<div class="service-btn">
-		<a href="/contact"> CONTACT US </a>
+	    <a href="javascript:;" class="top-btn-1" title="Live Chat" target="_self" onclick="setButtonURL();"> LIVE CHAT</a>
 	</div>
 </div>									<div class="trust-pilots-link">
 					    <ul>
@@ -121,9 +169,9 @@ event.charCode < 91) || (event.charCode > 96 && event.charCode < 123)" required>
 	<div class="container">
 		<div class="row">
            <div class="main-heading col-md-12 text-center">
-                <h2 data-aos="zoom-in-up" data-aos-duration="1000">A Team of Award-Winning Narrators</h2>
+                <h2 data-aos="zoom-in-up" data-aos-duration="1000">Audiobook Production Services From Script to Finished Audio</h2>
                 <br>
-                <p>Our narrators have worked with renowned publishing companies to narrate your favorite audiobooks, from textbooks to classics.</p>
+                <p>Your book already has a voice on the page. An audiobook gives that voice pace, expression, and presence. A thoughtful pause can build suspense. A change in emphasis can make an explanation easier to follow. These choices help the writing sound natural aloud. Our audiobook narration services begin with your manuscript, its listeners, and the experience you want to give them.</p>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
 			</div>
 			<div class="col-md-6 ultimate-main-img my-auto">
@@ -131,10 +179,8 @@ event.charCode < 91) || (event.charCode > 96 && event.charCode < 123)" required>
 			</div>
 			<div class="col-md-6 my-auto">
 				<div class="exceptional-content">
-					<h5  data-aos="fade-right" data-aos-duration="2000"> <img src="/assets/images/line-2.svg" class="img-fluid px-2" alt="Bookora Publishing">Spellbinding Audiobook Narration </h5>
-					<h3>Audiobook Narration That Livens Up Your Story</h3>
-					<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-					<p>Our narrators do not just read the text but they strive to match the character’s attitude along with the required tone and delivery of the dialogues. Whether it’s a single narration or a group one, our writers make sure that your book is voiced with perfection. <br><br>Our narrators work with you to create an audiobook that engages and captivates the listeners. Contact us now to get your book narrated by the best in the business.</p>
+					<p>Our audiobook creation services follow one plan, covering the choice of narrator through recording, audio editing, and final file preparation. We’ll discuss what your book needs at each stage. For a business guide, the delivery might be steady and confident. A memoir may need warmth and restraint. Character-driven fiction may need a wider performance range. Your goals help shape the approach, while the proposal sets out the included services and deliverables.</p>
+					<p>Authors, publishers, and rights holders can come to us with a completed manuscript and an idea of their preferred sound. Before recommending an approach, we’ll ask about your word count, narration format, budget, and release plans. The book’s length, casting, production work, and review needs all affect the price and schedule. If you need <a href="/book-publishing" class="inline-link">book publishing support</a>, we can discuss that as a separate service. You can ask questions about each stage before deciding to proceed.</p>
 				</div>
 				<div class="exceptional-icon-inner">
 	<div class="exceptional-icon row">
@@ -200,18 +246,15 @@ counter("count1", 0, 10 , 3000);
 	<div class="container">
 		<div class="row">
 			<div class="cta-text text-center">
-				<h2>Have a Story That’s Worth Telling?</h2>
+				<h2>Ready to Give Your Book a Voice</h2>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-				<p>We write your story in a way that renders the readers utterly spellbound.</p>
+				<p>Tell us about your book, your preferred narration style, and your release plans. We’ll help you explore a suitable approach and identify the details needed for a project quote. Start the conversation with Bookora Publishing about your audiobook.</p>
 				<div class=" cta-btn pt-3">
-					<div class="contact-btn">
-						<a href="javascript:;" class="top-btn-1" title="Live Chat" target="_self" onclick="setButtonURL();"> Live Chat</a>
-					</div>
-					<div class="contact-btn">
-						<a href="tel:+16266860175"> Call us: (626) 686-0175 </a>
-					</div>
 					<div class="service-btn">
 						<a href="#" data-bs-toggle="modal" data-bs-target="#exampleModal"> GET STARTED</a>
+					</div>
+					<div class="contact-btn">
+						<a href="javascript:;" class="top-btn-1" title="Live Chat" target="_self" onclick="setButtonURL();"> Live Chat</a>
 					</div>
 				</div>
 			</div>
@@ -225,35 +268,35 @@ counter("count1", 0, 10 , 3000);
     <div class="container">
         <div class="row">
             <div class="main-heading col-md-12 text-center py-3 col-md-9 mx-auto">
-                <h2  data-aos="zoom-in-up" data-aos-duration="1000">WHAT YOU GET WITH OUR WRITING SERVICE</h2>
+                <h2  data-aos="zoom-in-up" data-aos-duration="1000">What You Get With Our Audiobook Narration Services</h2>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-                <p>Bookora Publishing is the unparalleled leader in writing services because we prioritize the quality of work and client satisfaction.</p>
+                <p>Choosing an audiobook narration company means choosing how your work will sound to listeners. We help you consider the voice, recording quality, review process, and delivery details that matter to your book.</p>
 			</div>
             <div class="col-md-4">
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>01</h2>
-                    <h4>Experience</h4>
+                    <h4>A Voice Matched to Your Book</h4>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>Our ghostwriters hold immense experience in working with esteemed authors and aspiring writers alike.</p>
+                    <p>The right performance starts with understanding your manuscript. A conversational voice may suit your book; another manuscript may need a more dramatic reading. Your genre and audience help us narrow the choice of audiobook voice actors. Tone and character requirements also guide the decision.</p>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>02</h2>
-                    <h4>Availability</h4>
+                    <h4>Recording for Clarity and Consistency</h4>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>We are always just a phone call away from you. Have any queries? Contact Now.</p>
+                    <p>Listeners should hear every word clearly, with consistent delivery. That’s the focus of our audiobook recording services. We pay attention to recording conditions, pace, and pronunciation so listeners can follow the text, using the direction you’ve agreed throughout.</p>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>03</h2>
-                    <h4>Unlimited Revisions</h4>
+                    <h4>Audio Editing and Quality Review</h4>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>You can ask us for revisions until you are completely satisfied. No questions asked.</p>
+                    <p>A stumble or stray sound can distract a listener. Depending on the agreed work, our audiobook editing services correct mistakes, remove noise, and smooth out rough transitions. We check the recording against your manuscript for missing words or passages that need another take.</p>
                 </div>
             </div>
 
@@ -261,27 +304,27 @@ counter("count1", 0, 10 , 3000);
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>04</h2>
-                    <h4>Research</h4>
+                    <h4>Approval at Defined Stages</h4>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>We do not begin working on your project without undergoing thorough research.</p>
+                    <p>You’ll have set points to listen and give feedback on the performance. Use those reviews to comment on the voice and pronunciation, or explain where the delivery needs adjusting. The project agreement explains the correction process and which revisions are included. You’ll know when to listen, review, and respond.</p>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>05</h2>
-                    <h4>Ownership</h4>
+                    <h4>Clearly Defined Audio Deliverables</h4>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>You always remain the rightful owner of the book and can use your own byline.</p>
+                    <p>Know what you’ll receive before production begins. Your proposal lists the agreed audio files, chapter organization, credits, and other materials. We ask where you plan to release the audiobook so the scope includes the file preparation it needs.</p>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="process-cart">
                     <span>STEP</span>
                     <h2>06</h2>
-                    <h4>Trust</h4>
+                    <h4>Clear Communication and Usage Terms</h4>
                     <img class="flip-box-img img-fluid py-3 " src="/assets/images/line-4.webp" alt="Bookora Publishing">
-                    <p>You can trust us with sensitive information as we are bound by a strict non-disclosure policy.</p>
+                    <p>We set out the milestones and delivery arrangements, including who provides feedback, so you can follow each stage of the work. Your agreement also records the applicable confidentiality and audio usage terms, giving you a clear basis for planning your audiobook’s release.</p>
                 </div>
             </div>
         </div>
@@ -294,27 +337,23 @@ counter("count1", 0, 10 , 3000);
 			<div class="col-md-6 my-auto">
 				<div class="ultimate-content">
 					<!-- <h5><img src="/assets/images/line-2.svg" class="img-fluid px-2" alt="Bookora Publishing">Our troupe of diversified songwriters encompasses virtually every genre of music. </h5> -->
-					<h2>Expert Audiobook Narrators for Hire</h2>
+					<h2>Find an Audiobook Narrator for Hire Who Fits Your Book</h2>
 					<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-					<p>Our spectacular team of audiobook narrators is preferred by several bestselling authors because of their quality of work. They thoroughly read your script and construct a plan for dialogue delivery, narrating style, and character portrayals. <br> <br>Our spectacular team of audiobook narrators is preferred by several bestselling authors because of their quality of work. They thoroughly read your script and construct a plan for dialogue delivery, narrating style, and character portrayals. <br><br>Contact us now to get your book narrated by the experts from Bookora Publishing. We offer different kinds of narration including but not limited to: </p>
-					<ul class="ultimate-ul">
-                        <div class="row">
-                            <div class="col-md-6 ">
-                                <li>Solo Narration</li>
-                                <li>Duet Narration</li>
-                            </div>
-                            <div class="col-md-6 ">
-                                <li>Multicast Narration</li>
-                                <li>Full-Cast Narration</li>
-                            </div>
-                        </div>
-                    </ul>
+					<p>The narration format shapes how listeners experience your work. Our book voice over services help you explore a single narrator or a cast with distinct voices. Your genre and budget matter, as do the viewpoints and character exchanges in your book. We’ll discuss availability and production needs once you have a format in mind.</p>
+					<h3 class="sub-heading">Solo Narration</h3>
+					<p>In solo narration, the same person reads the whole book, giving listeners one voice to follow across chapters. For fiction, a change of tone or rhythm can separate characters. Nonfiction tends to need a clear reading that keeps the listener connected. Memoirs, guides, business books, and novels can all work in this format. The narrator’s range and delivery should fit the demands of your manuscript. For books in a series, consider how the same voice could support continuity across titles.</p>
+					<h3 class="sub-heading">Duet Narration</h3>
+					<p>Duet narration can give assigned characters their own consistent voices across scenes. Each performer speaks the roles agreed for the production, allowing conversations to move between voices. It can work well when relationships and dialogue drive the story. We settle character assignments before recording, including who will read the narrative passages. We also plan how to coordinate the recordings so the performances fit together throughout the book.</p>
+					<h3 class="sub-heading">Multicast Narration</h3>
+					<p>Several narrators share the book’s chapters, viewpoints, or roles, as agreed in the production plan. Hearing another voice can signal a new perspective, particularly in a story with several central characters. We map out who reads each passage and how the performances connect. Between narrators, pronunciation and pacing need to stay consistent, as do character choices, so the recording holds together when the perspective changes.</p>
+					<h3 class="sub-heading">Narration With a Full Cast</h3>
+					<p>Each character or role has an assigned performer in a full-cast recording. The performance comes from their interactions. Books with extensive dialogue may benefit from this approach. Casting and coordination become a larger part of the production, so we discuss the scale of your project early. Music and sound effects are separate creative choices. Their availability, permissions, and production costs need to be agreed before they become part of your audiobook.</p>
 					<div class="main-banner-btn col-md-11">
 						<div class="service-btn">
 							<a href="#" data-bs-toggle="modal" data-bs-target="#exampleModal"> GET STARTED</a>
 						</div>
 						<div class="ultimate-btn">
-							<a href="javascript:;" class="top-btn-1" title="Live Chat" target="_self" onclick="setButtonURL();"> FREE CONSULTING</a>
+							<a href="javascript:;" class="top-btn-1" title="Live Chat" target="_self" onclick="setButtonURL();"> DISCUSS YOUR PROJECT</a>
 						</div>
 					</div>
 				</div>
@@ -327,65 +366,65 @@ counter("count1", 0, 10 , 3000);
 </section>
 <!-- Ultimate End -->
 <!-- Testimonial Start -->
-<x-testimonials></x-testimonials><!-- Testimonial End -->
+<x-testimonials heading="What Authors Say About Working With Us" :intro="new \Illuminate\Support\HtmlString('Explore our <a href=\'/testimonials\' class=\'inline-link\'>client testimonials</a> for perspectives on working with Bookora Publishing. Ask us about audiobook examples when discussing the approach for your project.')"></x-testimonials><!-- Testimonial End -->
 <!-- How Does It Work Start -->
 <section class="howdoes-bg">
 	<div class="container">
 		<div class="row">
 			<div class="col-md-8 mx-auto howdoes-header text-center">
-				<h2 data-aos="zoom-in-up" data-aos-duration="1000">We Make Writing Simpler </h2>
+				<h2 data-aos="zoom-in-up" data-aos-duration="1000">How We Turn Your Manuscript Into an Audiobook</h2>
 				<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-				<p>Bookora Publishing offers writing services that accompany you at every stage of your journey, from ghostwriting, formatting, and cover designs, to marketing and publishing. Give us a call now to embark on your journey towards success.</p>
+				<p>A clear workflow helps you understand what happens next. Your manuscript and the agreed scope shape the plan for our audiobook production services. That plan assigns responsibility for each stage and sets milestones and review points before recording begins.</p>
 			</div>
 			<div class="col-md-6 pt-5">
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num" data-aos="fade-right"  data-aos-duration="1000"><span>1</span></div>
 					<div class="col howdoes-disc-content">
-						<h3 data-aos="fade-right">Briefing</h3>
-						<p>Fill in a few important details about your book and let our project manager guide you from that moment forward.</p>
+						<h3 data-aos="fade-right">Reviewing Your Manuscript and Defining the Project</h3>
+						<p>Send your finished manuscript and tell us its word count, genre, audience, and your preferred release date. Add notes on accents, character voices, or pronunciation. We’ll discuss how tables, illustrations, and footnotes might work for listeners. From this brief, we recommend a narration approach and prepare a proposal for the work, estimated schedule, and costs. We also establish who will provide feedback.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num"  data-aos="fade-right"  data-aos-duration="2000"><span>2</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>Selection and Research</h3>
-						<p>Our strategists select the perfect ghost-writer for your project. The selected writer then delves into extensive research and crafts an outline for your work.</p>
+						<h3>Narrator Selection and Voice Approval</h3>
+						<p>We start with what the voice needs to do for your book. Listen for clear speech and the emotional range your book needs. A conversational style should fit the material, too. If samples or auditions are part of your proposal, listen to them to compare the voices. We’ll settle the narrator or cast and record the creative decisions before recording starts.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num"  data-aos="fade-right"  data-aos-duration="3000"><span>3</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>First Chapter Approval</h3>
-						<p>The writer pens down the first chapter with the hope of captivating the readers to yearn for more. </p>
+						<h3>Reviewing a Sample and Confirming Direction</h3>
+						<p>If your project includes a sample stage, hear the reading early and tell us what should change. Include specific comments on pace and emphasis, as well as pronunciation and character voices. Use a pronunciation guide for names, technical terms, and unfamiliar places. Settling these points gives the narrator a reference for later chapters and can reduce changes further into recording.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num"  data-aos="fade-right"  data-aos-duration="4000"><span>4</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>Editing and Proofreading</h3>
-						<p>As the writer is crafting your masterpiece, our editors are invested in scrutinizing your book for a critical review.</p>
+						<h3>Recording Your Complete Audiobook</h3>
+						<p>The agreed manuscript and approved direction guide the recording. Our audiobook recording services maintain that tone between chapters while allowing the delivery to change with the mood or subject. The project’s communication and review schedule tells you when feedback is needed. If you change the manuscript once recording has started, we’ll discuss the effect on cost or timing.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num"  data-aos="fade-right"  data-aos-duration="5000"><span>5</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>Formatting</h3>
-						<p>Once the manuscript is completed and approved by you, it is formatted to publishing standards. The book also gets a distinct look with an artistic cover, elegant font selection, and miscellaneous fine touches.</p>
+						<h3>Audio Editing and Mastering</h3>
+						<p>The audio then moves into editing for final review. Our audiobook editing services may include reading corrections, removal of distracting sounds, chapter assembly, and checks against your manuscript, as agreed. Mastering is carried out to the intended destination’s specifications when it’s included. If any passage needs recording again, the agreed correction process applies.</p>
 					</div>
 				</div>
 				<div class="howdoes-disc row">
 					<div class="col-md-2 howdoes-disc-num" data-aos="fade-right"  data-aos-duration="6000"><span>6</span></div>
 					<div class="col howdoes-disc-content">
-						<h3>Publishing and Marketing</h3>
-						<p>After a few finishing touches, your book becomes ready to be published. A customized marketing plan is also developed.</p>
+						<h3>Approving and Receiving the Finished Audio</h3>
+						<p>Review the finished audio and send any corrections within the agreed period. After approval, you receive the files and materials in your proposal. We’ll clarify whether uploading, distribution, and account setup are included or need separate support. If you’re planning promotion alongside the release, ask about <a href="/book-marketing" class="inline-link">book marketing services</a> as a separate next step.</p>
 					</div>
 				</div>
 			</div>
 			<div class="col-md-6 my-auto">
 				<div class="howdoes-contact text-center">
 					<div class="col-md-9 mx-auto py-3">
-						<h3>CONTACT US</h3>
-						<p>We are an internationally recognized ghostwriting, editing, and publishing agency.</p>
+						<h2>Discuss Your Audiobook Project</h2>
+						<p>Ready to explore audiobook narration services for your book? Tell us your book’s word count and genre, the voice you’d like, and your planned release date. Please include any pronunciation concerns. Bookora Publishing can help you choose an approach and understand what the project would cover, with a quote as the next step.</p>
 					</div>
 					<form action='/submitform' id="faram" method='POST'
                         onSubmit='javascript:document.charset="UTF-8"; return checkMandatory51982510000004090015()'
@@ -429,7 +468,7 @@ counter("count1", 0, 10 , 3000);
                             <label for="floatingTextarea2">Message </label>
                         </div>
                         <div class="howdoes-contact-btn">
-                            <button type="submit">SEND MESSAGE</button>
+                            <button type="submit">REQUEST MY AUDIOBOOK QUOTE</button>
                         </div>
                         <script>
                             function validateEmail51982510000004090015() {

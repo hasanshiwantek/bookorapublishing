@@ -1,8 +1,10 @@
 @extends('components.layout')
 
-@section('title') {{'Book Store'}} @endsection
+@section('title') {{'Online Book Store | Fiction & Nonfiction | Bookora'}} @endsection
+@section('description'){{'Explore the Bookora Publishing online book store for fiction, nonfiction, and children’s books. Browse titles, read descriptions, and find purchase links.'}}@endsection
 @section('canonical')
 <link rel="canonical" href="https://bookorapublishing.com/book-store" />
+<meta name="title" content="Online Book Store | Fiction &amp; Nonfiction | Bookora">
 <style>
     /* .book-card img{
         max-width: 100%;
@@ -203,6 +205,42 @@
             padding: 30px 0!important;
         }
     }
+    /* Online Book Store page: content sections */
+    .banner-content .main-banner-btn { padding: 0 !important; justify-content: flex-start; flex-wrap: wrap; gap: 14px; }
+    .banner-content .main-banner-btn a { display: inline-block; white-space: nowrap; margin: 0; }
+    a.inline-link { color: #f89838; text-decoration: underline; }
+    a.inline-link:hover { color: #17154c; }
+    .bs-section { padding: 80px 0; }
+    .bs-section .main-heading h2 { font-size: 40px; font-weight: 700; color: #17154c; }
+    .bs-section p { font-size: 17px; line-height: 1.75; color: #444; }
+    .bs-genre { background: #f7f7fb; }
+    .bs-genre-card { background: #fff; border-radius: 12px; box-shadow: 0 0 15px #00000017; padding: 35px 40px; margin-top: 30px; border-top: 4px solid #f89838; }
+    .bs-genre-card h3 { font-size: 28px; font-weight: 700; color: #17154c; margin-bottom: 15px; }
+    .bs-genre-card p:last-child { margin-bottom: 0; }
+    .bs-buy .row > .col-md-4 { display: flex; }
+    .bs-buy .process-cart { height: auto !important; width: 100%; }
+    .bs-buy .process-cart h3 { font-size: 23px; color: #000; font-weight: 700; }
+    .bs-buy .bs-buy-notes { padding-top: 40px; }
+    .bs-btn { display: inline-block; background: #f89838; color: #fff; font-weight: 700; padding: 14px 34px; border-radius: 6px; text-transform: uppercase; white-space: nowrap; }
+    .bs-btn:hover { background: #17154c; color: #fff; }
+    .faq-bg { padding: 80px 0; background: #fff; }
+    .faq-bg .accordion { max-width: 950px; margin: 0 auto; }
+    .faq-bg .accordion-item { border: 1px solid #7070704d; border-radius: 10px; margin-bottom: 14px; overflow: hidden; box-shadow: 0 0 15px #00000017; }
+    .faq-bg .accordion-header { margin: 0; }
+    .faq-bg .accordion-button { font-size: 20px; font-weight: 700; color: #17154c; background: #fff; padding: 20px 25px; box-shadow: none; }
+    .faq-bg .accordion-button:not(.collapsed) { color: #fff; background: #f89838; }
+    .faq-bg .accordion-button:not(.collapsed)::after { filter: brightness(0) invert(1); }
+    .faq-bg .accordion-button:focus { box-shadow: none; }
+    .faq-bg .accordion-body { padding: 20px 25px; }
+    .faq-bg .accordion-body p { margin: 0; }
+    @media (max-width: 991.98px) {
+        .bs-section { padding: 55px 0; }
+        .bs-section .main-heading h2 { font-size: 30px; }
+        .bs-genre-card { padding: 25px 22px; }
+        .bs-genre-card h3 { font-size: 24px; }
+        .faq-bg { padding: 50px 0; }
+        .faq-bg .accordion-button { font-size: 17px; padding: 16px 18px; }
+    }
 </style>
 @endsection
 
@@ -216,20 +254,16 @@
                 <div class="banner-content">
                     <h5 data-aos="fade-right"> <img src="/assets/images/line-2.svg" class="img-fluid px-2"
                             alt="Bookora Publishing">DISCOVER YOUR NEXT GREAT READ </h5>
-                    <h1>STORIES THAT INSPIRE, INFORM & STAY WITH YOU</h1>
+                    <h1>Online Book Store</h1>
                     <img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-                    <p>Explore our collection of thoughtfully written books from emerging and established authors. Discover powerful stories, meaningful ideas, and books worth adding to your collection.</p>
+                    <p>What are you in the mood to read? At the Bookora Publishing online book store, you can browse a suspense novel for the weekend, find nonfiction on a subject you’ve been meaning to explore, or pick out a story to read with a child. Open any title that catches your eye to read about the book and follow its purchase link where available.</p>
                     <div class="main-banner-btn ">
+                        <div class="contact-btn">
+                            <a href="#book-catalog"> BROWSE BOOKS</a>
+                        </div>
                         <div class="service-btn">
                             <a href="javascript:;" class="top-btn-1" title="Live Chat" target="_self"
-                                onclick="setButtonURL();"> CHAT NOW</a>
-                        </div>
-                        <div class="contact-btn">
-                            <a href="javascript:void(0);" data-bs-toggle="modal" data-bs-target="#exampleModal"> GET A
-                                QUOTE</a>
-                        </div>
-                        <div class="service-btn">
-                            <a href="/contact"> CONTACT US </a>
+                                onclick="setButtonURL();"> LIVE CHAT</a>
                         </div>
                     </div>
                     <div class="trust-pilots-link">
@@ -271,14 +305,14 @@
 </section>
 <!-- Main Header End -->
 
-<!-- How Does It Work Start -->
-<section class="howdoes-bg">
+<!-- Book Catalog Start -->
+<section class="howdoes-bg" id="book-catalog">
     <div class="container">
         <div class="row">
             <div class="col-md-8 mx-auto howdoes-header text-center">
-                <h2 data-aos="zoom-in-up" data-aos-duration="1000">Book Store </h2>
+                <h2 data-aos="zoom-in-up" data-aos-duration="1000">Explore the Book Catalog</h2>
                 <img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-                <p>We have been delivering top-notch services to our clients, which has established us as one of the most trusted book writing, publishing and marketing company in the eyes of every author out there!</p>
+                <p>Browse the books for sale online below. Each listing shows the title, author, and publication date. Select a book to see what it’s about. If you’re choosing between a few titles, read their descriptions side by side to get a feel for the story, subject, or intended reader.</p>
             </div>
             
         </div>
@@ -341,7 +375,164 @@
 
     </div>
 </section>
-<!-- How Does It Work End -->
+<!-- Book Catalog End -->
+
+<!-- Find Your Next Read by Genre Start -->
+<section class="bs-section bs-genre">
+    <div class="container">
+        <div class="row">
+            <div class="main-heading col-md-10 mx-auto text-center">
+                <h2 data-aos="zoom-in-up" data-aos-duration="1000">Find Your Next Read by Genre</h2>
+                <img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
+                <p>Sometimes you know exactly which book you came for. Other times, you only know what kind of reading you want. Start with one of these picks from the catalog, then open its book page to see if it belongs on your reading list. We list books for readers online so you can compare descriptions before deciding what to buy.</p>
+            </div>
+            <div class="col-md-10 mx-auto">
+                <div class="bs-genre-card">
+                    <h3>Fiction</h3>
+                    <p>For suspense, try <a href="/book-store/rescue-game" class="inline-link">Rescue Game</a> by Lavon Warner. Brothers Derek and Marcus thought they had put a fatal mistake behind them. When someone seeking revenge targets their families, they have to rely on each other again, even as they disagree about what to do next. Pick this one if you like a thriller where the relationship between the main characters matters as much as the chase.</p>
+                    <p>If you’re browsing an online fiction bookstore for a slower, more intimate story, try <a href="/book-store/the-space-between-us" class="inline-link">The Space Between Us</a> by Christian Brown. A return to a coastal research station brings Bob Callahan back into the life of Dr. Janis Merrow. Their unfinished history makes it a pick for readers drawn to second chances and the awkward work of rebuilding trust.</p>
+                    <p>Family drama offers another direction. In <a href="/book-store/when-love-turns-cold-a-childs-betrayal" class="inline-link">When Love Turns Cold</a>, Valerie Christine follows a couple who welcome two siblings into their home. As the children grow older, secrets and difficult decisions test the family. If you’re choosing a book for a discussion group, it offers questions about belonging and what forgiveness can ask of people.</p>
+                    <p>For darker romance, see Ashley Jade’s <a href="/book-store/the-consequence-star-crossed-lovers-series-book-2" class="inline-link">The Consequence</a>. It’s the second book in the Star-Crossed Lovers series, so check the reading order if you’re new to the story. The title page also notes that the book deals with intense themes, which is worth checking if you’re buying it as a gift.</p>
+                </div>
+                <div class="bs-genre-card">
+                    <h3>Nonfiction</h3>
+                    <p>When you browse nonfiction books online, start with what you want out of the reading. Are you looking for short pieces you can come back to, or do you want an author to take you through one subject in depth?</p>
+                    <p>For short readings, consider <a href="/book-store/the-art-of-intentional-living-101-lessons-from-historys-greatest-minds" class="inline-link">The Art of Intentional Living</a> by Connect With GROWTH. It gathers 101 lessons drawn from thinkers across different times and traditions. Subjects include how we spend our attention, what we value, and how we show up in our relationships. The short entries make it easy to read a few at a time.</p>
+                    <p>If you’re looking for a book on leadership from a Christian perspective, see <a href="/book-store/the-beginning-of-leadership-learning-to-lead-gods-way" class="inline-link">The Beginning of Leadership</a> by Bishop Jeffery Billingsley. The book draws on Scripture to explore humility, integrity, prayer, and service. It may suit a reader who wants to think about leadership in a ministry, a family, or a community.</p>
+                </div>
+                <div class="bs-genre-card">
+                    <h3>Children’s Books</h3>
+                    <p>For a silly read-aloud, start with Barbara Hadder’s <a href="/book-store/peanut-the-squirrel" class="inline-link">Peanut the Squirrel</a>. Peanut tells his own story, taking readers from hidden acorns to backyard antics with his siblings. If the child you’re reading with likes spotting squirrels outdoors, ask what they think Peanut might get up to in their own neighborhood.</p>
+                    <p>For a quieter story, <a href="/book-store/enzo-meets-his-new-friends-on-cape-cod" class="inline-link">Enzo Meets His New Friends on Cape Cod</a> by Patricia Kent follows a whale and his longtime friend along the coast. The new companions they meet give you a way to talk about welcoming someone into a group and making room for friends who move at a different pace.</p>
+                    <p>If you’d like a book a child can work through with a pencil or crayons, try Mary Orjuela’s <a href="/book-store/luke-the-keeshond-on-the-farm-bilingual-childrens-book-for-learning-the-alphabet-and-coloring" class="inline-link">Luke the Keeshond on the Farm</a>. The bilingual activity book pairs English and Spanish farm vocabulary with letter tracing and coloring. It’s a different choice from a bedtime story and gives you something to do together at the table.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Find Your Next Read by Genre End -->
+
+<!-- Small Publishers Start -->
+<section class="bs-section">
+    <div class="container">
+        <div class="row">
+            <div class="main-heading col-md-10 mx-auto text-center">
+                <h2 data-aos="zoom-in-up" data-aos-duration="1000">Discover Books from Small Publishers</h2>
+                <img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
+            </div>
+            <div class="col-md-10 mx-auto">
+                <p>If you enjoy finding books from small publishers, check the publisher credit on the book page. It tells you who published the edition and gives you another way to look for related work. When a particular book appeals to you, note the publisher alongside the author. You may find another writer covering a subject you’re curious about or a story set somewhere you know well.</p>
+                <p>A publisher’s catalog is also a way to discover books online when you know what you like but haven’t settled on a title. In the Bookora Publishing catalog, a family drama about adoption sits among a coastal romance, a suspense novel, and a bilingual children’s activity book. If you came for one title, take a look at the ones nearby. Start with one detail that interests you, whether it’s a setting, a family relationship, or a question you’ve been thinking about.</p>
+                <p>This is also a handy way to shop for someone whose bookshelf you already know. Think about the book they recommended last time you spoke. Was it the setting they loved, or the way the author handled the subject? Use that detail to narrow your choices, then read the descriptions before you decide.</p>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Small Publishers End -->
+
+<!-- How to Buy Books Online Start -->
+<section class="processwe-bg bs-buy">
+    <div class="container">
+        <div class="row">
+            <div class="main-heading col-md-9 mx-auto text-center">
+                <h2 data-aos="zoom-in-up" data-aos-duration="1000">How to Buy Books Online</h2>
+                <img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
+                <p>You can browse the online book store and read about each title before opening its retailer listing. Here’s how to get from the catalog to the edition you want.</p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4 mt-4">
+                <div class="process-cart">
+                    <h2>01</h2>
+                    <h3>Open the title in the catalog</h3>
+                    <img src="/assets/images/line-4.svg" class="img-fluid py-3" alt="Bookora Publishing">
+                    <p>Read the description and check the author. If a book is part of a series, look for its subtitle or series number so you know where it fits. This helps if you’re buying a gift and only have part of the title.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mt-4">
+                <div class="process-cart">
+                    <h2>02</h2>
+                    <h3>Select Buy Now where available</h3>
+                    <img src="/assets/images/line-4.svg" class="img-fluid py-3" alt="Bookora Publishing">
+                    <p>The button on the book page takes you to the retailer’s listing for that title. Check the title and author again, especially if the retailer shows other editions or related books on the same page.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mt-4">
+                <div class="process-cart">
+                    <h2>03</h2>
+                    <h3>Choose the format and review your order</h3>
+                    <img src="/assets/images/line-4.svg" class="img-fluid py-3" alt="Bookora Publishing">
+                    <p>Select paperback if it’s offered and that’s the edition you want. Check the price and availability for the format you selected. When you buy books online US, enter the delivery ZIP code to see the options for that address before checking out.</p>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="main-heading col-md-9 mx-auto text-center bs-buy-notes">
+                <p>If you’re ordering for a birthday, trip, or book club meeting, check the estimated delivery date at checkout. For a digital edition, check that the format works with the device or reading app you plan to use.</p>
+                <p>If you need a specific print edition, check the ISBN on the retailer’s listing against the one on your reading list. This can help when a teacher or book club has assigned a particular edition, or when you’re replacing a copy you already own.</p>
+                <a href="#book-catalog" class="bs-btn mt-3">Browse All Books</a>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- How to Buy Books Online End -->
+
+<!-- Book Store FAQs Start -->
+<section class="faq-bg">
+    <div class="container">
+        <div class="row">
+            <div class="main-heading col-md-12 text-center py-3">
+                <h2 data-aos="zoom-in-up" data-aos-duration="1000">Book Store FAQs</h2>
+                <img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
+            </div>
+            <div class="col-md-12">
+                <div class="accordion" id="storeFaq">
+                    <div class="accordion-item">
+                        <h3 class="accordion-header" id="storeFaqHeading1">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#storeFaqAnswer1" aria-expanded="false" aria-controls="storeFaqAnswer1">What should I look for in an online bookstore?</button>
+                        </h3>
+                        <div id="storeFaqAnswer1" class="accordion-collapse collapse" aria-labelledby="storeFaqHeading1" data-bs-parent="#storeFaq">
+                            <div class="accordion-body"><p>The best online bookstore for you makes it easy to tell what a book is about and where to get the edition you want. Look for a clear description, the author’s name, and a purchase link that leads to the same title. If you tend to browse by interest, see whether the catalog helps you spot books that fit the mood or topic you’re after.</p></div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h3 class="accordion-header" id="storeFaqHeading2">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#storeFaqAnswer2" aria-expanded="false" aria-controls="storeFaqAnswer2">Can I buy paperback books online?</button>
+                        </h3>
+                        <div id="storeFaqAnswer2" class="accordion-collapse collapse" aria-labelledby="storeFaqHeading2" data-bs-parent="#storeFaq">
+                            <div class="accordion-body"><p>Yes, when the retailer offers a paperback edition of the title you choose. Start at the book’s detail page and follow <strong>Buy Now</strong>. On the retailer’s listing, select <strong>Paperback</strong> if it appears among the format options. Then check the price and stock for that edition. If you’re ordering for a group, make sure everyone is choosing the same title and, where it matters for the discussion, the same edition.</p></div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h3 class="accordion-header" id="storeFaqHeading3">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#storeFaqAnswer3" aria-expanded="false" aria-controls="storeFaqAnswer3">Where can I check price, availability, and shipping?</button>
+                        </h3>
+                        <div id="storeFaqAnswer3" class="accordion-collapse collapse" aria-labelledby="storeFaqHeading3" data-bs-parent="#storeFaq">
+                            <div class="accordion-body"><p>Check the retailer’s listing for the price and stock of your selected edition. Enter your delivery address or ZIP code to see the shipping options and estimated arrival date. A different format or seller can change what you pay and when the book arrives. Review the total before placing your order, especially if you’re sending the book to someone else.</p></div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h3 class="accordion-header" id="storeFaqHeading4">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#storeFaqAnswer4" aria-expanded="false" aria-controls="storeFaqAnswer4">Who can help with an order I’ve already placed?</button>
+                        </h3>
+                        <div id="storeFaqAnswer4" class="accordion-collapse collapse" aria-labelledby="storeFaqHeading4" data-bs-parent="#storeFaq">
+                            <div class="accordion-body"><p>Contact the retailer listed in your order confirmation for tracking, address changes, cancellations, or returns. Have your order number handy so the retailer can find the purchase. If the issue is with the title or purchase link shown in our catalog, let Bookora Publishing know which book you were viewing so we can look into the listing.</p></div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h3 class="accordion-header" id="storeFaqHeading5">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#storeFaqAnswer5" aria-expanded="false" aria-controls="storeFaqAnswer5">How do I choose a children’s book as a gift?</button>
+                        </h3>
+                        <div id="storeFaqAnswer5" class="accordion-collapse collapse" aria-labelledby="storeFaqHeading5" data-bs-parent="#storeFaq">
+                            <div class="accordion-body"><p>Think about how the child will use it. For a shared story, look for a subject they already like, such as farm animals or the ocean. For independent reading, use any age or reading-level guidance the listing provides. For an activity book, check what’s inside and choose an edition that works for the activities, especially if they involve coloring or writing on the page.</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Book Store FAQs End -->
 
 <section class="cta1-bg">
     <div class="container">
