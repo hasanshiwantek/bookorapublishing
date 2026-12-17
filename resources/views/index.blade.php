@@ -404,103 +404,142 @@
 
 <!-- Video testimonials: horizontal auto-scrolling row (copied from the testimonials page) -->
 <style>
-    .hs-testimonials { padding: 40px 0 10px; }
-    .hs-viewport {
-        overflow: hidden;
-        position: relative;
-        -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 24px, #000 calc(100% - 24px), transparent 100%);
-                mask-image: linear-gradient(90deg, transparent 0, #000 24px, #000 calc(100% - 24px), transparent 100%);
-    }
-    .hs-track {
-        display: flex;
-        gap: 24px;
-        width: max-content;
-        padding: 10px 24px 20px 0; /* right padding = gap, so the loop has no jump */
-        animation: hs-move-right var(--hs-duration, 60s) linear infinite;
-    }
-    /* Pause while hovering, or while a video is playing */
-    .hs-viewport:hover .hs-track,
-    .hs-viewport.is-playing .hs-track { animation-play-state: paused; }
-    /* Left-to-right: start shifted left by one full set of cards, move to 0 */
-    @keyframes hs-move-right {
-        from { transform: translateX(-50%); }
-        to   { transform: translateX(0); }
-    }
-    /* Two cards fill the row (width set by the script); one card on phones */
+    /* Video testimonials slider: one video at a time, arrows to move by hand,
+       moves on its own every few seconds (pauses on hover and while a video plays) */
+    .hs-testimonials { padding: 40px 0 10px; position: relative; max-width: 1000px; margin: 0 auto; }
+    .hs-viewport { overflow: hidden; margin: 0 64px; border-radius: 12px; touch-action: pan-y; }
+    .hs-track { display: flex; will-change: transform; }
+    .hs-track.is-animating { transition: transform .6s ease; }
     .hs-card {
-        flex: 0 0 var(--hs-card-w, 48%);
+        flex: 0 0 100%;
+        min-width: 0;
         background: #fff;
         border-radius: 12px;
         overflow: hidden;
-        box-shadow: 0 0 15px #00000017;
         border: 1px solid #7070704d;
         display: flex;
         flex-direction: row;
     }
-    .hs-media { background: #222; flex: 0 0 45%; aspect-ratio: 4 / 5; }
+    .hs-media { background: #222; flex: 0 0 40%; aspect-ratio: 4 / 5; }
     .hs-media video { display: block; width: 100%; height: 100%; object-fit: contain; background: #222; }
-    .hs-body { flex: 1 1 auto; padding: 26px 26px 26px; text-align: left; display: flex; flex-direction: column; justify-content: center; min-width: 0; }
-    .hs-quote img { max-width: 34px; margin-bottom: 12px; }
-    .hs-title { font-size: 19px; line-height: 1.3; font-weight: 800; color: #011f52; margin: 0; }
-    .hs-rule { width: 100%; height: 2px; background: #f89838; margin: 14px 0 12px; }
+    .hs-body { flex: 1 1 auto; padding: 34px 36px; text-align: left; display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+    .hs-quote img { max-width: 38px; margin-bottom: 14px; }
+    .hs-title { font-size: 24px; line-height: 1.3; font-weight: 800; color: #011f52; margin: 0; }
+    .hs-rule { width: 100%; height: 2px; background: #f89838; margin: 16px 0 14px; }
     .hs-copy {
-        font-size: 14px; line-height: 1.7; color: #011f52; margin: 0;
-        display: -webkit-box; -webkit-line-clamp: 7; -webkit-box-orient: vertical; overflow: hidden;
+        font-size: 16px; line-height: 1.75; color: #011f52; margin: 0;
+        display: -webkit-box; -webkit-line-clamp: 10; -webkit-box-orient: vertical; overflow: hidden;
     }
+    /* Arrows: at the sides on tablet/desktop, under the video on phones */
+    .hs-nav { position: absolute; inset: 0; pointer-events: none; }
+    .hs-arrow {
+        pointer-events: auto;
+        position: absolute; top: 50%; transform: translateY(-50%);
+        width: 48px; height: 48px; border-radius: 50%;
+        border: 2px solid #f89838; background: #f89838; color: #fff;
+        font-size: 20px; line-height: 1; display: flex; align-items: center; justify-content: center;
+        cursor: pointer; transition: .3s; box-shadow: 0 0 15px #00000017;
+    }
+    .hs-arrow:hover, .hs-arrow:focus-visible { background: #fff; color: #f89838; outline: none; }
+    .hs-prev { left: 0; }
+    .hs-next { right: 0; }
     @media (max-width: 991.98px) {
-        .hs-title { font-size: 17px; }
-        .hs-body { padding: 20px; }
+        .hs-title { font-size: 20px; }
+        .hs-body { padding: 24px; }
+        .hs-copy { font-size: 15px; }
     }
     @media (max-width: 767.98px) {
+        .hs-viewport { margin: 0; }
         .hs-card { flex-direction: column; }
         .hs-media { flex-basis: auto; }
+        .hs-nav { position: static; display: flex; justify-content: center; gap: 18px; margin-top: 16px; }
+        .hs-arrow { position: static; transform: none; width: 44px; height: 44px; }
     }
-    /* Visitors who turn off animations can scroll the row by hand instead */
     @media (prefers-reduced-motion: reduce) {
-        .hs-track { animation: none; }
-        .hs-viewport { overflow-x: auto; }
+        .hs-track.is-animating { transition: none; }
     }
 </style>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-    var viewport = document.querySelector('.hs-viewport');
-    var track = document.querySelector('.hs-track');
-    if (!viewport || !track) return;
+    var wrap = document.querySelector('.hs-testimonials');
+    var viewport = wrap && wrap.querySelector('.hs-viewport');
+    var track = viewport && viewport.querySelector('.hs-track');
+    if (!track) return;
+    var cards = Array.prototype.slice.call(track.children);
+    var count = cards.length;
+    if (count < 2) return;
 
-    // Duplicate the cards once so the loop is seamless
-    Array.prototype.slice.call(track.children).forEach(function (card) {
-        var clone = card.cloneNode(true);
-        clone.setAttribute('aria-hidden', 'true');
-        track.appendChild(clone);
+    // Copies of the last and first card at the ends make the loop seamless
+    var head = cards[count - 1].cloneNode(true), tail = cards[0].cloneNode(true);
+    [head, tail].forEach(function (c) {
+        c.setAttribute('aria-hidden', 'true');
+        c.querySelectorAll('video').forEach(function (v) { v.removeAttribute('controls'); v.setAttribute('tabindex', '-1'); });
+    });
+    track.insertBefore(head, cards[0]);
+    track.appendChild(tail);
+
+    // Arrow buttons
+    var nav = document.createElement('div');
+    nav.className = 'hs-nav';
+    nav.innerHTML = '<button type="button" class="hs-arrow hs-prev" aria-label="Previous testimonial"><i class="fa fa-chevron-left" aria-hidden="true"></i></button>' +
+                    '<button type="button" class="hs-arrow hs-next" aria-label="Next testimonial"><i class="fa fa-chevron-right" aria-hidden="true"></i></button>';
+    wrap.appendChild(nav);
+
+    var index = 1, busy = false;
+    var videos = track.querySelectorAll('.hs-video');
+    function place(animate) {
+        track.classList.toggle('is-animating', animate);
+        track.style.transform = 'translateX(' + (-index * 100) + '%)';
+    }
+    function go(step) {
+        if (busy) return;
+        busy = true;
+        videos.forEach(function (v) { if (!v.paused) v.pause(); });
+        index += step;
+        place(true);
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) settle();
+    }
+    function settle() {
+        if (index === 0) { index = count; place(false); }
+        else if (index === count + 1) { index = 1; place(false); }
+        busy = false;
+    }
+    track.addEventListener('transitionend', function (e) { if (e.target === track) settle(); });
+    place(false);
+
+    nav.querySelector('.hs-prev').addEventListener('click', function () { go(-1); restart(); });
+    nav.querySelector('.hs-next').addEventListener('click', function () { go(1); restart(); });
+
+    // Swipe on touch screens
+    var startX = null;
+    viewport.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; }, { passive: true });
+    viewport.addEventListener('touchend', function (e) {
+        if (startX === null) return;
+        var dx = e.changedTouches[0].clientX - startX; startX = null;
+        if (Math.abs(dx) > 40) { go(dx > 0 ? -1 : 1); restart(); }
     });
 
-    // Card width: 2 cards fill the row on tablet/desktop, 1 card on phones
-    function sizeCards() {
-        var gap = 24;
-        var perView = window.innerWidth < 768 ? 1 : 2;
-        var w = (viewport.clientWidth - gap * (perView - 1)) / perView;
-        track.style.setProperty('--hs-card-w', w + 'px');
-        // Speed: about 45px per second whatever the number of cards
-        var setWidth = (w + gap) * (track.children.length / 2);
-        track.style.setProperty('--hs-duration', Math.max(30, Math.round(setWidth / 45)) + 's');
+    // Moves on its own (left to right), but not while hovered, while a video plays,
+    // or for visitors who turned animations off
+    var hovering = false, timer = null, DELAY = 6000;
+    function playing() { return Array.prototype.some.call(videos, function (v) { return !v.paused && !v.ended; }); }
+    function restart() {
+        clearInterval(timer);
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        timer = setInterval(function () {
+            if (!hovering && !playing() && !document.hidden) go(-1);
+        }, DELAY);
     }
-    sizeCards();
-    window.addEventListener('resize', sizeCards);
+    wrap.addEventListener('mouseenter', function () { hovering = true; });
+    wrap.addEventListener('mouseleave', function () { hovering = false; });
 
-    // Only one video plays at a time; the row stops moving while one plays
-    var videos = track.querySelectorAll('.hs-video');
-    function updatePlaying() {
-        var anyPlaying = Array.prototype.some.call(videos, function (v) { return !v.paused && !v.ended; });
-        viewport.classList.toggle('is-playing', anyPlaying);
-    }
+    // Only one video plays at a time
     videos.forEach(function (video) {
         video.addEventListener('play', function () {
             videos.forEach(function (other) { if (other !== video && !other.paused) other.pause(); });
-            updatePlaying();
         });
-        video.addEventListener('pause', updatePlaying);
-        video.addEventListener('ended', updatePlaying);
     });
+    restart();
 });
 </script>
   <script>
