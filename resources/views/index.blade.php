@@ -720,104 +720,22 @@ document.addEventListener('DOMContentLoaded', function () {
             <div class="col-12 hs-testimonials">
                 <div class="hs-viewport">
                     <div class="hs-track">
+                        @foreach (require resource_path('data/video-testimonials.php') as $review)
                         <div class="hs-card">
                             <div class="hs-media">
-                                <video class="hs-video" controls controlsList="nodownload" preload="none" playsinline poster="/assets/images/thumbnails/testimonial-3.png">
-                                    <source src="/assets/testimonials/testimonial-3.mp4" type="video/mp4">
+                                <video class="hs-video" controls controlsList="nodownload" preload="none" playsinline poster="{{ $review['poster'] }}">
+                                    <source src="{{ $review['video'] }}" type="video/mp4">
                                     Your browser does not support HTML5 video.
                                 </video>
                             </div>
                             <div class="hs-body">
                                 <div class="hs-quote"><img src="/assets/images/commas.png" alt=""></div>
-                                <h3 class="hs-title">How Bookora Publishing Turned My Manuscript Into a Best-Seller</h3>
+                                <h3 class="hs-title">{{ $review['title'] }}</h3>
                                 <div class="hs-rule"></div>
-                                <p class="hs-copy">Working with Bookora Publishing was a transformative experience. From refining the manuscript to launch, their dedicated editorial and marketing team supported me at every step—turning my book into a true reader favorite. I couldn’t have asked for a more professional, caring, and results-driven partner.</p>
+                                <p class="hs-copy">{{ $review['text'] }}</p>
                             </div>
                         </div>
-                        <div class="hs-card">
-                            <div class="hs-media">
-                                <video class="hs-video" controls controlsList="nodownload" preload="none" playsinline poster="/assets/images/thumbnails/testimonial-4.png">
-                                    <source src="/assets/testimonials/testimonial-4.mp4" type="video/mp4">
-                                    Your browser does not support HTML5 video.
-                                </video>
-                            </div>
-                            <div class="hs-body">
-                                <div class="hs-quote"><img src="/assets/images/commas.png" alt=""></div>
-                                <h3 class="hs-title">A heartfelt thank you to Bookora Publishing</h3>
-                                <div class="hs-rule"></div>
-                                <p class="hs-copy">for making my dream of becoming a published author a reality.</p>
-                            </div>
-                        </div>
-                        <div class="hs-card">
-                            <div class="hs-media">
-                                <video class="hs-video" controls controlsList="nodownload" preload="none" playsinline poster="/assets/images/thumbnails/testimonial-2.png">
-                                    <source src="/assets/testimonials/testimonial-2.mp4" type="video/mp4">
-                                    Your browser does not support HTML5 video.
-                                </video>
-                            </div>
-                            <div class="hs-body">
-                                <div class="hs-quote"><img src="/assets/images/commas.png" alt=""></div>
-                                <h3 class="hs-title">I would like to thank bookora publishing</h3>
-                                <div class="hs-rule"></div>
-                                <p class="hs-copy">I would like to thank bookora publishing, especially Ronnie Adams. They have made it possible</p>
-                            </div>
-                        </div>
-                        <div class="hs-card">
-                            <div class="hs-media">
-                                <video class="hs-video" controls controlsList="nodownload" preload="none" playsinline poster="/assets/images/thumbnails/testimonial-1-2.png">
-                                    <source src="/assets/testimonials/testimonial-1-2.mp4" type="video/mp4">
-                                    Your browser does not support HTML5 video.
-                                </video>
-                            </div>
-                            <div class="hs-body">
-                                <div class="hs-quote"><img src="/assets/images/commas.png" alt=""></div>
-                                <h3 class="hs-title">How Bookora Publishing Turned My Manuscript Into a Best-Seller</h3>
-                                <div class="hs-rule"></div>
-                                <p class="hs-copy">Working with Bookora Publishing was a transformative experience. From refining the manuscript to launch, their dedicated editorial and marketing team supported me at every step—turning my book into a true reader favorite. I couldn’t have asked for a more professional, caring, and results-driven partner.</p>
-                            </div>
-                        </div>
-                        <div class="hs-card">
-                            <div class="hs-media">
-                                <video class="hs-video" controls controlsList="nodownload" preload="none" playsinline poster="/assets/images/thumbnails/testimonial-5.png">
-                                    <source src="/assets/testimonials/testimonial-5.mp4" type="video/mp4">
-                                    Your browser does not support HTML5 video.
-                                </video>
-                            </div>
-                            <div class="hs-body">
-                                <div class="hs-quote"><img src="/assets/images/commas.png" alt=""></div>
-                                <h3 class="hs-title">I would like to thank bookora publishing</h3>
-                                <div class="hs-rule"></div>
-                                <p class="hs-copy">I would like to thank bookora publishing, especially Ronnie Adams. They have made it possible</p>
-                            </div>
-                        </div>
-                        <div class="hs-card">
-                            <div class="hs-media">
-                                <video class="hs-video" controls controlsList="nodownload" preload="none" playsinline poster="/assets/images/thumbnails/testimonial-6.png">
-                                    <source src="/assets/testimonials/spanish.mp4" type="video/mp4">
-                                    Your browser does not support HTML5 video.
-                                </video>
-                            </div>
-                            <div class="hs-body">
-                                <div class="hs-quote"><img src="/assets/images/commas.png" alt=""></div>
-                                <h3 class="hs-title">Cómo Bookora Publishing convirtió mi manuscrito en un éxito de ventas</h3>
-                                <div class="hs-rule"></div>
-                                <p class="hs-copy">"Hola, soy Mariluz Orjuela y este es nuestro libro Luke the Keeshond On the Farm. Quiero agradecer a Book Ora y especialmente a Ronnie Adams por su apoyo, consejos y paciencia durante todo el proceso.</p>
-                            </div>
-                        </div>
-                        <div class="hs-card">
-                            <div class="hs-media">
-                                <video class="hs-video" controls controlsList="nodownload" preload="none" playsinline poster="/assets/images/thumbnails/testimonial-6-1.png">
-                                    <source src="/assets/testimonials/englis.mp4" type="video/mp4">
-                                    Your browser does not support HTML5 video.
-                                </video>
-                            </div>
-                            <div class="hs-body">
-                                <div class="hs-quote"><img src="/assets/images/commas.png" alt=""></div>
-                                <h3 class="hs-title">I would like to thank bookora publishing</h3>
-                                <div class="hs-rule"></div>
-                                <p class="hs-copy">I am Mary Luz Orjuela and this is my new book, Luke the Keeshond On the Farm. I want to thank Book Ora and especially Ronnie Adams for all their support, their guidance and patience during the whole publishing process.</p>
-                            </div>
-                        </div>
+                        @endforeach
                     </div>
                 </div>
             </div>

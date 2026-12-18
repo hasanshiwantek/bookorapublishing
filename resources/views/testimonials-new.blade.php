@@ -611,18 +611,17 @@ document.addEventListener('DOMContentLoaded', function () {
                 <p>We have been delivering top-notch services to our clients, which has established us as one of the most trusted book writing, publishing and marketing company in the eyes of every author out there!</p>
             </div>
             {{--
-                ===== OLD LAYOUT: vertical video testimonials (one large row per video) =====
-                To switch back to this layout:
-                  1. Delete the Blade comment opener on the line just below this note,
-                     and the matching comment closer on the line right after the closing main tag.
-                  2. Comment out the NEW HORIZONTAL LAYOUT block that follows it
-                     (wrap it in a Blade comment, or an HTML comment).
+                ===== VERTICAL LAYOUT (active): one large row per video testimonial =====
+                The homepage keeps the horizontal slider; this page uses this vertical layout.
+                To use the horizontal slider on this page instead:
+                  1. Wrap this whole main block (down to its closing main tag) in a Blade comment.
+                  2. Remove the "HORIZONTAL SLIDER (off)" comment markers below it.
             --}}
-            {{--
             <main class="testimonial-wrapper">
-
-                <!-- First section: video + content -->
-                <section class="testimonial-section first">
+                @foreach (require resource_path('data/video-testimonials.php') as $review)
+                @if ($loop->index % 2 === 0)
+                <!-- Video + content -->
+                <section class="testimonial-section first{{ $loop->first ? '' : ' mt-5' }}">
                 <div class="container px-2 px-md-3">
                     <div class="row g-0 testimonial-row">
 
@@ -634,8 +633,8 @@ document.addEventListener('DOMContentLoaded', function () {
                             muted
                             loop
                             playsinline
-                            poster="/assets/images/thumbnails/testimonial-3.png">
-                            <source src="/assets/testimonials/testimonial-3.mp4" type="video/mp4">
+                            poster="{{ $review['poster'] }}">
+                            <source src="{{ $review['video'] }}" type="video/mp4">
                             Your browser does not support HTML5 video.
                             </video>
 
@@ -644,8 +643,8 @@ document.addEventListener('DOMContentLoaded', function () {
                             controls
                             controlsList="nodownload"
                             preload="metadata"
-                            poster="/assets/images/thumbnails/testimonial-3.png">
-                            <source src="/assets/testimonials/testimonial-3.mp4" type="video/mp4">
+                            poster="{{ $review['poster'] }}">
+                            <source src="{{ $review['video'] }}" type="video/mp4">
                             Your browser does not support HTML5 video.
                             </video>
 
@@ -657,17 +656,13 @@ document.addEventListener('DOMContentLoaded', function () {
                         <div class="quote-mark"><img src="/assets/images/commas.png" alt=""></div>
 
                         <h1 class="testimonial-title">
-                        How Bookora Publishing Turned My Manuscript Into a Best-Seller
+                        {{ $review['title'] }}
                         </h1>
 
                         <div class="orange-rule"></div>
 
                         <p class="testimonial-copy">
-                        Working with Bookora Publishing was a transformative experience.
-                        From refining the manuscript to launch, their dedicated editorial and
-                        marketing team supported me at every step—turning my book into a true
-                        reader favorite. I couldn’t have asked for a more professional, caring,
-                        and results-driven partner.
+                        {{ $review['text'] }}
                         </p>
                         </div>
                     </div>
@@ -675,9 +670,8 @@ document.addEventListener('DOMContentLoaded', function () {
                     </div>
                 </div>
                 </section>
-
-                <!-- Second section: content + image -->
-                
+                @else
+                <!-- Content + video -->
                 <section class="testimonial-section second">
                 <div class="container px-2 px-md-3">
                     <div class="row g-0 testimonial-row">
@@ -687,13 +681,13 @@ document.addEventListener('DOMContentLoaded', function () {
                         <div class="quote-mark"><img src="/assets/images/commas.png" alt=""></div>
 
                         <h1 class="testimonial-title">
-                        A heartfelt thank you to Bookora Publishing 
+                        {{ $review['title'] }}
                         </h1>
 
                         <div class="orange-rule"></div>
 
                         <p class="testimonial-copy">
-                        for making my dream of becoming a published author a reality.
+                        {{ $review['text'] }}
                         </p>
                         </div>
                     </div>
@@ -705,8 +699,8 @@ document.addEventListener('DOMContentLoaded', function () {
                             muted
                             loop
                             playsinline
-                            poster="/assets/images/thumbnails/testimonial-4.png">
-                            <source src="/assets/testimonials/testimonial-4.mp4" type="video/mp4">
+                            poster="{{ $review['poster'] }}">
+                            <source src="{{ $review['video'] }}" type="video/mp4">
                             Your browser does not support HTML5 video.
                             </video>
 
@@ -715,388 +709,46 @@ document.addEventListener('DOMContentLoaded', function () {
                             controls
                             controlsList="nodownload"
                             preload="metadata"
-                            poster="/assets/images/thumbnails/testimonial-4.png">
-                            <source src="/assets/testimonials/testimonial-4.mp4" type="video/mp4">
+                            poster="{{ $review['poster'] }}">
+                            <source src="{{ $review['video'] }}" type="video/mp4">
                             Your browser does not support HTML5 video.
                             </video>
 
-                        </div>
-                    </div>
-                   
-                </div>
-            </div>
-                </section>
-                
-                
-                <section class="testimonial-section first mt-5">
-                <div class="container px-2 px-md-3">
-                    <div class="row g-0 testimonial-row">
-
-                    <div class="col-lg-5 media-column">
-                        <div class="video-wrapper">
-
-                            <video
-                            class="video-bg"
-                            muted
-                            loop
-                            playsinline
-                            poster="/assets/images/thumbnails/testimonial-2.png">
-                            <source src="/assets/testimonials/testimonial-2.mp4" type="video/mp4">
-                            Your browser does not support HTML5 video.
-                            </video>
-
-                            <video
-                            class="testimonial-video"
-                            controls
-                            controlsList="nodownload"
-                            preload="metadata"
-                            poster="/assets/images/thumbnails/testimonial-2.png">
-                            <source src="/assets/testimonials/testimonial-2.mp4" type="video/mp4">
-                            Your browser does not support HTML5 video.
-                            </video>
-
-                        </div>
-                    </div>
-                    
-                    <div class="col-lg-7">
-                        <div class="content-column">
-                        <div class="quote-mark"><img src="/assets/images/commas.png" alt=""></div>
-
-                        <h1 class="testimonial-title">
-                        I would like to thank bookora publishing
-                        </h1>
-
-                        <div class="orange-rule"></div>
-
-                        <p class="testimonial-copy">
-                        I would like to thank bookora publishing, especially Ronnie Adams. They have made it possible
-                        </p>
                         </div>
                     </div>
 
                     </div>
                 </div>
                 </section>
-                
-                <section class="testimonial-section second">
-                <div class="container px-2 px-md-3">
-                    <div class="row g-0 testimonial-row">
-
-                    <div class="col-lg-7">
-                        <div class="content-column">
-                        <div class="quote-mark"><img src="/assets/images/commas.png" alt=""></div>
-
-                        <h1 class="testimonial-title">
-                        How Bookora Publishing Turned My Manuscript Into a Best-Seller
-                        </h1>
-
-                        <div class="orange-rule"></div>
-
-                        <p class="testimonial-copy">
-                        Working with Bookora Publishing was a transformative experience.
-                        From refining the manuscript to launch, their dedicated editorial and
-                        marketing team supported me at every step—turning my book into a true
-                        reader favorite. I couldn’t have asked for a more professional, caring,
-                        and results-driven partner.
-                        </p>
-                        </div>
-                    </div>
-                    <div class="col-lg-5 media-column">
-                        <div class="video-wrapper">
-
-                            <video
-                            class="video-bg"
-                            muted
-                            loop
-                            playsinline
-                            poster="/assets/images/thumbnails/testimonial-1-2.png">
-                            <source src="/assets/testimonials/testimonial-1-2.mp4" type="video/mp4">
-                            Your browser does not support HTML5 video.
-                            </video>
-
-                            <video
-                            class="testimonial-video"
-                            controls
-                            controlsList="nodownload"
-                            preload="metadata"
-                            poster="/assets/images/thumbnails/testimonial-1-2.png">
-                            <source src="/assets/testimonials/testimonial-1-2.mp4" type="video/mp4">
-                            Your browser does not support HTML5 video.
-                            </video>
-
-                        </div>
-                    </div>
-                   
-                </div>
-            </div>
-                </section>
-                
-                <section class="testimonial-section first mt-5">
-                <div class="container px-2 px-md-3">
-                    <div class="row g-0 testimonial-row">
-
-                    <div class="col-lg-5 media-column">
-                        <div class="video-wrapper">
-
-                            <video
-                            class="video-bg"
-                            muted
-                            loop
-                            playsinline
-                            poster="/assets/images/thumbnails/testimonial-5.png">
-                            <source src="/assets/testimonials/testimonial-5.mp4" type="video/mp4">
-                            Your browser does not support HTML5 video.
-                            </video>
-
-                            <video
-                            class="testimonial-video"
-                            controls
-                            controlsList="nodownload"
-                            preload="metadata"
-                            poster="/assets/images/thumbnails/testimonial-5.png">
-                            <source src="/assets/testimonials/testimonial-5.mp4" type="video/mp4">
-                            Your browser does not support HTML5 video.
-                            </video>
-
-                        </div>
-                    </div>
-                    
-                    <div class="col-lg-7">
-                        <div class="content-column">
-                        <div class="quote-mark"><img src="/assets/images/commas.png" alt=""></div>
-
-                        <h1 class="testimonial-title">
-                        I would like to thank bookora publishing
-                        </h1>
-
-                        <div class="orange-rule"></div>
-
-                        <p class="testimonial-copy">
-                        I would like to thank bookora publishing, especially Ronnie Adams. They have made it possible
-                        </p>
-                        </div>
-                    </div>
-
-                    </div>
-                </div>
-                </section>
-
-                <section class="testimonial-section second">
-                <div class="container px-2 px-md-3">
-                    <div class="row g-0 testimonial-row">
-
-                    <div class="col-lg-7">
-                        <div class="content-column">
-                        <div class="quote-mark"><img src="/assets/images/commas.png" alt=""></div>
-
-                        <h1 class="testimonial-title">
-                        Cómo Bookora Publishing convirtió mi manuscrito en un éxito de ventas
-                        </h1>
-
-                        <div class="orange-rule"></div>
-
-                        <p class="testimonial-copy">
-                        "Hola, soy Mariluz Orjuela y 
-                        este es nuestro libro Luke the Keeshond On the
-                         Farm. Quiero agradecer a Book Ora y especialmente a Ronnie 
-                         Adams por su apoyo, consejos y paciencia durante todo el proceso.
-                        </p>
-                        </div>
-                    </div>
-                    <div class="col-lg-5 media-column">
-                        <div class="video-wrapper">
-
-                            <video
-                            class="video-bg"
-                            muted
-                            loop
-                            playsinline
-                            poster="/assets/images/thumbnails/testimonial-6.png">
-                            <source src="/assets/testimonials/spanish.mp4" type="video/mp4">
-                            Your browser does not support HTML5 video.
-                            </video>
-
-                            <video
-                            class="testimonial-video"
-                            controls
-                            controlsList="nodownload"
-                            preload="metadata"
-                            poster="/assets/images/thumbnails/testimonial-6.png">
-                            <source src="/assets/testimonials/spanish.mp4" type="video/mp4">
-                            Your browser does not support HTML5 video.
-                            </video>
-
-                        </div>
-                    </div>
-                   
-                </div>
-            </div>
-                </section>
-
-
-                 <section class="testimonial-section first mt-5">
-                <div class="container px-2 px-md-3">
-                    <div class="row g-0 testimonial-row">
-
-                    <div class="col-lg-5 media-column">
-                        <div class="video-wrapper">
-
-                            <video
-                            class="video-bg"
-                            muted
-                            loop
-                            playsinline
-                            poster="/assets/images/thumbnails/testimonial-6-1.png">
-                            <source src="/assets/testimonials/englis.mp4" type="video/mp4">
-                            Your browser does not support HTML5 video.
-                            </video>
-
-                            <video
-                            class="testimonial-video"
-                            controls
-                            controlsList="nodownload"
-                            preload="metadata"
-                            poster="/assets/images/thumbnails/testimonial-6-1.png">
-                            <source src="/assets/testimonials/englis.mp4" type="video/mp4">
-                            Your browser does not support HTML5 video.
-                            </video>
-
-                        </div>
-                    </div>
-                    
-                    <div class="col-lg-7">
-                        <div class="content-column">
-                        <div class="quote-mark"><img src="/assets/images/commas.png" alt=""></div>
-
-                        <h1 class="testimonial-title">
-                        I would like to thank bookora publishing
-                        </h1>
-
-                        <div class="orange-rule"></div>
-
-                        <p class="testimonial-copy">
-                        I am Mary Luz Orjuela and this is my new book, Luke the Keeshond On the Farm. 
-                        I want to thank Book Ora and especially Ronnie Adams for all their support, their
-                         guidance and patience during the whole publishing process.
-                        </p>
-                        </div>
-                    </div>
-
-                    </div>
-                </div>
-                </section>
+                @endif
+                @endforeach
 
             </main>
-            --}}
 
-            <!-- ===== NEW LAYOUT: horizontal auto-scrolling video testimonials =====
-                 To go back to the old vertical layout, comment out this whole block
-                 (down to "END NEW LAYOUT") and uncomment the OLD LAYOUT block above. -->
+            {{-- ===== HORIZONTAL SLIDER (off on this page; the homepage uses it) START =====
             <div class="col-12 hs-testimonials">
                 <div class="hs-viewport">
                     <div class="hs-track">
+                        @foreach (require resource_path('data/video-testimonials.php') as $review)
                         <div class="hs-card">
                             <div class="hs-media">
-                                <video class="hs-video" controls controlsList="nodownload" preload="none" playsinline poster="/assets/images/thumbnails/testimonial-3.png">
-                                    <source src="/assets/testimonials/testimonial-3.mp4" type="video/mp4">
+                                <video class="hs-video" controls controlsList="nodownload" preload="none" playsinline poster="{{ $review['poster'] }}">
+                                    <source src="{{ $review['video'] }}" type="video/mp4">
                                     Your browser does not support HTML5 video.
                                 </video>
                             </div>
                             <div class="hs-body">
                                 <div class="hs-quote"><img src="/assets/images/commas.png" alt=""></div>
-                                <h3 class="hs-title">How Bookora Publishing Turned My Manuscript Into a Best-Seller</h3>
+                                <h3 class="hs-title">{{ $review['title'] }}</h3>
                                 <div class="hs-rule"></div>
-                                <p class="hs-copy">Working with Bookora Publishing was a transformative experience. From refining the manuscript to launch, their dedicated editorial and marketing team supported me at every step—turning my book into a true reader favorite. I couldn’t have asked for a more professional, caring, and results-driven partner.</p>
+                                <p class="hs-copy">{{ $review['text'] }}</p>
                             </div>
                         </div>
-                        <div class="hs-card">
-                            <div class="hs-media">
-                                <video class="hs-video" controls controlsList="nodownload" preload="none" playsinline poster="/assets/images/thumbnails/testimonial-4.png">
-                                    <source src="/assets/testimonials/testimonial-4.mp4" type="video/mp4">
-                                    Your browser does not support HTML5 video.
-                                </video>
-                            </div>
-                            <div class="hs-body">
-                                <div class="hs-quote"><img src="/assets/images/commas.png" alt=""></div>
-                                <h3 class="hs-title">A heartfelt thank you to Bookora Publishing</h3>
-                                <div class="hs-rule"></div>
-                                <p class="hs-copy">for making my dream of becoming a published author a reality.</p>
-                            </div>
-                        </div>
-                        <div class="hs-card">
-                            <div class="hs-media">
-                                <video class="hs-video" controls controlsList="nodownload" preload="none" playsinline poster="/assets/images/thumbnails/testimonial-2.png">
-                                    <source src="/assets/testimonials/testimonial-2.mp4" type="video/mp4">
-                                    Your browser does not support HTML5 video.
-                                </video>
-                            </div>
-                            <div class="hs-body">
-                                <div class="hs-quote"><img src="/assets/images/commas.png" alt=""></div>
-                                <h3 class="hs-title">I would like to thank bookora publishing</h3>
-                                <div class="hs-rule"></div>
-                                <p class="hs-copy">I would like to thank bookora publishing, especially Ronnie Adams. They have made it possible</p>
-                            </div>
-                        </div>
-                        <div class="hs-card">
-                            <div class="hs-media">
-                                <video class="hs-video" controls controlsList="nodownload" preload="none" playsinline poster="/assets/images/thumbnails/testimonial-1-2.png">
-                                    <source src="/assets/testimonials/testimonial-1-2.mp4" type="video/mp4">
-                                    Your browser does not support HTML5 video.
-                                </video>
-                            </div>
-                            <div class="hs-body">
-                                <div class="hs-quote"><img src="/assets/images/commas.png" alt=""></div>
-                                <h3 class="hs-title">How Bookora Publishing Turned My Manuscript Into a Best-Seller</h3>
-                                <div class="hs-rule"></div>
-                                <p class="hs-copy">Working with Bookora Publishing was a transformative experience. From refining the manuscript to launch, their dedicated editorial and marketing team supported me at every step—turning my book into a true reader favorite. I couldn’t have asked for a more professional, caring, and results-driven partner.</p>
-                            </div>
-                        </div>
-                        <div class="hs-card">
-                            <div class="hs-media">
-                                <video class="hs-video" controls controlsList="nodownload" preload="none" playsinline poster="/assets/images/thumbnails/testimonial-5.png">
-                                    <source src="/assets/testimonials/testimonial-5.mp4" type="video/mp4">
-                                    Your browser does not support HTML5 video.
-                                </video>
-                            </div>
-                            <div class="hs-body">
-                                <div class="hs-quote"><img src="/assets/images/commas.png" alt=""></div>
-                                <h3 class="hs-title">I would like to thank bookora publishing</h3>
-                                <div class="hs-rule"></div>
-                                <p class="hs-copy">I would like to thank bookora publishing, especially Ronnie Adams. They have made it possible</p>
-                            </div>
-                        </div>
-                        <div class="hs-card">
-                            <div class="hs-media">
-                                <video class="hs-video" controls controlsList="nodownload" preload="none" playsinline poster="/assets/images/thumbnails/testimonial-6.png">
-                                    <source src="/assets/testimonials/spanish.mp4" type="video/mp4">
-                                    Your browser does not support HTML5 video.
-                                </video>
-                            </div>
-                            <div class="hs-body">
-                                <div class="hs-quote"><img src="/assets/images/commas.png" alt=""></div>
-                                <h3 class="hs-title">Cómo Bookora Publishing convirtió mi manuscrito en un éxito de ventas</h3>
-                                <div class="hs-rule"></div>
-                                <p class="hs-copy">"Hola, soy Mariluz Orjuela y este es nuestro libro Luke the Keeshond On the Farm. Quiero agradecer a Book Ora y especialmente a Ronnie Adams por su apoyo, consejos y paciencia durante todo el proceso.</p>
-                            </div>
-                        </div>
-                        <div class="hs-card">
-                            <div class="hs-media">
-                                <video class="hs-video" controls controlsList="nodownload" preload="none" playsinline poster="/assets/images/thumbnails/testimonial-6-1.png">
-                                    <source src="/assets/testimonials/englis.mp4" type="video/mp4">
-                                    Your browser does not support HTML5 video.
-                                </video>
-                            </div>
-                            <div class="hs-body">
-                                <div class="hs-quote"><img src="/assets/images/commas.png" alt=""></div>
-                                <h3 class="hs-title">I would like to thank bookora publishing</h3>
-                                <div class="hs-rule"></div>
-                                <p class="hs-copy">I am Mary Luz Orjuela and this is my new book, Luke the Keeshond On the Farm. I want to thank Book Ora and especially Ronnie Adams for all their support, their guidance and patience during the whole publishing process.</p>
-                            </div>
-                        </div>
+                        @endforeach
                     </div>
                 </div>
             </div>
-            <!-- ===== END NEW LAYOUT ===== -->
+            ===== HORIZONTAL SLIDER END ===== --}}
         </div>
     </div>
 </section>
