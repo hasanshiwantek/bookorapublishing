@@ -88,9 +88,43 @@ class BlogResource extends Resource
                     ->columnSpanFull(),
 
 
+                /*
+                 * HTML MODE
+                 * Off: write the post in the normal editor below.
+                 * On:  paste or write your own HTML (div, h1, p, classes, styles...).
+                 *      The normal editor would strip that HTML, so it is hidden.
+                 * Opening a post that already contains custom HTML switches this
+                 * on by itself, so saving never strips that HTML.
+                 * This switch is not saved to the database; both modes save to "content".
+                 */
+                Forms\Components\Toggle::make('html_mode')
+                    ->label('HTML mode (write or paste your own HTML code)')
+                    ->helperText('Turn on to paste HTML such as <div>, <h1>, <p>, classes and styles. Turn off to use the normal editor.')
+                    ->reactive()
+                    ->dehydrated(false)
+                    ->default(false)
+                    ->afterStateHydrated(function (Forms\Components\Toggle $component, callable $get) {
+                        // Tags and attributes the normal editor never creates = custom HTML.
+                        $content = (string) $get('content');
+                        $component->state((bool) preg_match('/<(p|h[2-6]|section|article|span|table|style)[\s>]|\sstyle=/i', $content));
+                    })
+                    ->columnSpanFull(),
+
+
                 Forms\Components\RichEditor::make('content')
                     ->label('Content')
                     ->required()
+                    ->hidden(fn (callable $get) => (bool) $get('html_mode'))
+                    ->columnSpanFull(),
+
+
+                Forms\Components\Textarea::make('content')
+                    ->label('Content (HTML code)')
+                    ->required()
+                    ->rows(25)
+                    ->extraInputAttributes(['style' => 'font-family: Consolas, Monaco, monospace; font-size: 13px; line-height: 1.5;', 'spellcheck' => 'false'])
+                    ->helperText('Paste the HTML of the post body only. The post title and featured image are added by the page, so do not repeat them here.')
+                    ->visible(fn (callable $get) => (bool) $get('html_mode'))
                     ->columnSpanFull(),
 
 

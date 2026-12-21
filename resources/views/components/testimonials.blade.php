@@ -13,6 +13,40 @@
 			</div>
 			<div class="">
 				<div class="owl-carousel owl-testimonial owl-theme">
+					{{-- Review cards: one per entry in resources/data/text-testimonials.php --}}
+					@foreach (require resource_path('data/text-testimonials.php') as $review)
+					<div class="item">
+						<div class="testimonial-inner">
+							<img src="/assets/images/testimonial-arrow.webp" class="img-fluid" alt="Bookora Publishing" style="width:	50px;">
+							<h4>{{ $review['title'] }}</h4>
+							<img src="/assets/images/line-3.svg" class="img-fluid py-2" alt="Bookora Publishing" style="width: 60px;">
+							<p>{{ $review['text'] }}</p>
+							<div class="testimonial-disc">
+								<div class="row">
+									@if (!empty($review['bark']))
+									<div class="col-md-4 testimonial-icon-img"><a href="https://www.bark.com/en/us/company/bookora-publishing/N0kege/" target="blank"><img src="/assets/images/bark-logo.svg" class="img-fluid bark-new" alt="Bookora Publishing"></a></div>
+									@endif
+									<div class="{{ !empty($review['bark']) ? 'col-md-8' : 'col-md-12' }}">
+										<div class="testimonial-inner-content p-0">
+											<h3>{{ $review['name'] }}</h3>
+										</div>
+
+										<div class="py-2 ">
+											<i class="fa fa-star" aria-hidden="true" style="color: #f7be27;"></i>
+											<i class="fa fa-star" aria-hidden="true" style="color: #f7be27;"></i>
+											<i class="fa fa-star" aria-hidden="true" style="color: #f7be27;"></i>
+											<i class="fa fa-star" aria-hidden="true" style="color: #f7be27;"></i>
+											<i class="fa fa-star" aria-hidden="true" style="color: #f7be27;"></i>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					@endforeach
+
+					{{-- PREVIOUS CARDS (off): the same 11 reviews typed directly into the page, kept for reference.
+					     They now come from resources/data/text-testimonials.php.
 					<div class="item">
 						<div class="testimonial-inner">
 							<img src="/assets/images/testimonial-arrow.webp" class="img-fluid" alt="Bookora Publishing" style="width:	50px;">
@@ -348,6 +382,7 @@
 							
 						</div>
 					</div>
+					PREVIOUS CARDS END --}}
 
 
 					

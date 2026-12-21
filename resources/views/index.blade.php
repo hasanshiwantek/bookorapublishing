@@ -458,6 +458,17 @@
     @media (prefers-reduced-motion: reduce) {
         .hs-track.is-animating { transition: none; }
     }
+    /* ===== Hero: shorter now that the ticker and logo strip are hidden,
+       with the LET'S START quick form inside it under the badges ===== */
+    section.main-banner-bg { padding-bottom: 50px; }
+    .hero-quick-form .banner-form { top: 0; margin: 10px 0 0; padding: 25px 30px; }
+    .hero-quick-form .banner-form .row { row-gap: 12px; }
+    .hero-quick-form input { height: 50px; }
+    .hero-quick-form .banner-btn button { height: 50px; }
+    @media (max-width: 575.98px) {
+        /* same as before: the quick form is not shown on phones */
+        .hero-quick-form { display: none; }
+    }
 </style>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
@@ -632,7 +643,48 @@ document.addEventListener('DOMContentLoaded', function () {
                     alt="Bookora Publishing">
             </div>
         </div>
+        <!-- ===== QUICK FORM: moved here from the navy logo section below the hero ===== -->
+        <div class="row hero-quick-form">
+            <div class="col-12">
+                <div class="banner-form" data-aos="fade-up" data-aos-duration="1000">
+                    <form class="row" action='/submitform' id="faram" method='POST' accept-charset='UTF-8'>
+                        @csrf
+                   
+                        <div class="col-md-3 col-md-3">
+                            <div class="input-group">
+                                <input type="text" class="form-control" placeholder="Name" id="LastName" name="firstName"
+                                    required >
+                            </div>
+                            <!--<div class="input-group">-->
+                            <input type="hidden" class="form-control" name="description" id="Designation"
+                                placeholder="Title" value="Horizontal Form">
+                            <!--</div>-->
+                        </div>
+                        <div class="col-md-3 col-md-3">
+                            <div class="input-group">
+                                <input type="email" class="form-control" ftype='email' id="Email" name="emailAddress"
+                                    placeholder="Email" required>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-md-3">
+                            <div class="input-group">
+                                <input name="mobileNumber" class="form-control" type="text" id="Mobile" maxlength="11"
+                                    minlength="5" onkeypress="return event.charCode>=48 && event.charCode<=57"
+                                    placeholder="Number">
+
+                            </div>
+                        </div>
+                        <div class="banner-btn col-md-3">
+                            <button type="submit" id="btnSubmitFaram"> LET'S START</button>
+                        </div>
+                   
+                    </form>
+                    <!--</form>-->
+                </div>
+            </div>
+        </div>
     </div>
+    {{-- ===== HIDDEN: scrolling "great reads" ticker (to show it again, remove this comment's first and last line) =====
     <div class="col-md-12 container-fluid">
         <div class="ticker-wrap">
             <div class="ticker">
@@ -642,13 +694,17 @@ document.addEventListener('DOMContentLoaded', function () {
             </div>
         </div>
     </div>
+    ===== HIDDEN TICKER END ===== --}}
 </section>
 <!-- Main Header End -->
 <!-- Banner Logo Start -->
+{{-- ===== HIDDEN: navy logo section. The LET'S START form was moved into the hero (see "QUICK FORM" there).
+     To bring the section back, remove this comment's first and last line and move the form back. =====
 <section class="banner-logo-bg">
     <div class="container">
         <div class="row">
             <!-- <img src="/assets/images/banner/banner-logo.svg" class="img-fluid pt-5" alt="Bookora Publishing"> -->
+            <!-- ===== HIDDEN: press logo strip (Esquire, BBC, LA Times...) - to show it again, remove this comment's first and last line =====
             <div class="">
                 <div class="owl-carousel owl-banner-logo owl-theme ">
                     <div class="item"><img src="/assets/images/banner-logo/bl-1.webp" class="img-fluid"
@@ -665,44 +721,11 @@ document.addEventListener('DOMContentLoaded', function () {
                             alt="Bookora Publishing"></div>
                 </div>
             </div>
-            <div class="banner-form" data-aos="fade-up" data-aos-duration="1000">
-                <form class="row" action='/submitform' id="faram" method='POST' accept-charset='UTF-8'>
-                    @csrf
-                   
-                    <div class="col-md-3 col-md-3">
-                        <div class="input-group">
-                            <input type="text" class="form-control" placeholder="Name" id="LastName" name="firstName"
-                                required >
-                        </div>
-                        <!--<div class="input-group">-->
-                        <input type="hidden" class="form-control" name="description" id="Designation"
-                            placeholder="Title" value="Horizontal Form">
-                        <!--</div>-->
-                    </div>
-                    <div class="col-md-3 col-md-3">
-                        <div class="input-group">
-                            <input type="email" class="form-control" ftype='email' id="Email" name="emailAddress"
-                                placeholder="Email" required>
-                        </div>
-                    </div>
-                    <div class="col-md-3 col-md-3">
-                        <div class="input-group">
-                            <input name="mobileNumber" class="form-control" type="text" id="Mobile" maxlength="11"
-                                minlength="5" onkeypress="return event.charCode>=48 && event.charCode<=57"
-                                placeholder="Number">
-
-                        </div>
-                    </div>
-                    <div class="banner-btn col-md-3">
-                        <button type="submit" id="btnSubmitFaram"> LET'S START</button>
-                    </div>
-                   
-                </form>
-                <!--</form>-->
-            </div>
+            ===== HIDDEN LOGOS END ===== -->
         </div>
     </div>
 </section>
+===== HIDDEN LOGO SECTION END ===== --}}
 <!-- Banner Logo End -->
 <!-- Video Testimonials Start -->
 <section class="howdoes-bg">
@@ -714,6 +737,16 @@ document.addEventListener('DOMContentLoaded', function () {
                 <p>See what authors say about working with Bookora Publishing, including manuscript
                     development, editorial help and the final publishing stages.</p>
             </div>
+            <!-- ===== VIDEO CAROUSEL (active): centre card with faded cards behind it on each side =====
+                 Markup, styles and script: resources/views/components/video-testimonial-carousel.blade.php
+                 Reviews: resources/data/video-testimonials.php
+                 To go back to the previous layout, delete this carousel line and remove the comment
+                 markers around the "PREVIOUS LAYOUT" block below. -->
+            <div class="col-12">
+                <x-video-testimonial-carousel />
+            </div>
+
+            {{-- ===== PREVIOUS LAYOUT (off): one-at-a-time slider with arrows START =====
             <!-- ===== NEW LAYOUT: horizontal auto-scrolling video testimonials (same as the testimonials page) =====
                  To go back to the single-video layout, delete this block (down to "END NEW LAYOUT")
                  and remove the "OLD LAYOUT" comment markers below it. -->
@@ -740,6 +773,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 </div>
             </div>
             <!-- ===== END NEW LAYOUT ===== -->
+            ===== PREVIOUS LAYOUT END ===== --}}
 
             {{-- OLD LAYOUT: single video testimonial START
             <main class="testimonial-wrapper">

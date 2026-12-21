@@ -610,13 +610,21 @@ document.addEventListener('DOMContentLoaded', function () {
                 <img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
                 <p>We have been delivering top-notch services to our clients, which has established us as one of the most trusted book writing, publishing and marketing company in the eyes of every author out there!</p>
             </div>
+            <!-- ===== VIDEO CAROUSEL (active): centre card with faded cards behind it on each side =====
+                 Markup, styles and script: resources/views/components/video-testimonial-carousel.blade.php
+                 Reviews: resources/data/video-testimonials.php
+                 To go back to the previous layout, delete this carousel line and remove the comment
+                 markers around the "PREVIOUS LAYOUT" block below. -->
+            <div class="col-12">
+                <x-video-testimonial-carousel />
+            </div>
+
             {{--
-                ===== VERTICAL LAYOUT (active): one large row per video testimonial =====
-                The homepage keeps the horizontal slider; this page uses this vertical layout.
-                To use the horizontal slider on this page instead:
-                  1. Wrap this whole main block (down to its closing main tag) in a Blade comment.
-                  2. Remove the "HORIZONTAL SLIDER (off)" comment markers below it.
+                ===== VERTICAL LAYOUT (off) =====
+                To use it again: remove the comment markers around this main block, then comment
+                out the VIDEO CAROUSEL line above it.
             --}}
+            {{-- ===== PREVIOUS LAYOUT (off): vertical rows START =====
             <main class="testimonial-wrapper">
                 @foreach (require resource_path('data/video-testimonials.php') as $review)
                 @if ($loop->index % 2 === 0)
@@ -724,6 +732,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 @endforeach
 
             </main>
+            ===== PREVIOUS LAYOUT END ===== --}}
 
             {{-- ===== HORIZONTAL SLIDER (off on this page; the homepage uses it) START =====
             <div class="col-12 hs-testimonials">
