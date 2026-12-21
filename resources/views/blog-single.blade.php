@@ -4,6 +4,207 @@
 @section('canonical')
 <link rel="canonical" href="https://bookorapublishing.com/" />
 <link rel="stylesheet" href="/assets/css/blog.css">
+{{-- Blog post styles kept here (not in public/assets/css/blog.css) so they always go into the build:
+     full featured picture, readable post text, and the FAQ accordion. --}}
+<style>
+/* =========================================================
+   BLOG POST FIXES (added)
+   1. Featured image: show the whole picture instead of
+      cropping it into a fixed-height box.
+   2. Post body: readable sizes and styling for content
+      written in the editor or pasted as HTML (div, h1...).
+   To undo, delete everything from here to the end of file.
+========================================================= */
+
+.single-blog-featured-image,
+.single-blog-featured-image img {
+    height: auto !important;
+}
+
+.single-blog-featured-image {
+    background: transparent;
+    border-radius: 10px;
+}
+
+.single-blog-featured-image img {
+    /* whole picture; tall pictures are limited in height and centred */
+    width: auto;
+    max-width: 100%;
+    max-height: 720px;
+    margin: 0 auto;
+    object-fit: contain;
+}
+
+.single-blog-content {
+    font-size: 17px;
+    line-height: 1.75;
+    color: #333333;
+    overflow-wrap: break-word;
+}
+
+.single-blog-content p,
+.single-blog-content div:not([class]) {
+    margin: 0 0 16px;
+}
+
+.single-blog-content h1 { font-size: 30px; line-height: 1.25; margin: 32px 0 14px; }
+.single-blog-content h2 { font-size: 25px; line-height: 1.3;  margin: 30px 0 12px; }
+.single-blog-content h3 { font-size: 21px; line-height: 1.35; margin: 24px 0 10px; }
+.single-blog-content h4 { font-size: 18px; line-height: 1.4;  margin: 20px 0 8px; }
+.single-blog-content h5,
+.single-blog-content h6 { font-size: 16px; margin: 18px 0 8px; }
+
+.single-blog-content h1,
+.single-blog-content h2,
+.single-blog-content h3,
+.single-blog-content h4,
+.single-blog-content h5,
+.single-blog-content h6 {
+    color: #17154c;
+    font-weight: 700;
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+.single-blog-content > :first-child { margin-top: 0; }
+
+.single-blog-content ul,
+.single-blog-content ol { margin: 0 0 18px; padding-left: 24px; }
+.single-blog-content ul { list-style: disc; }
+.single-blog-content ol { list-style: decimal; }
+.single-blog-content li { margin-bottom: 8px; }
+
+.single-blog-content a { color: #f89838; text-decoration: underline; }
+.single-blog-content a:hover { color: #17154c; }
+
+.single-blog-content blockquote {
+    margin: 24px 0;
+    padding: 16px 20px;
+    border-left: 4px solid #f89838;
+    background: #fff6ec;
+    color: #333333;
+    font-style: italic;
+    border-radius: 0 8px 8px 0;
+}
+
+.single-blog-content img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin: 20px 0;
+}
+
+.single-blog-content figcaption { font-size: 14px; color: #777777; }
+
+.single-blog-content table { display: block; overflow-x: auto; font-size: 15px; }
+.single-blog-content th { background: #17154c; color: #ffffff; }
+
+.single-blog-content pre {
+    font-size: 14px;
+    background: #f5f5f5;
+    border-radius: 6px;
+    padding: 14px;
+    white-space: pre-wrap;
+}
+
+@media (max-width: 767.98px) {
+    .single-blog-content { font-size: 16px; }
+    .single-blog-content h1 { font-size: 25px; }
+    .single-blog-content h2 { font-size: 22px; }
+    .single-blog-content h3 { font-size: 19px; }
+}
+
+
+
+/* =========================================================
+   BLOG FAQ ACCORDION (added)
+   For FAQ HTML pasted in a post, in this pattern:
+     <div class="accordion">
+       <input id="item1" type="checkbox" />
+       <h3><label for="item1">Question</label></h3>
+       <div class="content"><p>Answer</p></div>
+       ...
+     </div>
+   Click a question to open or close its answer.
+========================================================= */
+
+.single-blog-content .blog-faqs { margin: 36px 0 10px; }
+
+.single-blog-content .accordion { margin-top: 16px; }
+
+.single-blog-content .accordion > input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.single-blog-content .accordion > h3 {
+    margin: 0 0 10px;
+    font-size: 18px;
+    line-height: 1.4;
+}
+
+.single-blog-content .accordion > h3 label {
+    display: block;
+    position: relative;
+    padding: 16px 56px 16px 20px;
+    background: #ffffff;
+    border: 1px solid #e6e6ef;
+    border-radius: 8px;
+    color: #17154c;
+    cursor: pointer;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.single-blog-content .accordion > h3 label:hover { border-color: #f89838; }
+
+.single-blog-content .accordion > h3 label::after {
+    content: "+";
+    position: absolute;
+    right: 18px;
+    top: 50%;
+    width: 28px;
+    height: 28px;
+    margin-top: -14px;
+    border-radius: 50%;
+    background: #f89838;
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 28px;
+    text-align: center;
+}
+
+.single-blog-content .accordion > .content {
+    display: none;
+    margin: -10px 0 10px;
+    padding: 16px 20px 6px;
+    border: 1px solid #f89838;
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    background: #fff6ec;
+}
+
+.single-blog-content .accordion > input:checked + h3 label {
+    border-color: #f89838;
+    border-radius: 8px 8px 0 0;
+    box-shadow: 0 4px 14px rgba(23, 21, 76, .06);
+}
+
+.single-blog-content .accordion > input:checked + h3 label::after { content: "\2212"; }
+
+.single-blog-content .accordion > input:checked + h3 + .content { display: block; }
+
+.single-blog-content .accordion > input:focus-visible + h3 label {
+    outline: 2px solid #f89838;
+    outline-offset: 2px;
+}
+
+@media (max-width: 767.98px) {
+    .single-blog-content .accordion > h3 { font-size: 16px; }
+    .single-blog-content .accordion > h3 label { padding: 14px 52px 14px 16px; }
+}
+</style>
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {
