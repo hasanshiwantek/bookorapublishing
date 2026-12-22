@@ -41,6 +41,11 @@ Route::get('/blog', [BlogController::class, 'index'])
 Route::get('/blog/{slug}', [BlogController::class, 'show'])
     ->name('blog.show');
 
+// Blog sitemap for Google: every published post, updated automatically.
+// Submit https://bookorapublishing.com/sitemap-blog.xml once in Google Search Console.
+Route::get('/sitemap-blog.xml', [BlogController::class, 'sitemap'])
+    ->name('blog.sitemap');
+
 Route::get('/about', function () {
     return view('about');
 });

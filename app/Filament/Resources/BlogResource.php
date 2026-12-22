@@ -109,7 +109,7 @@ class BlogResource extends Resource
                     ->reactive()
                     ->dehydrated(false)
                     ->afterStateHydrated(function (Forms\Components\Radio $component, callable $get) {
-                        $content = (string) $get('content');
+                        $content = \App\Support\BlogSeo::strip((string) $get('content'));
                         if (trim(strip_tags($content)) === '') {
                             $component->state('markdown');          // new post
                         } elseif (preg_match('/<(p|h[2-6]|section|article|span|table|style)[\s>]|\sstyle=/i', $content)) {
@@ -133,7 +133,8 @@ class BlogResource extends Resource
                         . 'Do not include the post title or featured image. When you save, it becomes the finished post '
                         . '(headings, lists, tables and the click-to-open FAQ), and the post then opens in HTML code mode.'
                     ))
-                    ->dehydrateStateUsing(fn ($state) => \App\Support\BlogMarkdown::toHtml($state))
+                    ->afterStateHydrated(fn (Forms\Components\Textarea $component, $state) => $component->state(\App\Support\BlogSeo::strip($state)))
+                    ->dehydrateStateUsing(fn ($state, callable $get) => \App\Support\BlogSeo::attach(static::seoValues($get), \App\Support\BlogMarkdown::toHtml($state)))
                     ->visible(fn (callable $get) => $get('content_mode') === 'markdown')
                     ->columnSpanFull(),
 
@@ -141,6 +142,8 @@ class BlogResource extends Resource
                 Forms\Components\RichEditor::make('content')
                     ->label('Content')
                     ->required()
+                    ->afterStateHydrated(fn (Forms\Components\RichEditor $component, $state) => $component->state(\App\Support\BlogSeo::strip($state)))
+                    ->dehydrateStateUsing(fn ($state, callable $get) => \App\Support\BlogSeo::attach(static::seoValues($get), $state))
                     ->visible(fn (callable $get) => $get('content_mode') === 'editor')
                     ->columnSpanFull(),
 
@@ -151,7 +154,73 @@ class BlogResource extends Resource
                     ->rows(25)
                     ->extraInputAttributes(['style' => 'font-family: Consolas, Monaco, monospace; font-size: 13px; line-height: 1.5;', 'spellcheck' => 'false'])
                     ->helperText('Paste the HTML of the post body only. The post title and featured image are added by the page, so do not repeat them here.')
+                    ->afterStateHydrated(fn (Forms\Components\Textarea $component, $state) => $component->state(\App\Support\BlogSeo::strip($state)))
+                    ->dehydrateStateUsing(fn ($state, callable $get) => \App\Support\BlogSeo::attach(static::seoValues($get), $state))
                     ->visible(fn (callable $get) => $get('content_mode') === 'html')
+                    ->columnSpanFull(),
+
+
+                /*
+                 * SEO (Google search)
+                 * Saved WITHOUT a database change: these four values are stored as a hidden note at
+                 * the top of the post content (see app/Support/BlogSeo.php). Empty fields fall back to
+                 * the post title / excerpt on the page.
+                 */
+                Forms\Components\Section::make('SEO (Google search)')
+                    ->description('How this post appears in Google. Leave a field empty to use the post title and excerpt instead.')
+                    ->schema([
+                        Forms\Components\TextInput::make('seo_title')
+                            ->label('SEO Title')
+                            ->helperText('The blue headline in Google results. Best 30 to 60 characters. Empty = post title + " | Bookora Publishing".')
+                            ->maxLength(120)
+                            ->dehydrated(false)
+                            ->lazy()
+                            ->afterStateHydrated(fn (Forms\Components\TextInput $component, $record) => $component->state(\App\Support\BlogSeo::read($record?->content)['title']))
+                            ->columnSpanFull(),
+
+                        Forms\Components\Textarea::make('seo_description')
+                            ->label('SEO Description')
+                            ->helperText('The text under the headline in Google results. Best 120 to 160 characters. Empty = the excerpt.')
+                            ->rows(3)
+                            ->maxLength(300)
+                            ->dehydrated(false)
+                            ->lazy()
+                            ->afterStateHydrated(fn (Forms\Components\Textarea $component, $record) => $component->state(\App\Support\BlogSeo::read($record?->content)['description']))
+                            ->columnSpanFull(),
+
+                        Forms\Components\TextInput::make('seo_tags')
+                            ->label('SEO Tags')
+                            ->helperText('Comma-separated, e.g. book publishing, self-publishing, KDP. Added to the page\'s keywords tag.')
+                            ->maxLength(255)
+                            ->dehydrated(false)
+                            ->afterStateHydrated(fn (Forms\Components\TextInput $component, $record) => $component->state(\App\Support\BlogSeo::read($record?->content)['tags'])),
+
+                        Forms\Components\TextInput::make('seo_keyword')
+                            ->label('Focus Keyword')
+                            ->helperText('The main phrase you want this post to rank for. Used only for the checklist below; not shown on the page.')
+                            ->maxLength(100)
+                            ->dehydrated(false)
+                            ->lazy()
+                            ->afterStateHydrated(fn (Forms\Components\TextInput $component, $record) => $component->state(\App\Support\BlogSeo::read($record?->content)['keyword'])),
+
+                        Forms\Components\Placeholder::make('seo_checklist')
+                            ->label('SEO checklist')
+                            ->content(function (callable $get) {
+                                $rows = '';
+                                foreach (\App\Support\BlogSeo::checks((string) $get('seo_keyword'), [
+                                    'seo_title' => $get('seo_title'), 'title' => $get('title'),
+                                    'seo_description' => $get('seo_description'), 'excerpt' => $get('excerpt'),
+                                    'content' => $get('content'), 'slug' => $get('slug'),
+                                ]) as [$ok, $text]) {
+                                    $rows .= '<li style="margin:3px 0;color:' . ($ok ? '#15803d' : '#b45309') . '">'
+                                        . ($ok ? '&#10004; ' : '&#9888; ') . e($text) . '</li>';
+                                }
+                                return new \Illuminate\Support\HtmlString('<ul style="list-style:none;padding:0;margin:0">' . $rows . '</ul>'
+                                    . '<p style="margin-top:6px;font-size:12px;color:#6b7280">Updates when you leave a field. Content changes are counted after you click outside the content box.</p>');
+                            })
+                            ->columnSpanFull(),
+                    ])
+                    ->columns(2)
                     ->columnSpanFull(),
 
 
@@ -175,6 +244,18 @@ class BlogResource extends Resource
                     ->nullable(),
 
             ]);
+    }
+
+
+    /** The SEO field values from the form, to be saved with the content. */
+    protected static function seoValues(callable $get): array
+    {
+        return [
+            'title' => $get('seo_title'),
+            'description' => $get('seo_description'),
+            'tags' => $get('seo_tags'),
+            'keyword' => $get('seo_keyword'),
+        ];
     }
 
 

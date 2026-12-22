@@ -1,8 +1,32 @@
 @extends('components.layout')
 
-@section('title') {{'Home'}} @endsection
+{{-- SEO: values from the blog form's "SEO (Google search)" fields, with fallbacks
+     (see app/Support/BlogSeo.php). Was: title "Home" and canonical pointing to the homepage. --}}
+@section('title', $seo['title'])
+@section('description', $seo['description'])
 @section('canonical')
-<link rel="canonical" href="https://bookorapublishing.com/" />
+<link rel="canonical" href="{{ $seo['url'] }}" />
+<meta name="title" content="{{ $seo['title'] }}">
+@if($seo['tags'] !== '')
+<meta name="keywords" content="{{ $seo['tags'] }}">
+@endif
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Bookora Publishing">
+<meta property="og:title" content="{{ $seo['title'] }}">
+<meta property="og:description" content="{{ $seo['description'] }}">
+<meta property="og:url" content="{{ $seo['url'] }}">
+@if($seo['image'])
+<meta property="og:image" content="{{ $seo['image'] }}">
+@endif
+<meta name="twitter:card" content="{{ $seo['image'] ? 'summary_large_image' : 'summary' }}">
+<meta name="twitter:title" content="{{ $seo['title'] }}">
+<meta name="twitter:description" content="{{ $seo['description'] }}">
+@if($seo['image'])
+<meta name="twitter:image" content="{{ $seo['image'] }}">
+@endif
+@if($blog->published_at)
+<meta property="article:published_time" content="{{ $blog->published_at->toIso8601String() }}">
+@endif
 <link rel="stylesheet" href="/assets/css/blog.css">
 {{-- Blog post styles kept here (not in public/assets/css/blog.css) so they always go into the build:
      full featured picture, readable post text, and the FAQ accordion. --}}

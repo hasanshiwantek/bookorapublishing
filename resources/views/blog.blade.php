@@ -1,8 +1,11 @@
 @extends('components.layout')
 
-@section('title') {{'Home'}} @endsection
+{{-- SEO for the blog list page. Was: title "Home" and canonical pointing to the homepage. --}}
+@section('title', 'Blog | Book Writing and Publishing Tips | Bookora Publishing')
+@section('description', 'Read Bookora Publishing’s blog for practical advice on writing, editing, publishing and marketing your book, from first draft to launch.')
 @section('canonical')
-<link rel="canonical" href="https://bookorapublishing.com/" />
+<link rel="canonical" href="https://bookorapublishing.com/blog" />
+<meta name="title" content="Blog | Book Writing and Publishing Tips | Bookora Publishing">
 <link rel="stylesheet" href="/assets/css/blog.css">
 <script>
 document.addEventListener('DOMContentLoaded', function () {

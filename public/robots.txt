@@ -1,2 +1,5 @@
 User-agent: *
 Disallow:
+
+Sitemap: https://bookorapublishing.com/sitemap.xml
+Sitemap: https://bookorapublishing.com/sitemap-blog.xml
