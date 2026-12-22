@@ -65,6 +65,21 @@ class LeadController extends Controller
      */
     private function leadDescription(Request $request): ?string
     {
+        $description = $this->baseDescription($request);
+
+        // Contact page: record the SMS consent checkbox (sent as "yes" or "no")
+        $sms = is_scalar($request->smsConsent) ? strtolower(trim((string) $request->smsConsent)) : '';
+        if ($sms === 'yes' || $sms === 'no') {
+            $line = 'SMS consent: ' . ($sms === 'yes' ? 'Yes' : 'No');
+            $details = is_scalar($description) ? trim((string) $description) : '';
+            return $details !== '' ? "{$details}\n\n{$line}" : $line;
+        }
+
+        return $description;
+    }
+
+    private function baseDescription(Request $request): ?string
+    {
         $description = $request->description;
         $bookType = is_scalar($request->bookType) ? trim((string) $request->bookType) : '';
 

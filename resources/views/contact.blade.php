@@ -7,6 +7,36 @@
 <meta name="title" content="Contact | Support & Publishing Inquiries | Bookora Publishing">
 <meta name="description" content="Contact Bookora Publishing for publishing support and inquiries. Get expert assistance with book publishing services and take the next step today.">
 <meta name="keywords" content="Contact, Support & Inquiries, Contact Us,">
+<style>
+    /* SMS consent checkbox under the contact form's Send Message button */
+    .sms-consent {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        width: 90%;
+        margin: 4px auto 0;
+        text-align: left;
+    }
+    .sms-consent input[type="checkbox"] {
+        flex: 0 0 auto;
+        width: 17px;
+        height: 17px;
+        margin-top: 3px;
+        accent-color: #f89938;
+        cursor: pointer;
+    }
+    .sms-consent label {
+        font-size: 12.5px;
+        line-height: 1.6;
+        color: #555;
+        cursor: pointer;
+    }
+    .sms-consent a {
+        color: #f89938;
+        text-decoration: underline;
+        white-space: nowrap;
+    }
+</style>
 @endsection
 
 @section('content')
@@ -83,6 +113,14 @@
 						 <div class="howdoes-contact-btn">
                             <button type="submit">SEND MESSAGE</button>
                         </div>
+
+						<!-- SMS consent: optional and unticked by default. The hidden "no" is sent when the box is
+						     left unticked, so every lead records the visitor's choice (see LeadController). -->
+						<div class="sms-consent">
+							<input type="hidden" name="smsConsent" value="no">
+							<input type="checkbox" id="smsConsent" name="smsConsent" value="yes">
+							<label for="smsConsent">By providing your phone number, you agree to receive SMS messages from Bookora Publishing regarding important updates, promotions, and offers. Message frequency may vary. Message and data rates may apply. Reply STOP to unsubscribe at any time. For help, reply HELP or contact us at <a href="tel:+16266860175">+1 (626) 686-0175</a></label>
+						</div>
 						
 					 
     </form>
