@@ -139,61 +139,85 @@
 }
 
 .single-blog-content .accordion > h3 {
-    margin: 0 0 10px;
-    font-size: 18px;
-    line-height: 1.4;
+    margin: 0 0 12px;
+    font-size: 17px;
+    line-height: 1.45;
 }
 
 .single-blog-content .accordion > h3 label {
     display: block;
     position: relative;
-    padding: 16px 56px 16px 20px;
+    padding: 18px 60px 18px 22px;
     background: #ffffff;
-    border: 1px solid #e6e6ef;
-    border-radius: 8px;
+    border: 1px solid #e7e6f0;
+    border-radius: 10px;
     color: #17154c;
+    font-weight: 600;
     cursor: pointer;
-    transition: border-color .2s, box-shadow .2s;
+    box-shadow: 0 1px 2px rgba(23, 21, 76, .04);
+    transition: border-color .2s, box-shadow .2s, color .2s;
 }
 
-.single-blog-content .accordion > h3 label:hover { border-color: #f89838; }
+.single-blog-content .accordion > h3 label:hover {
+    border-color: #f89838;
+    box-shadow: 0 6px 18px rgba(23, 21, 76, .07);
+}
 
+/* round icon on the right: a "+" that turns into a "-" when open */
+.single-blog-content .accordion > h3 label::before,
 .single-blog-content .accordion > h3 label::after {
-    content: "+";
+    content: "";
     position: absolute;
-    right: 18px;
+    right: 31px;
     top: 50%;
-    width: 28px;
-    height: 28px;
-    margin-top: -14px;
-    border-radius: 50%;
-    background: #f89838;
-    color: #ffffff;
-    font-size: 20px;
-    font-weight: 600;
-    line-height: 28px;
-    text-align: center;
+    width: 12px;
+    height: 2px;
+    margin: -1px 0 0 0;
+    background: #ffffff;
+    border-radius: 2px;
+    z-index: 1;
+    transition: transform .25s ease;
+}
+.single-blog-content .accordion > h3 label::after { transform: rotate(90deg); }
+.single-blog-content .accordion > h3 label {
+    background-image: radial-gradient(circle at calc(100% - 37px) 50%, #f89838 0 15px, transparent 15.5px);
 }
 
 .single-blog-content .accordion > .content {
     display: none;
-    margin: -10px 0 10px;
-    padding: 16px 20px 6px;
+    margin: -12px 0 12px;
+    padding: 4px 22px 8px;
+    background: #ffffff;
     border: 1px solid #f89838;
     border-top: none;
-    border-radius: 0 0 8px 8px;
-    background: #fff6ec;
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 8px 20px rgba(23, 21, 76, .07);
+    color: #4a4a5a;
+}
+
+.single-blog-content .accordion > .content > :first-child {
+    padding-top: 16px;
+    border-top: 1px solid #f3e3d2;
 }
 
 .single-blog-content .accordion > input:checked + h3 label {
     border-color: #f89838;
-    border-radius: 8px 8px 0 0;
-    box-shadow: 0 4px 14px rgba(23, 21, 76, .06);
+    border-bottom-color: transparent;
+    border-radius: 10px 10px 0 0;
+    box-shadow: 0 8px 20px rgba(23, 21, 76, .07);
 }
 
-.single-blog-content .accordion > input:checked + h3 label::after { content: "\2212"; }
+.single-blog-content .accordion > input:checked + h3 label::after { transform: rotate(0deg); }
 
-.single-blog-content .accordion > input:checked + h3 + .content { display: block; }
+.single-blog-content .accordion > input:checked + h3 + .content {
+    display: block;
+    animation: blogFaqOpen .25s ease;
+}
+
+@keyframes blogFaqOpen {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: none; }
+}
 
 .single-blog-content .accordion > input:focus-visible + h3 label {
     outline: 2px solid #f89838;
@@ -202,9 +226,24 @@
 
 @media (max-width: 767.98px) {
     .single-blog-content .accordion > h3 { font-size: 16px; }
-    .single-blog-content .accordion > h3 label { padding: 14px 52px 14px 16px; }
+    .single-blog-content .accordion > h3 label { padding: 15px 56px 15px 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .single-blog-content .accordion > input:checked + h3 + .content { animation: none; }
 }
 </style>
+<script>
+// Blog FAQ accordion: only one answer open at a time.
+// Opening a question closes the one that was open before.
+document.addEventListener('change', function (e) {
+    var box = e.target;
+    if (!box.checked || !box.matches('.single-blog-content .accordion > input[type="checkbox"]')) return;
+    box.parentNode.querySelectorAll(':scope > input[type="checkbox"]').forEach(function (other) {
+        if (other !== box) other.checked = false;
+    });
+});
+</script>
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {

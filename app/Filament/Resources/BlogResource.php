@@ -89,32 +89,59 @@ class BlogResource extends Resource
 
 
                 /*
-                 * HTML MODE
-                 * Off: write the post in the normal editor below.
-                 * On:  paste or write your own HTML (div, h1, p, classes, styles...).
-                 *      The normal editor would strip that HTML, so it is hidden.
-                 * Opening a post that already contains custom HTML switches this
-                 * on by itself, so saving never strips that HTML.
-                 * This switch is not saved to the database; both modes save to "content".
+                 * HOW TO WRITE THE POST (not saved to the database; every mode saves to "content")
+                 * - Markdown: paste the article as Markdown (## headings, - lists, | tables |).
+                 *   It is turned into HTML when you save (see app/Support/BlogMarkdown.php),
+                 *   including the FAQ accordion. After saving, the post opens in HTML mode.
+                 * - Normal editor: the usual editor with toolbar buttons.
+                 * - HTML code: paste or write your own HTML (div, h1, p, classes, styles...).
+                 * Opening a post that already contains custom HTML picks "HTML code" by itself,
+                 * so saving never strips that HTML.
                  */
-                Forms\Components\Toggle::make('html_mode')
-                    ->label('HTML mode (write or paste your own HTML code)')
-                    ->helperText('Turn on to paste HTML such as <div>, <h1>, <p>, classes and styles. Turn off to use the normal editor.')
+                Forms\Components\Radio::make('content_mode')
+                    ->label('How do you want to write this post?')
+                    ->options([
+                        'markdown' => 'Markdown (easiest: paste from your AI tool)',
+                        'editor' => 'Normal editor',
+                        'html' => 'HTML code',
+                    ])
+                    ->inline()
                     ->reactive()
                     ->dehydrated(false)
-                    ->default(false)
-                    ->afterStateHydrated(function (Forms\Components\Toggle $component, callable $get) {
-                        // Tags and attributes the normal editor never creates = custom HTML.
+                    ->afterStateHydrated(function (Forms\Components\Radio $component, callable $get) {
                         $content = (string) $get('content');
-                        $component->state((bool) preg_match('/<(p|h[2-6]|section|article|span|table|style)[\s>]|\sstyle=/i', $content));
+                        if (trim(strip_tags($content)) === '') {
+                            $component->state('markdown');          // new post
+                        } elseif (preg_match('/<(p|h[2-6]|section|article|span|table|style)[\s>]|\sstyle=/i', $content)) {
+                            $component->state('html');              // custom HTML the normal editor would strip
+                        } else {
+                            $component->state('editor');
+                        }
                     })
+                    ->columnSpanFull(),
+
+
+                Forms\Components\Textarea::make('content')
+                    ->label('Content (Markdown)')
+                    ->required()
+                    ->rows(25)
+                    ->extraInputAttributes(['style' => 'font-family: Consolas, Monaco, monospace; font-size: 13px; line-height: 1.5;', 'spellcheck' => 'false'])
+                    ->helperText(new \Illuminate\Support\HtmlString(
+                        'Ask your AI tool: <em>"Give me this article in Markdown. Use ## for section headings, ### for sub-headings, '
+                        . '- for bullet lists, Markdown tables for tables, and put the FAQ under ## Frequently Asked Questions '
+                        . 'with each question as a ### heading and its answer below it."</em> Then paste the result here. '
+                        . 'Do not include the post title or featured image. When you save, it becomes the finished post '
+                        . '(headings, lists, tables and the click-to-open FAQ), and the post then opens in HTML code mode.'
+                    ))
+                    ->dehydrateStateUsing(fn ($state) => \App\Support\BlogMarkdown::toHtml($state))
+                    ->visible(fn (callable $get) => $get('content_mode') === 'markdown')
                     ->columnSpanFull(),
 
 
                 Forms\Components\RichEditor::make('content')
                     ->label('Content')
                     ->required()
-                    ->hidden(fn (callable $get) => (bool) $get('html_mode'))
+                    ->visible(fn (callable $get) => $get('content_mode') === 'editor')
                     ->columnSpanFull(),
 
 
@@ -124,7 +151,7 @@ class BlogResource extends Resource
                     ->rows(25)
                     ->extraInputAttributes(['style' => 'font-family: Consolas, Monaco, monospace; font-size: 13px; line-height: 1.5;', 'spellcheck' => 'false'])
                     ->helperText('Paste the HTML of the post body only. The post title and featured image are added by the page, so do not repeat them here.')
-                    ->visible(fn (callable $get) => (bool) $get('html_mode'))
+                    ->visible(fn (callable $get) => $get('content_mode') === 'html')
                     ->columnSpanFull(),
 
 

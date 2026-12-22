@@ -139,12 +139,16 @@ document.addEventListener('DOMContentLoaded', function () {
         var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
         // AUTOPLAY: the centre video plays by itself while the carousel is on screen.
-        // Browsers only allow sound-less autoplay, so it starts muted with its controls
-        // showing; once the visitor turns the sound on, later videos play with sound.
+        // It plays WITH SOUND. Browsers block sound until the visitor has clicked, tapped
+        // or pressed a key on the page; until then it plays muted and the sound turns on
+        // at the visitor's first click/tap/key anywhere on the page. If the visitor mutes
+        // a video themselves, later videos stay muted until they unmute again.
         // When a video ends, the next one moves to the centre and plays.
         // To turn autoplay off, set AUTOPLAY to false.
         var AUTOPLAY = !reduced;
-        var inView = false, soundOn = false, userPaused = false;
+        var inView = false, userMuted = false, needsUnmute = false, userPaused = false;
+        // Change muted from the script, remembering it so it isn't mistaken for the visitor's choice
+        function setMuted(video, value) { video._cfExpectMuted = value; video.muted = value; }
         function centreVideo() { return cards[active].querySelector('video'); }
         function playCentre() {
             if (!AUTOPLAY || !inView) return;
@@ -153,11 +157,13 @@ document.addEventListener('DOMContentLoaded', function () {
             card.classList.add('is-started');
             video.setAttribute('controls', '');
             video.removeAttribute('tabindex');
-            video.muted = !soundOn;
+            setMuted(video, userMuted);
+            needsUnmute = false;
             var p = video.play();
             if (p && p.catch) p.catch(function () {
                 // Sound blocked by the browser: try again without sound
-                video.muted = true;
+                setMuted(video, true);
+                needsUnmute = !userMuted;   // turn the sound on at the first click/tap/key
                 var p2 = video.play();
                 if (p2 && p2.catch) p2.catch(function () {
                     // Autoplay blocked completely: show the play button again
@@ -207,8 +213,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 card.classList.add('is-started');
                 video.setAttribute('controls', '');
                 video.removeAttribute('tabindex');
-                soundOn = true;
-                video.muted = false;
+                userMuted = false;
+                setMuted(video, false);
                 userPaused = false;
                 video.play();
             });
@@ -221,7 +227,9 @@ document.addEventListener('DOMContentLoaded', function () {
             });
             // Visitor turned the sound on or off
             video.addEventListener('volumechange', function () {
-                if (i === active && card.classList.contains('is-started')) soundOn = !video.muted;
+                if (video.muted === video._cfExpectMuted) return;   // changed by the script
+                video._cfExpectMuted = video.muted;
+                if (i === active) { userMuted = video.muted; needsUnmute = false; }
             });
             // Visitor paused the video themselves: stay on it until they move on
             video.addEventListener('pause', function () {
@@ -272,6 +280,20 @@ document.addEventListener('DOMContentLoaded', function () {
                 else if (!v.paused) { v.pause(); userPaused = false; }
             }, { threshold: 0.5 }).observe(stage);
         }
+        // First click, tap or key press on the page: browsers now allow sound, so unmute
+        function unmuteOnGesture(e) {
+            if (!needsUnmute || userMuted) return;
+            // A click on the video itself (its own sound button) is left to the video
+            if (e.target && e.target.tagName === 'VIDEO') return;
+            var v = centreVideo();
+            needsUnmute = false;
+            setMuted(v, false);
+            if (v.paused && inView && !userPaused) v.play().catch(function () {});
+        }
+        ['pointerdown', 'touchstart', 'keydown'].forEach(function (type) {
+            document.addEventListener(type, unmuteOnGesture, { capture: true, passive: true });
+        });
+
         document.addEventListener('visibilitychange', function () {
             var v = centreVideo();
             if (document.hidden) { if (!v.paused) v.pause(); userPaused = false; }
