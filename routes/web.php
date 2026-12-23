@@ -32,7 +32,21 @@ Route::get('/', function () {
         $books = collect();
     }
 
-    return view('index', compact('books'));
+    // Latest blog posts for the homepage carousel: the same rules as the blog page
+    // (published, with a publish date). New posts from the dashboard appear automatically.
+    try {
+        $blogs = \App\Models\Blog::with('category')
+            ->where('status', 'published')
+            ->whereNotNull('published_at')
+            ->latest('published_at')
+            ->take(9)
+            ->get();
+    } catch (\Throwable $e) {
+        report($e);
+        $blogs = collect();
+    }
+
+    return view('index', compact('books', 'blogs'));
 });
 
 Route::get('/blog', [BlogController::class, 'index'])

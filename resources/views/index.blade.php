@@ -2258,6 +2258,9 @@ document.addEventListener('DOMContentLoaded', function () {
 <x-testimonials
     heading="What Our Clients Say"
     intro="Clients have shared their experiences with Bookora Publishing. Their comments cover the writing collaboration and editorial support. They also comprise communication and publishing assistance."></x-testimonials>
+<!-- Blog Carousel Start (latest posts from the dashboard) -->
+<x-home-blog-carousel :blogs="$blogs ?? collect()" />
+<!-- Blog Carousel End -->
 <!-- Need To Write Start -->
 <section class="need-to-write-bg">
     <div class="container">
