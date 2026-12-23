@@ -83,6 +83,31 @@
     .cf-card:not([data-pos="0"]) .cf-play { pointer-events: none; }
     .cf-card.is-started .cf-play { display: none; }
 
+    /* "Tap for sound" button: shown on the centre video while it plays muted
+       (browsers block sound until the visitor clicks, taps or presses a key) */
+    .cf-sound {
+        /* top-right corner, so the brand logo at the top of the videos stays visible */
+        position: absolute; top: 14px; right: 14px; z-index: 3;
+        display: none; align-items: center; gap: 8px;
+        padding: 9px 16px 9px 14px; border: 0; border-radius: 999px;
+        background: var(--cf-orange, #f89838); color: #fff;
+        font-size: 14px; font-weight: 600; line-height: 1; white-space: nowrap;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, .25); cursor: pointer;
+        animation: cfSoundPulse 2s ease-in-out infinite;
+    }
+    .cf-sound i { font-size: 16px; }
+    @media (max-width: 767.98px) {
+        .cf-sound { top: 10px; right: 10px; padding: 7px 12px 7px 10px; font-size: 12px; }
+        .cf-sound i { font-size: 14px; }
+    }
+    .cf-sound:hover, .cf-sound:focus-visible { background: #ff8a14; outline: none; }
+    .cf-card[data-pos="0"].is-started.is-muted .cf-sound { display: inline-flex; }
+    @keyframes cfSoundPulse {
+        0%, 100% { box-shadow: 0 6px 18px rgba(0, 0, 0, .25), 0 0 0 0 rgba(248, 152, 56, .55); }
+        50%      { box-shadow: 0 6px 18px rgba(0, 0, 0, .25), 0 0 0 10px rgba(248, 152, 56, 0); }
+    }
+    @media (prefers-reduced-motion: reduce) { .cf-sound { animation: none; } }
+
     .cf-body { padding: 22px 30px 26px; text-align: center; border-top: 4px solid transparent; transition: border-color .6s ease; }
     .cf-card[data-pos="0"] .cf-body { border-top-color: var(--cf-orange); }
     .cf-title { font-size: 21px; line-height: 1.35; font-weight: 800; color: var(--cf-navy); margin: 0; }
@@ -226,7 +251,19 @@ document.addEventListener('DOMContentLoaded', function () {
                 });
             });
             // Visitor turned the sound on or off
+            // "Tap for sound" button: shows while this video is muted
+            function syncSound() { card.classList.toggle('is-muted', video.muted); }
+            syncSound();
+            card.querySelector('.cf-sound').addEventListener('click', function (e) {
+                e.stopPropagation();
+                userMuted = false;
+                needsUnmute = false;
+                setMuted(video, false);
+                syncSound();
+                if (video.paused) video.play().catch(function () {});
+            });
             video.addEventListener('volumechange', function () {
+                syncSound();
                 if (video.muted === video._cfExpectMuted) return;   // changed by the script
                 video._cfExpectMuted = video.muted;
                 if (i === active) { userMuted = video.muted; needsUnmute = false; }
@@ -321,6 +358,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     Your browser does not support HTML5 video.
                 </video>
                 <button type="button" class="cf-play" aria-label="Play video: {{ $review['title'] }}"><i class="fa fa-play" aria-hidden="true"></i></button>
+                <button type="button" class="cf-sound" aria-label="Turn on sound"><i class="fa fa-volume-up" aria-hidden="true"></i> Tap for sound</button>
             </div>
             <div class="cf-body">
                 <h3 class="cf-title">{{ $review['title'] }}</h3>

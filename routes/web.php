@@ -50,6 +50,10 @@ Route::get('/about', function () {
     return view('about');
 });
 
+Route::get('/bookora-publishing-llc', function () {
+    return view('bookora-publishing-llc');
+});
+
 Route::get('/action-and-adventure', function () {
     return view('action-and-adventure');
 });

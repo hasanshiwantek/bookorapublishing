@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 480" role="img" aria-labelledby="t">
+  <title id="t">An open book with manuscript pages rising from it and a fountain pen</title>
+  <defs>
+    <linearGradient id="cover" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbb25f"/>
+      <stop offset="1" stop-color="#f08a24"/>
+    </linearGradient>
+    <linearGradient id="pageL" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fffdf8"/>
+      <stop offset="1" stop-color="#efe7d8"/>
+    </linearGradient>
+    <linearGradient id="pageR" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0" stop-color="#fffdf8"/>
+      <stop offset="1" stop-color="#e9e0cf"/>
+    </linearGradient>
+    <linearGradient id="pen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#4b49a8"/>
+      <stop offset=".55" stop-color="#2f2d7c"/>
+      <stop offset="1" stop-color="#211f5e"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#f89838" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#f89838" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- background shapes -->
+  <circle cx="280" cy="245" r="205" fill="#ffffff" fill-opacity=".05"/>
+  <circle cx="280" cy="245" r="160" fill="none" stroke="#f89838" stroke-opacity=".45" stroke-width="2" stroke-dasharray="3 10" stroke-linecap="round"/>
+  <ellipse cx="280" cy="330" rx="230" ry="120" fill="url(#glow)"/>
+
+  <!-- trail of ink from the book to the pages -->
+  <path d="M280 332 C 250 290 320 268 296 222 C 282 196 250 190 232 168" fill="none" stroke="#f89838" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 9"/>
+  <path d="M286 330 C 330 300 372 292 392 250" fill="none" stroke="#ffffff" stroke-opacity=".5" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="2 9"/>
+
+  <!-- floating sheet, left -->
+  <g transform="translate(180 168) rotate(-15)">
+    <rect x="-46" y="-60" width="92" height="120" rx="7" fill="#fffdf8"/>
+    <rect x="-46" y="-60" width="92" height="120" rx="7" fill="none" stroke="#e3dac8"/>
+    <g stroke="#c9c2b3" stroke-width="3" stroke-linecap="round">
+      <line x1="-30" y1="-36" x2="30" y2="-36"/>
+      <line x1="-30" y1="-22" x2="22" y2="-22"/>
+      <line x1="-30" y1="-8" x2="30" y2="-8"/>
+      <line x1="-30" y1="6" x2="14" y2="6"/>
+      <line x1="-30" y1="20" x2="30" y2="20"/>
+      <line x1="-30" y1="34" x2="24" y2="34"/>
+    </g>
+  </g>
+
+  <!-- floating sheet, centre: chapter one -->
+  <g transform="translate(300 128) rotate(6)">
+    <rect x="-62" y="-80" width="124" height="160" rx="8" fill="#fffdf8"/>
+    <rect x="-62" y="-80" width="124" height="160" rx="8" fill="none" stroke="#e3dac8"/>
+    <text x="0" y="-46" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="17" font-style="italic" fill="#17154c">Chapter One</text>
+    <line x1="-20" y1="-34" x2="20" y2="-34" stroke="#f89838" stroke-width="3" stroke-linecap="round"/>
+    <g stroke="#c9c2b3" stroke-width="3" stroke-linecap="round">
+      <line x1="-44" y1="-14" x2="44" y2="-14"/>
+      <line x1="-44" y1="0" x2="36" y2="0"/>
+      <line x1="-44" y1="14" x2="44" y2="14"/>
+      <line x1="-44" y1="28" x2="26" y2="28"/>
+      <line x1="-44" y1="42" x2="44" y2="42"/>
+      <line x1="-44" y1="56" x2="38" y2="56"/>
+    </g>
+    <path d="M-44 -14 l0 0" stroke="#f89838"/>
+    <rect x="-46" y="-19" width="40" height="10" rx="3" fill="#f89838" fill-opacity=".28"/>
+  </g>
+
+  <!-- floating sheet, right -->
+  <g transform="translate(410 214) rotate(17)">
+    <rect x="-40" y="-52" width="80" height="104" rx="7" fill="#fffdf8"/>
+    <rect x="-40" y="-52" width="80" height="104" rx="7" fill="none" stroke="#e3dac8"/>
+    <rect x="-28" y="-40" width="56" height="34" rx="4" fill="#f7e3cb"/>
+    <circle cx="-12" cy="-28" r="6" fill="#f89838"/>
+    <path d="M-28 -6 L-10 -20 L4 -10 L14 -18 L28 -6 Z" fill="#f2c08b"/>
+    <g stroke="#c9c2b3" stroke-width="3" stroke-linecap="round">
+      <line x1="-26" y1="8" x2="26" y2="8"/>
+      <line x1="-26" y1="21" x2="18" y2="21"/>
+      <line x1="-26" y1="34" x2="26" y2="34"/>
+    </g>
+  </g>
+
+  <!-- the open book -->
+  <path d="M64 338 C 148 312 226 318 280 352 C 334 318 412 312 496 338 L 496 414 C 412 392 334 396 280 426 C 226 396 148 392 64 414 Z" fill="url(#cover)"/>
+  <path d="M80 326 C 160 300 228 306 280 338 L 280 408 C 228 378 160 374 80 396 Z" fill="url(#pageL)"/>
+  <path d="M480 326 C 400 300 332 306 280 338 L 280 408 C 332 378 400 374 480 396 Z" fill="url(#pageR)"/>
+  <path d="M280 338 L 280 408" stroke="#d8cdb8" stroke-width="2"/>
+  <g fill="none" stroke="#cfc6b4" stroke-width="2.6" stroke-linecap="round">
+    <path d="M104 336 C 150 322 200 322 252 340"/>
+    <path d="M104 350 C 150 336 200 336 252 354"/>
+    <path d="M104 364 C 150 350 200 350 252 368"/>
+    <path d="M104 378 C 140 368 170 366 206 372"/>
+    <path d="M456 336 C 410 322 360 322 308 340"/>
+    <path d="M456 350 C 410 336 360 336 308 354"/>
+    <path d="M456 364 C 410 350 360 350 308 368"/>
+    <path d="M456 378 C 420 368 390 366 354 372"/>
+  </g>
+
+  <!-- fountain pen -->
+  <g transform="translate(462 96) rotate(38)">
+    <rect x="-13" y="-78" width="26" height="118" rx="13" fill="url(#pen)"/>
+    <rect x="-13" y="-30" width="26" height="9" fill="#f89838"/>
+    <rect x="9" y="-74" width="4" height="46" rx="2" fill="#f89838"/>
+    <path d="M-12 40 L 12 40 L 6 62 L 0 80 L -6 62 Z" fill="#f4d9b0"/>
+    <path d="M0 52 L 0 78" stroke="#17154c" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="0" cy="52" r="3" fill="#17154c"/>
+    <rect x="-9" y="-74" width="5" height="40" rx="2.5" fill="#ffffff" fill-opacity=".25"/>
+  </g>
+
+  <!-- sparkles -->
+  <g fill="#f89838">
+    <path d="M110 150 l5 13 13 5 -13 5 -5 13 -5 -13 -13 -5 13 -5 z"/>
+    <path d="M470 300 l4 9 9 4 -9 4 -4 9 -4 -9 -9 -4 9 -4 z"/>
+  </g>
+  <g fill="#ffffff">
+    <path d="M384 62 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 z"/>
+    <path d="M90 268 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3 z"/>
+    <circle cx="214" cy="70" r="3"/>
+    <circle cx="512" cy="196" r="2.5"/>
+    <circle cx="54" cy="210" r="2.5"/>
+  </g>
+</svg>
