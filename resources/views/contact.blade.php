@@ -92,7 +92,7 @@
 					<!-- SMS Disclaimer -->
 					<div class="hero-sms-note">
 						<h4>SMS Disclaimer</h4>
-						<p>By providing your phone number, you agree to receive SMS messages from Bookora Publishing regarding important updates, promotions, and offers. Message frequency may vary. Message and data rates may apply. Reply STOP to unsubscribe at any time. For help, reply HELP or contact us at <a href="tel:+16266860175">+1 (626) 686-0175</a> <a href="mailto:support@bookorapublishing.com">support@bookorapublishing.com</a></p>
+						<p>By providing your phone number, you agree to receive SMS messages from Bookora Publishing regarding important updates, promotions, and offers. Message frequency may vary. Message and data rates may apply. Reply STOP to unsubscribe at any time. For help, reply HELP or contact us at <a href="tel:+16266860175">+1 (626) 686-0175</a> or email <a href="mailto:support@bookorapublishing.com">support@bookorapublishing.com</a>.</p>
 					</div>
 
 					
