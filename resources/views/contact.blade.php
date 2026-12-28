@@ -36,6 +36,22 @@
         text-decoration: underline;
         white-space: nowrap;
     }
+    /* SMS text in the hero: italic, with the phone number in the theme orange */
+    .hero-sms-note {
+        display: inline-block;
+        margin-top: 10px;
+        font-style: italic;
+    }
+    .hero-sms-note a {
+        color: #f89938 !important;
+        font-weight: 600;
+        text-decoration: none;
+        white-space: nowrap;
+    }
+    .hero-sms-note a:hover {
+        color: #fff !important;
+        text-decoration: underline;
+    }
 </style>
 @endsection
 
@@ -51,7 +67,10 @@
 					<h5  data-aos="fade-right" data-aos-duration="2000"> <img src="/assets/images/line-2.svg" class="img-fluid px-2" alt="Bookora Publishing">Best Story Writing Services</h5>
 					<h1>CONTACT US</h1>
 					<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-					<p>We have brilliant writers to accommodate all genres, from suspense novels to marketing books, and memoirs to insight books. Contact us now and tell us about your book.</p>
+					<p>We have brilliant writers to accommodate all genres, from suspense novels to marketing books, and memoirs to insight books. Contact us now and tell us about your book.
+						<br>
+						<em class="hero-sms-note">By providing your phone number, you agree to receive SMS messages from Bookora Publishing regarding important updates, promotions, and offers. Message frequency may vary. Message and data rates may apply. Reply STOP to unsubscribe at any time. For help, reply HELP or contact us at <a href="tel:+16266860175">+1 (626) 686-0175</a></em>
+					</p>
 
 					
 				</div>
@@ -116,11 +135,11 @@
 
 						<!-- SMS consent: optional and unticked by default. The hidden "no" is sent when the box is
 						     left unticked, so every lead records the visitor's choice (see LeadController). -->
-						<div class="sms-consent">
+						{{-- <div class="sms-consent">
 							<input type="hidden" name="smsConsent" value="no">
 							<input type="checkbox" id="smsConsent" name="smsConsent" value="yes">
 							<label for="smsConsent">By providing your phone number, you agree to receive SMS messages from Bookora Publishing regarding important updates, promotions, and offers. Message frequency may vary. Message and data rates may apply. Reply STOP to unsubscribe at any time. For help, reply HELP or contact us at <a href="tel:+16266860175">+1 (626) 686-0175</a></label>
-						</div>
+						</div> --}}
 						
 					 
     </form>
