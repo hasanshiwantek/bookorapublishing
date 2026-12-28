@@ -89,6 +89,15 @@ src="https://www.facebook.com/tr?id=897285612702262&ev=PageView&noscript=1"
         /* Phones */
         @media (max-width: 767.98px) {
             .whoisghostwriting-line { text-align: left !important; }
+            /* "Have a Story That's Worth Telling?" banner on phones and small tablets:
+               the book picture is dropped for a plain navy panel, so the text never sits over it. */
+            .cta-bg, .cta1-bg { background-image: none !important; background-color: #001d4c !important; }
+            .cta-bg .cta-text, .cta1-bg .cta-text { padding: 45px 15px 40px !important; max-width: none !important; }
+            .cta-bg .cta-text h2, .cta1-bg .cta-text h2 { font-size: 22px !important; line-height: 1.35 !important; max-width: none !important; }
+            .cta-bg .cta-text p, .cta1-bg .cta-text p { font-size: 13px !important; line-height: 1.6; max-width: none !important; padding: 0 !important; }
+            .cta-bg .cta-text img, .cta1-bg .cta-text img { padding-top: 14px !important; padding-bottom: 16px !important; }
+            .cta-bg .cta-btn, .cta1-bg .cta-btn { padding: 0 !important; margin: 22px 0 0 !important; flex-wrap: wrap; justify-content: center; gap: 10px; }
+            .cta-bg .cta-btn a, .cta1-bg .cta-btn a { display: inline-block; font-size: 14px !important; padding: 10px 16px !important; white-space: nowrap; }
         }
         @media (max-width: 575.98px) {
             .header-top { justify-content: flex-start; }
