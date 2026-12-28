@@ -87,6 +87,13 @@ src="https://www.facebook.com/tr?id=897285612702262&ev=PageView&noscript=1"
         }
 
         /* Phones */
+        @media (max-width: 991.98px) {
+            /* Page hero on phones and tablets: no tall empty gap above the text,
+               and the paragraph lines up with the heading. Desktop keeps its spacing. */
+            section.main-banner-bg { padding-top: 30px; padding-bottom: 50px; }
+            .main-banner-bg .banner-content { padding-top: 10px; }
+            .main-banner-bg .banner-content p { padding-left: 0; padding-right: 0; }
+        }
         @media (max-width: 767.98px) {
             .whoisghostwriting-line { text-align: left !important; }
             /* "Have a Story That's Worth Telling?" banner on phones and small tablets:
