@@ -55,6 +55,51 @@ src="https://www.facebook.com/tr?id=897285612702262&ev=PageView&noscript=1"
 
 <!-- Google tag (gtag.js) --> <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z81PBJG9EQ"></script> <script>   window.dataLayer = window.dataLayer || [];   function gtag(){dataLayer.push(arguments);}   gtag('js', new Date());   gtag('config', 'G-Z81PBJG9EQ'); </script>
 
+    <!-- Responsive fixes (site-wide). Layout only: no content, links, forms or features are changed.
+         Kept here, after the theme stylesheets, because public/assets is not tracked by git. -->
+    <style>
+        /* Laptops (992-1199px): keep the main menu on one line */
+        @media (min-width: 992px) and (max-width: 1199.98px) {
+            .main-header-bg .main-logo { max-width: 175px; }
+            .main-header .main-navigation ul li a { font-size: 12px; padding: 0 4px; }
+        }
+
+        /* Tablets and phones: top bar on one line, menu button clear of the quote button */
+        @media (max-width: 991.98px) {
+            .header-top { align-items: center; }
+            .header-top-bg .top-number span,
+            .header-top-bg .top-number a ~ a { display: none; }
+            .header-top-bg .top-number a { font-size: 13px; padding: 5px 0; }
+            .header-top-bg .top-btn { padding-right: 58px; white-space: nowrap; }
+            .header-top-bg .top-btn-1,
+            .header-top-bg .top-btn-2 { font-size: 13px; padding: 6px 12px; }
+            .mobile-menu .circle,
+            .mobile-menu .mobile-cross { top: 15px; right: 15px; }
+            /* footer contact column: long email addresses wrap instead of widening the page */
+            .footer-content-3 ul li a { overflow-wrap: anywhere; }
+            /* process steps: show the full description instead of a small scrolling box */
+            .howdoes-disc p { height: auto; overflow: visible; }
+        }
+
+        /* Cards like "What You Get" (Experience, Availability...): show the full text */
+        @media (max-width: 1199.98px) {
+            .everybook-card p { height: auto; overflow: visible; }
+        }
+
+        /* Phones */
+        @media (max-width: 767.98px) {
+            .whoisghostwriting-line { text-align: left !important; }
+        }
+        @media (max-width: 575.98px) {
+            .header-top { justify-content: flex-start; }
+            .everybook-card { height: auto; }
+            .everybook-card p { font-size: 15px; }
+            /* "Have a Story That's Worth Telling?" banner: readable, tappable buttons */
+            .cta-btn { flex-wrap: wrap; justify-content: center; gap: 10px; font-size: 13px; }
+            .cta-btn a { display: inline-block; font-size: 13px !important; padding: 9px 14px !important; }
+        }
+    </style>
+
 </head>
 
 <body>
