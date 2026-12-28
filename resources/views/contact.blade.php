@@ -36,40 +36,31 @@
         text-decoration: underline;
         white-space: nowrap;
     }
-    /* SMS Disclaimer block in the hero: heading, italic text, orange phone and email links */
-    .hero-sms-note {
-        margin-top: 22px;
-        padding: 16px 20px;
-        border-left: 3px solid #f89938;
-        border-radius: 0 8px 8px 0;
-        background: rgba(13, 11, 48, .55);
-        backdrop-filter: blur(3px);
-        max-width: 600px;
+    /* SMS Disclaimer under the contact form's Send Message button */
+    .form-sms-note {
+        width: 90%;
+        margin: 22px auto 0;
+        text-align: left;
     }
-    .hero-sms-note h4 {
-        margin: 0 0 6px;
-        font-size: 14px;
-        font-weight: 700;
-        letter-spacing: 1.5px;
-        text-transform: uppercase;
-        color: #f89938;
-    }
-    .main-banner-bg .hero-sms-note p {
+    .help-you-out-bg .form-sms-note p {
         margin: 0;
-        font-size: 13.5px;
+        padding: 0;
+        font-size: 10px;
         line-height: 1.7;
-        font-style: italic;
-        color: rgba(255, 255, 255, .9);
+        color: #4a4a5e;
     }
-    .hero-sms-note a {
-        color: #f89938 !important;
+    .form-sms-note strong {
+        font-weight: 700;
+        color: #17154c;
+    }
+    .form-sms-note a {
+        color: #f89938;
         font-weight: 600;
         font-style: normal;
         text-decoration: none;
         white-space: nowrap;
     }
-    .hero-sms-note a:hover {
-        color: #fff !important;
+    .form-sms-note a:hover {
         text-decoration: underline;
     }
 </style>
@@ -89,13 +80,7 @@
 					<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
 					<p>We have brilliant writers to accommodate all genres, from suspense novels to marketing books, and memoirs to insight books. Contact us now and tell us about your book.</p>
 
-					<!-- SMS Disclaimer -->
-					<div class="hero-sms-note">
-						<h4>SMS Disclaimer</h4>
-						<p>By providing your phone number, you agree to receive SMS messages from Bookora Publishing regarding important updates, promotions, and offers. Message frequency may vary. Message and data rates may apply. Reply STOP to unsubscribe at any time. For help, reply HELP or contact us at <a href="tel:+16266860175">+1 (626) 686-0175</a> or email <a href="mailto:support@bookorapublishing.com">support@bookorapublishing.com</a>.</p>
-					</div>
 
-					
 				</div>
 			</div>
 			
@@ -163,6 +148,11 @@
 							<input type="checkbox" id="smsConsent" name="smsConsent" value="yes">
 							<label for="smsConsent">By providing your phone number, you agree to receive SMS messages from Bookora Publishing regarding important updates, promotions, and offers. Message frequency may vary. Message and data rates may apply. Reply STOP to unsubscribe at any time. For help, reply HELP or contact us at <a href="tel:+16266860175">+1 (626) 686-0175</a></label>
 						</div> --}}
+
+						<!-- SMS Disclaimer -->
+						<div class="form-sms-note">
+							<p><strong>SMS Disclaimer:</strong> By providing your phone number, you agree to receive SMS messages from Bookora Publishing regarding important updates, promotions, and offers. Message frequency may vary. Message and data rates may apply. Reply STOP to unsubscribe at any time. For help, reply HELP or contact us at <a href="tel:+16266860175">+1 (626) 686-0175</a> or email <a href="mailto:support@bookorapublishing.com">support@bookorapublishing.com</a>.</p>
+						</div>
 						
 					 
     </form>
