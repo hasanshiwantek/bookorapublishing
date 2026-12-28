@@ -36,15 +36,35 @@
         text-decoration: underline;
         white-space: nowrap;
     }
-    /* SMS text in the hero: italic, with the phone number in the theme orange */
+    /* SMS Disclaimer block in the hero: heading, italic text, orange phone and email links */
     .hero-sms-note {
-        display: inline-block;
-        margin-top: 10px;
+        margin-top: 22px;
+        padding: 16px 20px;
+        border-left: 3px solid #f89938;
+        border-radius: 0 8px 8px 0;
+        background: rgba(13, 11, 48, .55);
+        backdrop-filter: blur(3px);
+        max-width: 600px;
+    }
+    .hero-sms-note h4 {
+        margin: 0 0 6px;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: #f89938;
+    }
+    .main-banner-bg .hero-sms-note p {
+        margin: 0;
+        font-size: 13.5px;
+        line-height: 1.7;
         font-style: italic;
+        color: rgba(255, 255, 255, .9);
     }
     .hero-sms-note a {
         color: #f89938 !important;
         font-weight: 600;
+        font-style: normal;
         text-decoration: none;
         white-space: nowrap;
     }
@@ -67,10 +87,13 @@
 					<h5  data-aos="fade-right" data-aos-duration="2000"> <img src="/assets/images/line-2.svg" class="img-fluid px-2" alt="Bookora Publishing">Best Story Writing Services</h5>
 					<h1>CONTACT US</h1>
 					<img src="/assets/images/line-3.svg" class="img-fluid py-4" alt="Bookora Publishing">
-					<p>We have brilliant writers to accommodate all genres, from suspense novels to marketing books, and memoirs to insight books. Contact us now and tell us about your book.
-						<br>
-						<em class="hero-sms-note">By providing your phone number, you agree to receive SMS messages from Bookora Publishing regarding important updates, promotions, and offers. Message frequency may vary. Message and data rates may apply. Reply STOP to unsubscribe at any time. For help, reply HELP or contact us at <a href="tel:+16266860175">+1 (626) 686-0175</a></em>
-					</p>
+					<p>We have brilliant writers to accommodate all genres, from suspense novels to marketing books, and memoirs to insight books. Contact us now and tell us about your book.</p>
+
+					<!-- SMS Disclaimer -->
+					<div class="hero-sms-note">
+						<h4>SMS Disclaimer</h4>
+						<p>By providing your phone number, you agree to receive SMS messages from Bookora Publishing regarding important updates, promotions, and offers. Message frequency may vary. Message and data rates may apply. Reply STOP to unsubscribe at any time. For help, reply HELP or contact us at <a href="tel:+16266860175">+1 (626) 686-0175</a> <a href="mailto:support@bookorapublishing.com">support@bookorapublishing.com</a></p>
+					</div>
 
 					
 				</div>
