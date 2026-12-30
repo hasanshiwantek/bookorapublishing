@@ -15,7 +15,58 @@
 | Every card shows 5 stars. The order here is the order of the cards.
 */
 
+/*
+| Cards taken from the video testimonials (each client's own words from their video).
+| Clients who don't say their name in the video are shown as "Bookora Author".
+*/
 return [
+    [
+        'title' => 'What an awesome time I had in publishing this book…',
+        'text'  => '“What an awesome time I had in publishing this book, writing this book. It was straight from my heart. I want to thank my publishing company, none other than Bookora Publishing, and my editor, Mr. Ron Adams. Thank you so much for helping me.”',
+        'name'  => 'Apostle Dr. Jeffrey Benza',
+        'bark'  => false,
+    ],
+    [
+        'title' => 'It has been such an amazing and rewarding experience…',
+        'text'  => '“It has been such an amazing and rewarding experience. I truly appreciate the professionalism, support, and dedication the entire team brought throughout the publishing process. Ronnie Adams has been incredibly supportive, professional, and attentive. He and his team made the entire process smooth, enjoyable, and stress-free.”',
+        'name'  => 'Michele Brewer',
+        'bark'  => false,
+    ],
+    [
+        'title' => 'I’m really glad I chose Bookora Publishing…',
+        'text'  => '“I’m really glad I chose Bookora Publishing. A special thanks to Ronnie Adams for guiding me through every step of the process. The team handled everything professionally, from editing and proofreading to cover design, e-book formatting and publishing my book on Amazon, Barnes & Noble, Apple Books, Google Books and Kobo. I highly recommend Bookora Publishing to any author looking for a team that delivers on its promises.”',
+        'name'  => 'Jill',
+        'bark'  => false,
+    ],
+    [
+        'title' => 'They have made it possible that I can reprint my books…',
+        'text'  => '“I would like to thank Bookora Publishing of California. They have made it possible that I can reprint my books. My book is now on Amazon in two formats. I want to thank them again very much.”',
+        'name'  => 'Stephen',
+        'bark'  => false,
+    ],
+    [
+        'title' => 'If you need a good publishing company…',
+        'text'  => '“My first book. This is on sale now. And if you need a good publishing company, Bookora Publishing is legit. I’m using them for my books. Two more books are coming, and there’ll be more.”',
+        'name'  => 'Bookora Author',
+        'bark'  => false,
+    ],
+    [
+        'title' => 'I want to thank Bookora and especially Ronnie Adams…',
+        'text'  => '“I want to thank Bookora and especially Ronnie Adams for all their support, their guidance, and patience during the whole publishing process.”',
+        'name'  => 'Mary Luz Orjuela',
+        'bark'  => false,
+    ],
+    [
+        'title' => 'Thank you for helping me make a dream come true…',
+        'text'  => '“I want to thank Bookora Publishing, and also Jay and Ronnie Adams and his team, for helping me make a dream come true. This is an awesome book and I recommend it for everybody. Thank you very much, Bookora.”',
+        'name'  => 'Najee Jihad',
+        'bark'  => false,
+    ],
+];
+
+/* ===== PREVIOUS CARDS (off) =====
+| The earlier 11 cards. To bring them back, move these entries into the list above.
+
     [
         'title' => 'The team at bookorapubishing was…',
         'text'  => '“The team at bookorapubishing was helpful from start to finish. I had no idea where to begin with publishing my first book, but they walked me through every step patiently. I can\'t wait to see it live on Amazon!”',
@@ -82,4 +133,4 @@ return [
         'name'  => 'Jonathan Pope',
         'bark'  => false,
     ],
-];
+===== PREVIOUS CARDS END ===== */

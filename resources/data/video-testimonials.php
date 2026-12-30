@@ -21,13 +21,13 @@ return [
     [
         'video'  => '/assets/testimonials/testimonial-3.mp4',
         'poster' => '/assets/images/thumbnails/testimonial-3.png',
-        'title'  => 'How Bookora Publishing Turned My Manuscript Into a Best-Seller',
+        'title'  => 'A heartfelt thank you to Bookora Publishing',
         'text'   => 'Working with Bookora Publishing was a transformative experience. From refining the manuscript to launch, their dedicated editorial and marketing team supported me at every step—turning my book into a true reader favorite. I couldn’t have asked for a more professional, caring, and results-driven partner.',
     ],
     [
         'video'  => '/assets/testimonials/testimonial-4.mp4',
         'poster' => '/assets/images/thumbnails/testimonial-4.png',
-        'title'  => 'A heartfelt thank you to Bookora Publishing',
+        'title'  => 'How Bookora Publishing Turned My Manuscript Into a Best-Seller',
         'text'   => 'for making my dream of becoming a published author a reality.',
     ],
     [
